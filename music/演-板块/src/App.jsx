@@ -216,7 +216,7 @@ function App() {
 
       <div className="page-overlay" />
       <div className="page-bg">
-        <img src="./images/hero.jpeg" alt="" />
+        <img src="./images/hero.webp" alt="" />
       </div>
 
       <section className="hero">
