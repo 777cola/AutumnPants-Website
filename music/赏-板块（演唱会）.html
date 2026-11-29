@@ -179,6 +179,7 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
    ═══════════════════════════════════════════════════════ */
 .screen{position:relative;z-index:2;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 64px;max-width:1000px;margin:0 auto}
 @media(max-width:768px){.screen{padding:60px 24px}}
+@media(max-width:820px){.screen{padding:112px 24px 60px}}
 
 /* ═══════════════════════════════════════════════════════
    HERO — "THE ARCHIVE" 演唱会票据风格
@@ -362,11 +363,19 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
 
 <canvas id="bg"></canvas>
 
-<nav class="navbar" id="navbar">
+<nav class="navbar music-navbar" id="navbar">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
+    <div class="mnav-left">
+      <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
+      <a href="./" class="mnav-home" aria-label="音乐首页"><span class="arr">←</span><span class="mnav-home-text" data-i18n="nav.home">音乐首页</span></a>
+    </div>
 
-    <div class="nav-gooey" id="navGooey"></div>
+    <div class="mnav-tabs">
+      <a href="听-板块.html" data-i18n="nav.listen">听</a>
+      <a href="赏-板块（演唱会）.html" class="here" data-i18n="nav.concert">赏</a>
+      <a href="演-板块/dist/舞台时光.html" data-i18n="nav.perform">演</a>
+      <a href="创-板块.html" data-i18n="nav.create">创</a>
+    </div>
 
     <div class="nav-right">
       <div class="lang-toggle" id="langToggle">

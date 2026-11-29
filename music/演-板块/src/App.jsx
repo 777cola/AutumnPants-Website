@@ -111,21 +111,6 @@ function App() {
     }
   }, [selectedPerf]);
 
-  // Nav pill animation
-  useEffect(() => {
-    const links = document.querySelector('.topnav .links');
-    const pill = document.getElementById('navPill');
-    if (!links || !pill) return;
-    const active = links.querySelector('.here') || links.querySelector('a');
-    if (active) { pill.style.width = active.offsetWidth + 'px'; pill.style.left = active.offsetLeft + 'px'; }
-    const updatePill = (a) => { pill.style.width = a.offsetWidth + 'px'; pill.style.left = a.offsetLeft + 'px'; };
-    const handleEnter = (e) => { if (e.target.tagName === 'A') updatePill(e.target); };
-    const handleLeave = () => { if (active) updatePill(active); };
-    links.addEventListener('mouseover', handleEnter);
-    links.addEventListener('mouseout', handleLeave);
-    return () => { links.removeEventListener('mouseover', handleEnter); links.removeEventListener('mouseout', handleLeave); };
-  }, [lang]);
-
   // Theme toggle
   useEffect(() => {
     const btn = document.getElementById('themeToggle');
@@ -190,15 +175,17 @@ function App() {
     <div className="app">
       <nav className="topnav">
         <div className="nav-wrap">
-          <div className="nav-center">
-            <a href="../../" className="home" data-i18n="nav.home">音乐首页</a>
-            <div className="links" id="navLinks">
-              <span className="nav-pill" id="navPill"></span>
-              <a href="../../听-板块.html" data-i18n="nav.listen">听</a>
-              <a href="../../赏-板块（演唱会）.html" data-i18n="nav.concert">赏</a>
-              <a href="../../演-板块/dist/舞台时光.html" className="here" data-i18n="nav.perform">演</a>
-              <a href="../../创-板块.html" data-i18n="nav.create">创</a>
-            </div>
+          <div className="mnav-left">
+            <a href="../../../" className="nav-logo">Qi JunHao<span className="dot">.</span></a>
+            <a href="../../" className="mnav-home" aria-label="音乐首页">
+              <span className="arr">←</span><span className="mnav-home-text" data-i18n="nav.home">音乐首页</span>
+            </a>
+          </div>
+          <div className="mnav-tabs">
+            <a href="../../听-板块.html" data-i18n="nav.listen">听</a>
+            <a href="../../赏-板块（演唱会）.html" data-i18n="nav.concert">赏</a>
+            <a href="../../演-板块/dist/舞台时光.html" className="here" data-i18n="nav.perform">演</a>
+            <a href="../../创-板块.html" data-i18n="nav.create">创</a>
           </div>
           <div className="nav-right">
             <div className="lang-toggle" id="langToggle">
