@@ -237,6 +237,16 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--accent-subtle);
 }
 
+/* 导航栏 gooey 滤镜的 <svg> 只放 <defs>，本身不占位；
+   不加这条会按 SVG 默认尺寸 300×150 在页顶顶出一条空白 */
+.gooey-filter-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* ============================================================
    NAVIGATION
    ============================================================ */
