@@ -391,6 +391,10 @@ html, body {
   left: 0; right: 0;
   z-index: 1;
   text-align: center;
+  /* 重置全站 .footer 的板式样式（否则会多出一条 3rem 内边距的色块和底边白条） */
+  padding: 0;
+  background: transparent;
+  border-top: 0;
 }
 .footer p {
   font-family: var(--font-cn);
