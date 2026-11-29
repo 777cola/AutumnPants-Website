@@ -57,17 +57,17 @@ body {
 .topnav .mnav-home {
   display: inline-flex; align-items: center; gap: .4rem;
   height: 34px; padding: 0 .8rem;
-  border: 1px solid var(--card-border); border-radius: 10px;
-  background: var(--card-bg);
-  color: var(--text-secondary);
+  border: 1px solid var(--accent-border); border-radius: 10px;
+  background: var(--accent-subtle);
+  color: var(--accent);
   font-size: .76rem; letter-spacing: .04em; white-space: nowrap;
   text-decoration: none;
   transition: color .3s, border-color .3s, background .3s, box-shadow .3s;
 }
 .topnav .mnav-home .arr { font-size: .9rem; line-height: 1; transition: transform .3s; }
 .topnav .mnav-home:hover {
-  color: var(--accent); border-color: var(--accent-border);
-  background: var(--accent-subtle); box-shadow: 0 2px 10px rgba(26,75,140,.06);
+  color: #fff; border-color: var(--accent);
+  background: var(--accent); box-shadow: 0 2px 10px rgba(26,75,140,.18);
 }
 .topnav .mnav-home:hover .arr { transform: translateX(-2px); }
 .topnav .mnav-tabs {
