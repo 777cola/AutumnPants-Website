@@ -148,11 +148,19 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
+<nav class="navbar music-navbar" id="navbar">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
+    <div class="mnav-left">
+      <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
+      <a href="./" class="mnav-home" aria-label="音乐首页"><span class="arr">←</span><span class="mnav-home-text" data-i18n="nav.home">音乐首页</span></a>
+    </div>
 
-    <div class="nav-gooey" id="navGooey"></div>
+    <div class="mnav-tabs">
+      <a href="听-板块.html" class="here" data-i18n="nav.listen">听</a>
+      <a href="赏-板块（演唱会）.html" data-i18n="nav.concert">赏</a>
+      <a href="演-板块/dist/舞台时光.html" data-i18n="nav.perform">演</a>
+      <a href="创-板块.html" data-i18n="nav.create">创</a>
+    </div>
 
     <div class="nav-right">
       <div class="lang-toggle" id="langToggle">
