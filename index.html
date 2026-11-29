@@ -73,10 +73,10 @@ document.addEventListener('DOMContentLoaded', function () {
       'hero.type4':'对自由的享受',
       'hero.type5':'对成长的记录',
       'nav.home':'首页','nav.music':'音乐','nav.travel':'旅行',
-      'nav.photo':'摄影','nav.sport':'运动','nav.resume':'履历',
+      'nav.photo':'摄影','nav.sport':'运动','nav.game':'游戏','nav.resume':'履历',
       'nav.contact':'联系',
       'card.music':'音乐','card.travel':'旅行','card.photo':'摄影',
-      'card.sport':'运动','card.resume':'履历','card.contact':'联系',
+      'card.sport':'运动','card.game':'游戏','card.resume':'履历','card.contact':'联系',
       'card.cta':'探索 →',
       'card.building':'网站制作中',
       'theme.aria':'切换主题',
@@ -93,10 +93,10 @@ document.addEventListener('DOMContentLoaded', function () {
       'hero.type4':'a taste for freedom',
       'hero.type5':'notes on growing up',
       'nav.home':'Home','nav.music':'Music','nav.travel':'Travel',
-      'nav.photo':'Photography','nav.sport':'Sport','nav.resume':'Resume',
+      'nav.photo':'Photography','nav.sport':'Sport','nav.game':'Gaming','nav.resume':'Resume',
       'nav.contact':'Contact',
       'card.music':'Music','card.travel':'Travel','card.photo':'Photography',
-      'card.sport':'Sport','card.resume':'Resume','card.contact':'Contact',
+      'card.sport':'Sport','card.game':'Gaming','card.resume':'Resume','card.contact':'Contact',
       'card.cta':'Explore →',
       'card.building':'In the works',
       'theme.aria':'Toggle theme',
@@ -113,10 +113,10 @@ document.addEventListener('DOMContentLoaded', function () {
       'hero.type4':'對自由的享受',
       'hero.type5':'成長的記錄',
       'nav.home':'首頁','nav.music':'音樂','nav.travel':'旅行',
-      'nav.photo':'攝影','nav.sport':'運動','nav.resume':'履歷',
+      'nav.photo':'攝影','nav.sport':'運動','nav.game':'遊戲','nav.resume':'履歷',
       'nav.contact':'聯絡',
       'card.music':'音樂','card.travel':'旅行','card.photo':'攝影',
-      'card.sport':'運動','card.resume':'履歷','card.contact':'聯絡',
+      'card.sport':'運動','card.game':'遊戲','card.resume':'履歷','card.contact':'聯絡',
       'card.cta':'探索 →',
       'card.building':'網站製作中',
       'theme.aria':'切換主題',
@@ -124,8 +124,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  var NAV_KEYS  = ['nav.home','nav.music','nav.travel','nav.photo','nav.sport','nav.resume','nav.contact'];
-  var CARD_KEYS = ['card.music','card.travel','card.photo','card.sport','card.resume','card.contact'];
+  var NAV_KEYS  = ['nav.home','nav.music','nav.travel','nav.photo','nav.sport','nav.game','nav.resume','nav.contact'];
+  var CARD_KEYS = ['card.music','card.travel','card.photo','card.sport','card.game','card.resume','card.contact'];
 
   function getCurrentLang() {
     return Prefs.get('lang') || 'zh';
@@ -249,6 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { label: t('nav.travel', initialLang), href: '/travel' },
         { label: t('nav.photo', initialLang), href: '/photography' },
         { label: t('nav.sport', initialLang), href: '/sports' },
+        { label: t('nav.game', initialLang), href: '/gaming' },
         { label: t('nav.resume', initialLang), href: '/resume' },
         { label: t('nav.contact', initialLang), href: '/contact' },
       ],
@@ -266,6 +267,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { text: t('card.travel', initialLang), label: t('card.travel', initialLang), accent: '#10B981', icon: 'map',                         href: '/travel' },
         { text: t('card.photo', initialLang), label: t('card.photo', initialLang), accent: '#F59E0B', icon: 'camera',                      href: '/photography' },
         { text: t('card.sport', initialLang), label: t('card.sport', initialLang), accent: '#8B5CF6', icon: 'run',                         href: '/sports' },
+        { text: t('card.game', initialLang), label: t('card.game', initialLang), accent: '#0EA5E9', icon: 'game',                        href: '/gaming' },
         { text: t('card.resume', initialLang), label: t('card.resume', initialLang), accent: '#64748B', icon: 'doc',   image: 'resume.webp',   href: '/resume' },
         { text: t('card.contact', initialLang), label: t('card.contact', initialLang), accent: '#EC4899', icon: 'mail',  image: 'contact.webp',  href: '/contact' },
       ],

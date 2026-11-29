@@ -81,12 +81,12 @@
     applyLang(currentLang);
     // ─── Generic i18n renderer (data-i18n + PAGE_I18N + GooeyNav labels) ───
     var NAV_LABELS = {
-      zh: ['首页', '音乐', '旅行', '摄影', '运动', '简历', '联系'],
-      en: ['Home', 'Music', 'Travel', 'Photography', 'Sport', 'Resume', 'Contact'],
-      hant: ['首頁', '音樂', '旅行', '攝影', '運動', '履歷', '聯絡']
+      zh: ['首页', '音乐', '旅行', '摄影', '运动', '游戏', '简历', '联系'],
+      en: ['Home', 'Music', 'Travel', 'Photography', 'Sport', 'Gaming', 'Resume', 'Contact'],
+      hant: ['首頁', '音樂', '旅行', '攝影', '運動', '遊戲', '履歷', '聯絡']
     };
     var NAV_SUB = { zh: '构建中', en: 'Building', hant: '建置中' };
-    // 占位页（旅行 / 摄影 / 运动）共用文案，页面可被 PAGE_I18N 覆盖
+    // 占位页（旅行 / 摄影 / 运动 / 游戏）共用文案，页面可被 PAGE_I18N 覆盖
     var SHARED_I18N = {
       zh: { 'coming.status': '还没做好', 'coming.desc': '这个页面还在施工中<br>内容会放在这里', 'coming.back': '回到首页', 'foot.friend': '想看我做的项目？' },
       en: { 'coming.status': 'Not quite ready', 'coming.desc': 'Still putting this one together<br>Content lands here soon', 'coming.back': 'Back to Home', 'foot.friend': "Want to see what I've built?" },

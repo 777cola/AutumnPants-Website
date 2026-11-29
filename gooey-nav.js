@@ -16,7 +16,7 @@
     var timeVariance = opts.timeVariance || 300;
     var colors = opts.colors || [1, 2, 3, 1, 2, 3, 1, 4];
     // 尚未完工的板块：导航置灰 + 小字「正在建设中」，不响应点击
-    var BUILDING_HREF = /^\/(travel|photography|sports)(\/|$)/i;
+    var BUILDING_HREF = /^\/(travel|photography|sports|gaming)(\/|$)/i;
     var initialActiveIndex = opts.initialActiveIndex;
     if (initialActiveIndex === undefined || initialActiveIndex < 0) {
       // 按路径前缀判断当前板块（/music/ 、/travel/ …）
