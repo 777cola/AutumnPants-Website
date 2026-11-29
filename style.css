@@ -149,6 +149,12 @@ img { max-width: 100%; height: auto; display: block; }
   .container { padding: 0 1.25rem; }
 }
 
+/* 施工中占位页：给固定导航留出顶部空间，标题不再被压住 */
+.container.coming-page { padding-top: 140px; }
+@media (max-width: 768px) {
+  .container.coming-page { padding-top: 110px; }
+}
+
 /* ============================================================
    PARTICLES CANVAS
    ============================================================ */
@@ -492,10 +498,10 @@ img { max-width: 100%; height: auto; display: block; }
   .nav-links.active { display: flex; }
 }
 
-/* 手机端导航：gooey-nav.js 会把 #navGooey 的 class 换成 `gooey-nav-container`，
-   原来针对 `.nav-gooey` 的 display:none 永远匹配不到，7 个菜单项在 768px 以下
-   被挤成竖排、语言胶囊溢出屏幕。这里改成横向可滑动，保留入口能力。 */
-@media (max-width: 768px) {
+/* 平板 / 手机导航：gooey-nav.js 会把 #navGooey 的 class 换成 `gooey-nav-container`，
+   原来针对 `.nav-gooey` 的 display:none 永远匹配不到，8 个菜单项在 1000px 以下
+   会被挤到语言胶囊下面/右侧溢出。这里改成横向可滑动，保留入口能力。 */
+@media (max-width: 1099px) {
   .nav-inner { gap: .5rem; padding: 0 1rem; }
   .nav-inner .gooey-nav-container {
     flex: 1 1 auto; min-width: 0; justify-content: flex-start;
@@ -574,7 +580,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* 导航条定宽：切换语言时长度不变，避免整条导航左右伸缩（≤768 用移动端菜单，不受影响） */
 @media (min-width: 1100px) {
   .gooey-nav-container nav ul {
-    width: 600px;
+    width: 680px;
     justify-content: space-evenly;
   }
 }
