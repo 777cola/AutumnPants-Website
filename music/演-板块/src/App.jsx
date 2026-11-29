@@ -176,16 +176,16 @@ function App() {
       <nav className="topnav">
         <div className="nav-wrap">
           <div className="mnav-left">
-            <a href="../../../" className="nav-logo">Qi JunHao<span className="dot">.</span></a>
-            <a href="../../" className="mnav-home" aria-label="音乐首页">
+            <a href="/" className="nav-logo">Qi JunHao<span className="dot">.</span></a>
+            <a href="/music/" className="mnav-home" aria-label="音乐首页">
               <span className="arr">←</span><span className="mnav-home-text" data-i18n="nav.home">音乐首页</span>
             </a>
           </div>
           <div className="mnav-tabs">
-            <a href="../../听-板块.html" data-i18n="nav.listen">听</a>
-            <a href="../../赏-板块（演唱会）.html" data-i18n="nav.concert">赏</a>
-            <a href="../../演-板块/dist/舞台时光.html" className="here" data-i18n="nav.perform">演</a>
-            <a href="../../创-板块.html" data-i18n="nav.create">创</a>
+            <a href="/music/listen/" data-i18n="nav.listen">听</a>
+            <a href="/music/live/" data-i18n="nav.concert">赏</a>
+            <a href="/music/stage/" className="here" data-i18n="nav.perform">演</a>
+            <a href="/music/create/" data-i18n="nav.create">创</a>
           </div>
           <div className="nav-right">
             <div className="lang-toggle" id="langToggle">
