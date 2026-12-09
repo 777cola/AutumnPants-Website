@@ -15,9 +15,8 @@
   <body>
     <div id="root"></div>
     
-<script src="./assets/index-BPi_Ls2C.js"></script>
 <script>
-  /* sync cross-subdomain prefs (cookie .qijunhao.com) into localStorage for React app */
+  /* sync cross-subdomain prefs (cookie .qijunhao.com) into localStorage BEFORE React mounts */
   (function () {
     function readCookie(k) {
       try {
@@ -33,5 +32,6 @@
     } catch (e) {}
   })();
   </script>
+<script src="./assets/index-BPi_Ls2C.js"></script>
 </body>
 </html>

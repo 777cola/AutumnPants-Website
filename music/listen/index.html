@@ -15,6 +15,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#fff;--bg-soft:#F5F8FC;--surface:#fff;--surface-hover:#f0f4fa;--text:#1a1a2e;--text-secondary:#5a6a7a;--text-muted:#8a9aaa;--accent:#1A4B8C;--accent-light:#3a6bb5;--accent-subtle:#e8f0fa;--accent-border:#c8d8f0;--border:#e2e8f0;--radius:12px;--radius-sm:8px;--radius-xl:16px;--shadow-sm:0 1px 3px rgba(26,75,140,.08);--shadow:0 2px 8px rgba(26,75,140,.1);--shadow-lg:0 8px 32px rgba(26,75,140,.12);--transition:.3s cubic-bezier(.4,0,.2,1);--font-display:'Instrument Sans',sans-serif;--font-body:'Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',monospace}
 [data-theme=dark]{--bg:#0f172a;--bg-soft:#1e293b;--surface:#1e293b;--surface-hover:#334155;--text:#e2e8f0;--text-secondary:#94a3b8;--text-muted:#64748b;--accent:#60a5fa;--accent-light:#93c5fd;--accent-subtle:#1e3a5f;--accent-border:#334155;--border:#334155;--shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow:0 2px 8px rgba(0,0,0,.4);--shadow-lg:0 8px 32px rgba(0,0,0,.5)}
+html,body{overflow-x:hidden;max-width:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:#fff}
 .topnav{position:fixed;top:0;left:0;right:0;z-index:60;padding:14px 28px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.95),transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -75,7 +76,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .treasure-item .t-plays{font-family:var(--font-mono);font-size:.85rem;color:var(--text);font-weight:600;flex-shrink:0}
 .treasure-item .t-plays-unit{color:var(--text-muted);font-weight:400}
 .recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
-.recent-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.15rem;transition:all var(--transition);cursor:default}
+.recent-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.15rem;transition:all var(--transition);cursor:default;min-width:0}
 .recent-card:hover{box-shadow:var(--shadow-sm);border-color:var(--accent-border);transform:translateY(-2px)}
 .recent-card .rc-title{font-weight:600;font-size:.9rem;color:var(--text);margin-bottom:.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recent-card .rc-artist{font-size:.78rem;color:var(--text-secondary);margin-bottom:.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -138,11 +139,11 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .section{padding:2rem 0}
 .footer-links{gap:1rem}
 }
-@media(max-width:640px){.topnav .links{display:none}}
+@media(max-width:640px){.topnav .links{display:none}.treasure-list{grid-template-rows:auto;grid-auto-flow:row;grid-template-columns:1fr}.treasure-item{min-width:0}}
 @media(max-width:480px){
 .hero-stats{grid-template-columns:1fr 1fr;gap:.6rem}
 .artist-grid{grid-template-columns:repeat(2,1fr)}
-.recent-grid{grid-template-columns:1fr 1fr}
+.recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nav-links{display:none}
 }
 </style>
@@ -395,6 +396,8 @@ const I18N = {
     "footer.note":"数据来源于 Apple Music 智能播放列表 · 共 3904 首歌曲 · 最后更新 2026/12/07",
     "treasure.rating":"五星","treasure.plays":"次播放","treasure.liked":"喜爱",
     "artist.songs":"首",
+    "treasure.playsUnit":"次",
+    "year.title":"共新增 ","year.songsUnit":" 首歌","year.gold":"年度金曲","year.plays":" 次",
   },
   en: {
     "nav.home":"Music Home","nav.about":"About","nav.music":"Music","nav.travel":"Travel",

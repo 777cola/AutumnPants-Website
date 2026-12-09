@@ -487,6 +487,12 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   .mid-section:has(.col-4:hover) .col-4,
   .mid-section:has(.col-4:hover) .col-1 { flex: none !important; }
 }
+[data-theme="dark"] .col-1::before,
+[data-theme="dark"] .col-2::before,
+[data-theme="dark"] .col-3::before,
+[data-theme="dark"] .col-4::before {
+  background: linear-gradient(135deg, rgba(8,20,40,0.75) 0%, rgba(0,0,0,0.5) 100%) !important;
+}
 </style>
 </head>
 <body>
@@ -734,41 +740,6 @@ document.getElementById('langToggle').addEventListener('click', (e) => {
   if (item) applyLang(item.dataset.lang);
 });
 loadLang();
-
-// ── Dark mode ──
-(function(){
-  const theme = Prefs.get('theme') || 'light';
-  if (theme === 'dark') {
-    const s = document.createElement('style');
-    s.textContent = `
-    .col-1::before { background: linear-gradient(135deg, rgba(8,20,40,0.75) 0%, rgba(0,0,0,0.5) 100%) !important; }
-    .col-2::before { background: linear-gradient(135deg, rgba(8,20,40,0.75) 0%, rgba(0,0,0,0.5) 100%) !important; }
-    .col-3::before { background: linear-gradient(135deg, rgba(8,20,40,0.75) 0%, rgba(0,0,0,0.5) 100%) !important; }
-    .col-4::before { background: linear-gradient(135deg, rgba(8,20,40,0.75) 0%, rgba(0,0,0,0.5) 100%) !important; }
-    `;
-    document.head.appendChild(s);
-  }
-})();
-
-// ── Theme toggle ──
-(function(){
-  const btn = document.getElementById('themeToggle');
-  if (!btn) return;
-  const sun = document.getElementById('themeIconSun');
-  const moon = document.getElementById('themeIconMoon');
-  let dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if (!dark) { const t = Prefs.get('theme'); dark = t === 'dark'; }
-  if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-  if (sun) sun.style.display = dark ? 'none' : 'block';
-  if (moon) moon.style.display = dark ? 'block' : 'none';
-  btn.addEventListener('click', () => {
-    dark = !dark;
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    Prefs.set('theme', dark ? 'dark' : 'light');
-    if (sun) sun.style.display = dark ? 'none' : 'block';
-    if (moon) moon.style.display = dark ? 'block' : 'none';
-  });
-})();
 </script>
   <script src="../gooey-nav.js"></script>
   <script>
