@@ -3,10 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title id="pageTitle">Qi JunHao · AutumnPants</title>
+<link rel="canonical" href="https://qijunhao.com/">
+<meta name="description" content="戚俊皓（AutumnPants）的个人网站 — 音乐、运动、履历与生活碎片。">
+<meta property="og:title" content="Qi JunHao · AutumnPants">
+<meta property="og:description" content="音乐、运动、履历与生活碎片——关于热爱、自由与成长的个人档案。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qijunhao.com/">
+<meta property="og:site_name" content="Qi JunHao">
+<meta property="og:image" content="https://qijunhao.com/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qi JunHao · AutumnPants">
+<meta name="twitter:description" content="音乐、运动、履历与生活碎片——关于热爱、自由与成长的个人档案。">
+<meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
 </head>
 <body>
 
@@ -243,13 +260,13 @@ document.addEventListener('DOMContentLoaded', function () {
     window.GooeyNav(gooeyContainer, {
       items: [
         { label: t('nav.home', initialLang), href: '/' },
-        { label: t('nav.music', initialLang), href: '/music' },
-        { label: t('nav.travel', initialLang), href: '/travel' },
-        { label: t('nav.photo', initialLang), href: '/photography' },
-        { label: t('nav.sport', initialLang), href: '/sports' },
-        { label: t('nav.game', initialLang), href: '/gaming' },
-        { label: t('nav.resume', initialLang), href: '/resume' },
-        { label: t('nav.contact', initialLang), href: '/contact' },
+        { label: t('nav.music', initialLang), href: '/music/' },
+        { label: t('nav.travel', initialLang), href: '/travel/' },
+        { label: t('nav.photo', initialLang), href: '/photography/' },
+        { label: t('nav.sport', initialLang), href: '/sports/' },
+        { label: t('nav.game', initialLang), href: '/gaming/' },
+        { label: t('nav.resume', initialLang), href: '/resume/' },
+        { label: t('nav.contact', initialLang), href: '/contact/' },
       ],
       animationTime: 600,
       particleCount: 12,
@@ -261,13 +278,13 @@ document.addEventListener('DOMContentLoaded', function () {
   if (swapContainer && typeof window.CardSwap === 'function') {
     window.CardSwap(swapContainer, {
       items: [
-        { text: t('card.music', initialLang), label: t('card.music', initialLang), accent: '#3B82F6', icon: 'note',  image: 'music.webp',    href: '/music' },
-        { text: t('card.travel', initialLang), label: t('card.travel', initialLang), accent: '#10B981', icon: 'map',                         href: '/travel' },
-        { text: t('card.photo', initialLang), label: t('card.photo', initialLang), accent: '#F59E0B', icon: 'camera',                      href: '/photography' },
-        { text: t('card.sport', initialLang), label: t('card.sport', initialLang), accent: '#8B5CF6', icon: 'run',   image: 'sports.webp',   href: '/sports' },
-        { text: t('card.game', initialLang), label: t('card.game', initialLang), accent: '#0EA5E9', icon: 'game',                        href: '/gaming' },
-        { text: t('card.resume', initialLang), label: t('card.resume', initialLang), accent: '#64748B', icon: 'doc',   image: 'resume.webp',   href: '/resume' },
-        { text: t('card.contact', initialLang), label: t('card.contact', initialLang), accent: '#EC4899', icon: 'mail',  image: 'contact.webp',  href: '/contact' },
+        { text: t('card.music', initialLang), label: t('card.music', initialLang), accent: '#3B82F6', icon: 'note',  image: 'music.webp',    href: '/music/' },
+        { text: t('card.travel', initialLang), label: t('card.travel', initialLang), accent: '#10B981', icon: 'map',                         href: '/travel/' },
+        { text: t('card.photo', initialLang), label: t('card.photo', initialLang), accent: '#F59E0B', icon: 'camera',                      href: '/photography/' },
+        { text: t('card.sport', initialLang), label: t('card.sport', initialLang), accent: '#8B5CF6', icon: 'run',   image: 'sports.webp',   href: '/sports/' },
+        { text: t('card.game', initialLang), label: t('card.game', initialLang), accent: '#0EA5E9', icon: 'game',                        href: '/gaming/' },
+        { text: t('card.resume', initialLang), label: t('card.resume', initialLang), accent: '#64748B', icon: 'doc',   image: 'resume.webp',   href: '/resume/' },
+        { text: t('card.contact', initialLang), label: t('card.contact', initialLang), accent: '#EC4899', icon: 'mail',  image: 'contact.webp',  href: '/contact/' },
       ],
       buildingText: t('card.building', initialLang),
       width: 930,

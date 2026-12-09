@@ -4,7 +4,14 @@ node_modules/
 
 # 本地素材/源工程（不进仓库）
 music/乐队（个人）演出/
-music/演-板块/node_modules/
+music/演-板块/
+music/歌曲列表2.xlsx
+music/音乐列表.xlsx
+music/shadergradient-dot-co-参考页面.html
+assets/resume.pdf
+assets/戚俊皓-华东理工大学-本科-金融.docx
+resume/戚俊皓-华东理工大学-本科-金融.docx
+resume/og-cover-源文件.html
 运动页设计/
 首页照片/
 赛车照片/

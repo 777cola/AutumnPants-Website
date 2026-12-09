@@ -81,7 +81,7 @@
     applyLang(currentLang);
     // ─── Generic i18n renderer (data-i18n + PAGE_I18N + GooeyNav labels) ───
     var NAV_LABELS = {
-      zh: ['首页', '音乐', '旅行', '摄影', '运动', '游戏', '简历', '联系'],
+      zh: ['首页', '音乐', '旅行', '摄影', '运动', '游戏', '履历', '联系'],
       en: ['Home', 'Music', 'Travel', 'Photography', 'Sport', 'Gaming', 'Resume', 'Contact'],
       hant: ['首頁', '音樂', '旅行', '攝影', '運動', '遊戲', '履歷', '聯絡']
     };

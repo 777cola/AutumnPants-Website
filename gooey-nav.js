@@ -26,9 +26,13 @@
         var href = item.href || '';
         if (href.charAt(0) !== '/') return;
         if (href === '/') {
-          if (_path === '/') initialActiveIndex = i;
-        } else if (_path === href || _path.indexOf(href + '/') === 0) {
-          initialActiveIndex = i;
+          if (_path === '/' || _path === '') initialActiveIndex = i;
+        } else {
+          var normHref = href.replace(/\/+$/, '');
+          var normPath = _path.replace(/\/+$/, '');
+          if (normPath === normHref || normPath.indexOf(normHref + '/') === 0) {
+            initialActiveIndex = i;
+          }
         }
       });
       if (initialActiveIndex === undefined) initialActiveIndex = 0;
@@ -166,7 +170,8 @@
       if (building) {
         var sub = document.createElement('span');
         sub.className = 'nav-sub';
-        sub.textContent = '正在建设中';
+        var _lang = (window.Prefs && window.Prefs.get('lang')) || (function(){ try { return localStorage.getItem('lang'); } catch(e){ return null; } })() || 'zh';
+        sub.textContent = _lang === 'en' ? 'Building' : (_lang === 'hant' ? '建置中' : '构建中');
         li.appendChild(sub);
       }
       ul.appendChild(li);

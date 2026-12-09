@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>首页 · 页面不存在 — 戚俊皓</title>
 <meta name="robots" content="noindex, follow">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<text y='.9em' font-size='90'>🏠</text></svg>">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <style>
@@ -40,7 +43,7 @@
 
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="https://qijunhao.com" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
+    <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
     <div class="nav-gooey" id="navGooey"></div>
     <div class="nav-right">
       <div class="lang-toggle" id="langToggle">
@@ -60,8 +63,8 @@
   <h1 class="nf-title" data-i18n="nf.title">这一页不在档案里</h1>
   <p class="nf-desc" data-i18n="nf.desc">你要找的页面可能已经被移动、改名，或者从来没存在过。可以从下面的入口回到站点。</p>
   <div class="nf-actions">
-    <a class="nf-btn primary" href="https://qijunhao.com" data-i18n="nf.home">返回首页</a>
-    <a class="nf-btn ghost" href="https://qijunhao.com" data-i18n="nf.contact">联系我</a>
+    <a class="nf-btn primary" href="/" data-i18n="nf.home">返回首页</a>
+    <a class="nf-btn ghost" href="/contact/" data-i18n="nf.contact">联系我</a>
   </div>
 </main>
 
@@ -99,13 +102,13 @@ document.addEventListener('DOMContentLoaded', function () {
     window.GooeyNav(gooeyContainer, {
       items: [
         { label: '首页', href: '/' },
-        { label: '音乐', href: '/music' },
-        { label: '旅行', href: '/travel' },
-        { label: '摄影', href: '/photography' },
-        { label: '运动', href: '/sports' },
-        { label: '游戏', href: '/gaming' },
-        { label: '履历', href: '/resume' },
-        { label: '联系', href: '/contact' },
+        { label: '音乐', href: '/music/' },
+        { label: '旅行', href: '/travel/' },
+        { label: '摄影', href: '/photography/' },
+        { label: '运动', href: '/sports/' },
+        { label: '游戏', href: '/gaming/' },
+        { label: '履历', href: '/resume/' },
+        { label: '联系', href: '/contact/' },
       ],
       animationTime: 600,
       particleCount: 12,

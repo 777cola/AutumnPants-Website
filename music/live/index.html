@@ -2,11 +2,25 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 
 <title>赏 · 音乐 — AutumnPants</title>
 <link rel="canonical" href="https://qijunhao.com/music/live/">
+<meta name="description" content="十年十场演唱会与音乐节现场记忆 — 陶喆、陈奕迅、五月天、邓紫棋、薛之谦与汪峰的现场影像">
+<meta property="og:title" content="赏 · 音乐 — AutumnPants">
+<meta property="og:description" content="十年十场演唱会与音乐节现场记忆 — 现场影像与歌词收藏">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qijunhao.com/music/live/">
+<meta property="og:site_name" content="Qi JunHao">
+<meta property="og:image" content="https://qijunhao.com/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <style>
@@ -417,96 +431,121 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
   <img id="fsImg" alt="" style="display:none;max-width:93vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.7);object-fit:contain">
 </div>
 
-<audio id="bgm" src="/music/陶喆《望春风》.mp3" loop preload="auto" autoplay></audio>
+<audio id="bgm" src="/music/陶喆《望春风》.mp3" loop preload="none"></audio>
 
 <div id="app"></div>
 
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
-</script>
 <script type="module">
 // 每次刷新回到顶部
 history.scrollRestoration='manual';
 window.scrollTo(0,0);
 
 /* ═══════════════════════════════════════════════════════
-   Three.js — shader gradient (非阻塞加载，不影响页面)
+   Native WebGL — shader gradient (零外部依赖，本地即开)
    ═══════════════════════════════════════════════════════ */
-const threePromise = import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
-  .then(m => setupThree(m.default || m))
-  .catch(() => {});
-function setupThree(THREE){
-const W=innerWidth,H=innerHeight;
-const scene=new THREE.Scene();
-const camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('bg'),alpha:true});
-renderer.setSize(W,H);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+(function initShaderBg(){
+  const canvas = document.getElementById('bg');
+  if (!canvas) return;
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' })
+          || canvas.getContext('experimental-webgl', { alpha: true });
+  if (!gl) return;
 
-const uniforms={
-  uTime:{value:0},
-  uResolution:{value:new THREE.Vector2(W,H)},
-  uMouse:{value:new THREE.Vector2(.5,.5)},
-  uScroll:{value:0},
-};
+  const vertSrc = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }
+  `;
+  const fragSrc = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform float uTime;
+    uniform vec2 uResolution;
+    uniform vec2 uMouse;
+    uniform float uScroll;
 
-const vert=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+    void main(){
+      vec2 uv=vUv;
+      vec2 m=uMouse-.5;
+      uv.y-=uScroll*.002;
 
-const frag=`
-  varying vec2 vUv;
-  uniform float uTime;
-  uniform vec2 uResolution;
-  uniform vec2 uMouse;
-  uniform float uScroll;
+      float t=uTime*.25;
+      float g1=smoothstep(0.,1.,uv.y+uv.x*.3+m.x*.15+sin(t+uv.x*2.)*.08);
+      float g2=smoothstep(0.,1.,1.-uv.y+uv.x*.2-m.y*.12+cos(t*.7+uv.y*1.5)*.06);
+      float h=g1*.45+g2*.35+.2;
 
-  void main(){
-    vec2 uv=vUv;
-    vec2 m=uMouse-.5;
-    uv.y-=uScroll*.002;
+      vec3 c1=vec3(.04,.03,.07);
+      vec3 c2=vec3(.10,.08,.15);
+      vec3 c3=vec3(.18,.14,.30);
+      vec3 col=mix(c1,c2,smoothstep(.2,.5,h));
+      col=mix(col,c3,smoothstep(.55,.85,h));
 
-    float t=uTime*.25;
-    // 平滑渐变层，无线粒噪声
-    float g1=smoothstep(0.,1.,uv.y+uv.x*.3+m.x*.15+sin(t+uv.x*2.)*.08);
-    float g2=smoothstep(0.,1.,1.-uv.y+uv.x*.2-m.y*.12+cos(t*.7+uv.y*1.5)*.06);
-    float h=g1*.45+g2*.35+.2;
+      float d=length(uv-vec2(.5+m.x*.12,.5+m.y*.12));
+      col+=vec3(.025,.018,.05)*(1.-d)*.3;
 
-    // 深暗紫黑调
-    vec3 c1=vec3(.04,.03,.07);
-    vec3 c2=vec3(.10,.08,.15);
-    vec3 c3=vec3(.18,.14,.30);
-    vec3 col=mix(c1,c2,smoothstep(.2,.5,h));
-    col=mix(col,c3,smoothstep(.55,.85,h));
+      gl_FragColor=vec4(col,1.);
+    }
+  `;
 
-    // 鼠标微光
-    float d=length(uv-vec2(.5+m.x*.12,.5+m.y*.12));
-    col+=vec3(.025,.018,.05)*(1.-d)*.3;
-
-    gl_FragColor=vec4(col,1.);
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
   }
-`;
+  const vs = compile(gl.VERTEX_SHADER, vertSrc);
+  const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+  if (!vs || !fs) return;
 
-const mat=new THREE.ShaderMaterial({uniforms,vertexShader:vert,fragmentShader:frag});
-const geo=new THREE.PlaneGeometry(2,2);
-const mesh=new THREE.Mesh(geo,mat);
-scene.add(mesh);
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
 
-let mx=.5,my=.5;
-addEventListener('mousemove',e=>{mx=e.clientX/W;my=e.clientY/H});
-addEventListener('resize',()=>{
-  const w=innerWidth,h=innerHeight;
-  renderer.setSize(w,h);
-  uniforms.uResolution.value.set(w,h);
-});
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
-function animate(time){
-  uniforms.uTime.value=time*.001;
-  uniforms.uMouse.value.lerp(new THREE.Vector2(mx,my),.04);
-  uniforms.uScroll.value=window.scrollY;
-  renderer.render(scene,camera);
+  const uTime = gl.getUniformLocation(prog, 'uTime');
+  const uRes = gl.getUniformLocation(prog, 'uResolution');
+  const uMouse = gl.getUniformLocation(prog, 'uMouse');
+  const uScroll = gl.getUniformLocation(prog, 'uScroll');
+
+  let W = innerWidth, H = innerHeight;
+  function resize() {
+    W = innerWidth; H = innerHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 1.8);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uRes, W, H);
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  let mx = 0.5, my = 0.5, cmx = 0.5, cmy = 0.5;
+  addEventListener('mousemove', e => { mx = e.clientX / (W || 1); my = e.clientY / (H || 1); });
+
+  function animate(time) {
+    cmx += (mx - cmx) * 0.04;
+    cmy += (my - cmy) * 0.04;
+    gl.uniform1f(uTime, time * 0.001);
+    gl.uniform2f(uMouse, cmx, cmy);
+    gl.uniform1f(uScroll, window.scrollY);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    requestAnimationFrame(animate);
+  }
   requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
-}
+})();
 
 /* ═══════════════════════════════════════════════════════
    DATA — 按时间倒序
@@ -518,7 +557,7 @@ const concerts=[
     artist:'陶喆',tour:'Soul Power II',venue:'上海 · 虹口足球场',date:'2026.5',
     folder:`${BASE}/陶喆 2026.5`,
     photos:['IMG_8811.webp','IMG_8832.webp','IMG_8853.webp','IMG_8940.webp','IMG_8957.webp'],
-    videos:['IMG_8947.MOV'],
+    videos:['IMG_8947.mp4'],
     lyric:{song:'就是爱你',text:'就是爱你爱着你，有悲有喜有你，平淡也有了意义。'},
     note:''
   },
@@ -526,7 +565,7 @@ const concerts=[
     artist:'陈奕迅',tour:'FEAR AND DREAMS',venue:'澳门 · 银河综艺馆',date:'2025.8',
     folder:`${BASE}/陈奕迅 2025.8`,
     photos:['IMG_5714.webp','IMG_5735.webp','IMG_5804.webp','IMG_5954.webp'],
-    videos:['IMG_5936.MOV'],
+    videos:['IMG_5936.mp4'],
     lyric:{song:'我们万岁',text:'情人游天地，日月换行李。从今开始，懒理会世间一切是与非。'},
     note:'最终站'
   },
@@ -534,7 +573,7 @@ const concerts=[
     artist:'五月天',tour:'回到那一天',venue:'上海 · 上海体育场',date:'2024.11',
     folder:`${BASE}/五月天 2024.11`,
     photos:['IMG_4071.webp','IMG_4111.webp','IMG_4124.webp','IMG_4132.webp'],
-    videos:['IMG_4144.MOV'],
+    videos:['IMG_4144.mp4'],
     lyric:{song:'后来的我们',text:'只期待，后来的你，能快乐。那就是，后来的我，最想的。'},
     note:''
   },
@@ -558,7 +597,7 @@ const concerts=[
     artist:'薛之谦',tour:'天外来物',venue:'厦门 · 厦门奥体中心',date:'2024.5',
     folder:`${BASE}/薛之谦 2024.5`,
     photos:['IMG_2584.webp','IMG_2629.webp','IMG_2657.webp'],
-    videos:['IMG_2669.MOV'],
+    videos:['IMG_2669.mp4'],
     lyric:{song:'像风一样',text:'你像风一样，触摸时温柔流淌，席卷我心房。'},
     note:''
   },
@@ -566,7 +605,7 @@ const concerts=[
     artist:'邓紫棋',tour:'I AM GLORIA',venue:'上海 · 上海体育场',date:'2024.5',
     folder:`${BASE}/邓紫棋 2024.5`,
     photos:['IMG_3514.webp','IMG_3527.webp','IMG_3565.webp'],
-    videos:['IMG_3570.MOV'],
+    videos:['IMG_3570.mp4'],
     lyric:{song:'光年之外',text:'我没想到，为了你，我能疯狂到——山崩海啸，没有你，根本不想逃。'},
     note:''
   },
@@ -574,7 +613,7 @@ const concerts=[
     artist:'陈奕迅',tour:'FEAR AND DREAMS',venue:'上海 · 梅赛德斯奔驰文化中心',date:'2023.11',
     folder:`${BASE}/陈奕迅 2023.11`,
     photos:['IMG_6020.webp','IMG_6100.webp'],
-    videos:['IMG_6082.MOV'],
+    videos:['IMG_6082.mp4'],
     lyric:{song:'任我行',text:'从何时你也学会不要离群，从何时发觉没有同伴不行，从何时惋惜蝴蝶困于那桃源。'},
     note:''
   },
@@ -582,7 +621,7 @@ const concerts=[
     artist:'五月天',tour:'好好好想见到你',venue:'上海 · 上海体育场',date:'2023.11',
     folder:`${BASE}/五月天 2023.11`,
     photos:['IMG_6416.webp','IMG_6459.webp','IMG_6511.webp'],
-    videos:['IMG_6425.MOV'],
+    videos:['IMG_6425.mp4'],
     lyric:{song:'因为你 所以我',text:'因为你，所以我，爱上那片天空。天空下我在祈求，那是你，牵着我。'},
     note:''
   },
@@ -1081,9 +1120,10 @@ function tryPlayBgm(){
   }).catch(()=>{});
 }
 let bgmStarted=false;
-document.addEventListener('click',()=>{if(!bgmStarted){bgmStarted=true;tryPlayBgm();}},{once:false});
-document.addEventListener('scroll',()=>{if(!bgmStarted){bgmStarted=true;tryPlayBgm();}},{once:false});
-setTimeout(()=>{if(!bgmStarted){bgmStarted=true;tryPlayBgm();}},800);
+document.addEventListener('click',e=>{
+  if(e.target && e.target.closest('#musicBtn')) return;
+  if(!bgmStarted){bgmStarted=true;tryPlayBgm();}
+},{once:true});
 
 // 音量滑块初始值同步
 setVol(bgm.volume/BGM_MAX);
