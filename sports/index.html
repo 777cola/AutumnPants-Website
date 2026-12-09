@@ -4,17 +4,484 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>运动 — 戚俊皓</title>
-<meta name="description" data-i18n-meta="page.desc" content="运动记录 — 正在建设中">
+<script>
+if (location.protocol !== 'file:' && /\/sports$/.test(location.pathname)) {
+  history.replaceState(null, '', location.pathname + '/' + location.search + location.hash);
+}
+</script>
+<link rel="canonical" href="https://qijunhao.com/sports/">
+<meta name="description" data-i18n-meta="page.desc" content="赛车、滑雪、高尔夫，以及羽毛球与网球 — 运动板块主页">
 <meta property="og:title" data-i18n-meta="page.ogtitle" content="运动 | 戚俊皓">
-<meta property="og:description" data-i18n-meta="page.ogdesc" content="运动记录 — 还没做好，敬请期待">
+<meta property="og:description" data-i18n-meta="page.ogdesc" content="五项运动，五个独立章节：赛车、滑雪、高尔夫、羽毛球与网球">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃</text></svg>">
-<link rel="stylesheet" href="/fonts/fonts.css">
+<meta property="og:url" content="https://qijunhao.com/sports/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
-</head>
-<body>
+<style>
+/* ============================================================
+   SPORTS HUB — Five-Portal Full-Viewport Stage
+   Primary 3 (Racing · Skiing · Golf) + Supporting 2 (Badminton · Tennis)
+   ============================================================ */
 
-<!-- SVG filter for gooey effect -->
+body.hub-body {
+  background: #0B0D10;
+  color: #F4F5F6;
+  min-height: 100dvh;
+}
+
+.hub-body .navbar {
+  background: rgba(11, 13, 16, 0.42);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+.hub-body .nav-logo { color: #FFFFFF; }
+.hub-body .nav-logo .dot { color: var(--hub-acc, #D5001C); transition: color 0.5s ease; }
+.hub-body .gooey-nav-container nav ul li { color: rgba(255, 255, 255, 0.7); }
+.hub-body .gooey-nav-container nav ul li a:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+.hub-body .gooey-nav-container nav ul li.active a { color: #FFFFFF; background: rgba(255, 255, 255, 0.14); }
+.hub-body .gooey-nav-container nav ul li.nav-building a,
+.hub-body .gooey-nav-container nav ul li.nav-building .nav-sub { color: rgba(255, 255, 255, 0.34); }
+.hub-body .lang-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+.hub-body .lang-item { color: rgba(255, 255, 255, 0.62); }
+.hub-body .lang-item.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.16); }
+.hub-body .lang-item:hover:not(.active) { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); }
+.hub-body .theme-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+}
+.hub-body .theme-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 640px) {
+  .hub-body .nav-logo { white-space: nowrap; flex-shrink: 0; }
+}
+
+.hub-stage {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 64px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hub-backdrops {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #0B0D10;
+  pointer-events: none;
+}
+.hub-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.hub-bg.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hub-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hub-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(9, 11, 15, 0.80) 0%, rgba(9, 11, 15, 0.44) 48%, rgba(9, 11, 15, 0.18) 100%),
+    linear-gradient(180deg, rgba(9, 11, 15, 0.42) 0%, rgba(9, 11, 15, 0) 26%, rgba(9, 11, 15, 0.25) 60%, rgba(9, 11, 15, 0.92) 100%);
+}
+
+.hub-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 1.5rem;
+}
+.hub-copy {
+  max-width: 640px;
+}
+
+.hub-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1.1rem;
+}
+.hub-meta-bar {
+  width: 32px;
+  height: 2px;
+  background: var(--hub-acc, #D5001C);
+  transition: background-color 0.45s ease;
+}
+.hub-role {
+  color: rgba(255, 255, 255, 0.56);
+  font-family: var(--font-cn);
+  font-size: 0.82rem;
+}
+
+.hub-title-wrap {
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.hub-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25em 0.42em;
+  font-family: var(--font-cn);
+  font-size: clamp(3.4rem, 7.6vw, 6.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hub-title.is-switching {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.hub-title .hub-en {
+  font-family: var(--font-display);
+  font-size: 0.28em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hub-desc {
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 34em;
+  min-height: 3.6em;
+  transition: opacity 0.28s ease;
+}
+.hub-desc.is-switching { opacity: 0; }
+
+.hub-facts {
+  margin-top: 1.1rem;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0.02em;
+  transition: opacity 0.28s ease;
+}
+.hub-facts.is-switching { opacity: 0; }
+
+.hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.hub-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.88rem 1.75rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #0E1014;
+  font-family: var(--font-cn);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.28s ease, color 0.28s ease;
+}
+.hub-enter:hover {
+  transform: translateY(-2px);
+  background: var(--hub-acc, #D5001C);
+  color: #FFFFFF;
+}
+.hub-enter .arr {
+  font-family: var(--font-display);
+  transition: transform 0.28s ease;
+}
+.hub-enter:hover .arr {
+  transform: translateX(4px);
+}
+.hub-enter.is-building {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.62);
+  cursor: not-allowed;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hub-enter.is-building:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.62);
+}
+.hub-enter.is-building .arr {
+  display: none;
+}
+
+.hub-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.hub-step-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.hub-step-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.hub-dock-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem 2rem;
+}
+.hub-groups-head {
+  display: grid;
+  grid-template-columns: 4.35fr 1px 1.7fr;
+  gap: 0.85rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.48);
+}
+.hub-groups-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hub-groups-head .g-div { background: transparent; }
+
+.hub-portals {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.hub-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 0.35rem 0.15rem;
+  flex-shrink: 0;
+}
+
+.hub-portal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 118px;
+  padding: 0.95rem 1.05rem;
+  border-radius: 6px;
+  background: rgba(15, 18, 24, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #FFFFFF;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    flex 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hub-portal.is-primary { flex: 1.45; }
+.hub-portal.is-support { flex: 0.85; }
+.hub-portal.is-primary.is-active { flex: 1.95; }
+.hub-portal.is-support.is-active { flex: 1.25; }
+
+.hub-portal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--p-acc, #FFFFFF);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hub-portal.is-active::before,
+.hub-portal:hover::before {
+  transform: scaleX(1);
+}
+.hub-portal.is-active {
+  background: rgba(20, 24, 32, 0.82);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.hub-portal-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.18;
+  transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hub-portal-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hub-portal.is-active .hub-portal-bg,
+.hub-portal:hover .hub-portal-bg {
+  opacity: 0.34;
+  transform: scale(1.04);
+}
+
+.hub-portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.hub-portal-no {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+}
+.hub-portal.is-active .hub-portal-no { color: var(--p-acc, #FFFFFF); }
+.hub-portal-arr {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.hub-portal.is-active .hub-portal-arr,
+.hub-portal:hover .hub-portal-arr {
+  opacity: 0.9;
+  transform: translateX(0);
+}
+.hub-portal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+}
+.hub-portal.is-building .hub-portal-name {
+  color: rgba(255, 255, 255, 0.78);
+}
+.hub-portal.is-building .hub-portal-sub {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.hub-portal-bottom {
+  margin-top: 0.85rem;
+}
+.hub-portal-name {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.hub-portal-sub {
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 960px) {
+  .hub-center { padding: 2rem 1.5rem 1.25rem; }
+  .hub-dock-wrap { padding: 0 1.5rem 1.5rem; }
+  .hub-groups-head { display: none; }
+  .hub-divider { display: none; }
+  .hub-portals {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .hub-portal.is-primary { grid-column: span 2; flex: none; }
+  .hub-portal.is-support { grid-column: span 3; flex: none; }
+  .hub-portal { min-height: 92px; padding: 0.8rem 0.9rem; }
+}
+@media (max-width: 600px) {
+  .hub-stage { min-height: 100svh; }
+  .hub-center { padding: 1.5rem 1.25rem 1rem; align-items: flex-end; }
+  .hub-dock-wrap { padding: 0 1.25rem 1.25rem; }
+  .hub-portals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hub-portal.is-primary:first-child { grid-column: 1 / -1; }
+  .hub-portal.is-primary,
+  .hub-portal.is-support { grid-column: span 1; }
+  .hub-portal { min-height: 76px; padding: 0.72rem 0.85rem; }
+  .hub-portal-name { font-size: 0.98rem; }
+  .hub-portal-sub { display: none; }
+  .hub-actions { margin-top: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-bg, .hub-title, .hub-desc, .hub-facts, .hub-portal, .hub-portal-bg {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body class="hub-body" style="--hub-acc:#D5001C">
+
 <svg class="gooey-filter-svg" aria-hidden="true">
   <defs>
     <filter id="gooeyFilter">
@@ -25,78 +492,374 @@
   </defs>
 </svg>
 
-<!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
-
+    <a href="../index.html" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
     <div class="nav-gooey" id="navGooey"></div>
-
     <div class="nav-right">
       <div class="lang-toggle" id="langToggle">
         <span class="lang-item" data-lang="zh" data-full="简体中文">简<span class="full"><span>简体中文</span></span></span>
         <span class="lang-item" data-lang="hant" data-full="繁體中文">繁<span class="full"><span>繁體中文</span></span></span>
         <span class="lang-item" data-lang="en" data-full="English">EN<span class="full"><span>English</span></span></span>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       </button>
     </div>
   </div>
 </nav>
 
-<div class="container coming-page">
-  <span class="icon">⚽</span>
-  <h1 data-i18n="page.h1">运动</h1>
-  <span class="status" data-i18n="coming.status">还没做好</span>
-  <p data-i18n="coming.desc">这个页面还在施工中<br>运动记录会放在这里</p>
-  <a href="/" class="back-link" data-i18n="coming.back">回到首页</a>
-</div>
+<main class="hub-stage" id="hubStage">
+  <div class="hub-backdrops" aria-hidden="true">
+    <div class="hub-bg is-active" data-bg="0"><img src="images/racing-drift.webp" alt=""></div>
+    <div class="hub-bg" data-bg="1"><img src="images/ski-carve.webp" alt=""></div>
+    <div class="hub-bg" data-bg="2"><img src="images/golf-sunset.webp" alt=""></div>
+    <div class="hub-bg" data-bg="3"><img src="images/badminton-shuttle.webp" alt=""></div>
+    <div class="hub-bg" data-bg="4"><img src="images/tennis-net.webp" alt=""></div>
+  </div>
+  <div class="hub-scrim" aria-hidden="true"></div>
+
+  <section class="hub-center" aria-live="polite">
+    <div class="hub-copy">
+      <div class="hub-meta-line">
+        <span class="hub-meta-bar"></span>
+        <span id="hubIndex">01 / 05</span>
+        <span class="hub-role" id="hubRole">主打</span>
+      </div>
+      <div class="hub-title-wrap">
+        <h1 class="hub-title" id="hubTitle">
+          <span id="hubName">赛车</span>
+          <span class="hub-en" id="hubEn">Motorsport</span>
+        </h1>
+      </div>
+      <p class="hub-desc" id="hubDesc">弯心、刹车点与抓地力边界。从柏油赛道到冰面控滑，在分秒之间追求最干脆的走线。</p>
+      <div class="hub-facts" id="hubFacts">柏油赛道 · 冰雪驾驶 · 场地赛照</div>
+
+      <div class="hub-actions">
+        <a href="racing/index.html" class="hub-enter" id="hubEnter">
+          <span id="hubEnterText">进入赛车</span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+        <div class="hub-stepper" aria-label="依次切换运动项目">
+          <button type="button" class="hub-step-btn" id="hubPrev" aria-label="上一项">‹</button>
+          <button type="button" class="hub-step-btn" id="hubNext" aria-label="下一项">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-dock-wrap" aria-label="五项运动入口">
+    <div class="hub-groups-head">
+      <span data-i18n="group.primary">主打 · 01 — 03</span>
+      <span class="g-div"></span>
+      <span data-i18n="group.support">球场 · 04 — 05</span>
+    </div>
+
+    <div class="hub-portals" id="hubPortals">
+      <a href="racing/index.html" class="hub-portal is-primary is-active" data-idx="0" style="--p-acc:#D5001C">
+        <div class="hub-portal-bg"><img src="images/racing-drift.webp" alt=""></div>
+        <div class="hub-portal-top">
+          <span class="hub-portal-no">01</span>
+          <span class="hub-portal-arr" aria-hidden="true">→</span>
+        </div>
+        <div class="hub-portal-bottom">
+          <div class="hub-portal-name" data-i18n="p0.name">赛车</div>
+          <div class="hub-portal-sub" data-i18n="p0.sub">速度 · 弯道 · 冰雪</div>
+        </div>
+      </a>
+
+      <div role="button" tabindex="0" class="hub-portal is-primary is-building" data-idx="1" aria-disabled="true" style="--p-acc:#7DB0D8">
+        <div class="hub-portal-bg"><img src="images/ski-carve.webp" alt=""></div>
+        <div class="hub-portal-top">
+          <span class="hub-portal-no">02</span>
+          <span class="hub-portal-badge" data-i18n="status.building">构建中</span>
+        </div>
+        <div class="hub-portal-bottom">
+          <div class="hub-portal-name" data-i18n="p1.name">滑雪</div>
+          <div class="hub-portal-sub" data-i18n="p1.sub">纯白 · 雪线 · 滑行</div>
+        </div>
+      </div>
+
+      <div role="button" tabindex="0" class="hub-portal is-primary is-building" data-idx="2" aria-disabled="true" style="--p-acc:#6DBB92">
+        <div class="hub-portal-bg"><img src="images/golf-sunset.webp" alt=""></div>
+        <div class="hub-portal-top">
+          <span class="hub-portal-no">03</span>
+          <span class="hub-portal-badge" data-i18n="status.building">构建中</span>
+        </div>
+        <div class="hub-portal-bottom">
+          <div class="hub-portal-name" data-i18n="p2.name">高尔夫</div>
+          <div class="hub-portal-sub" data-i18n="p2.sub">球道 · 策略 · 十八洞</div>
+        </div>
+      </div>
+
+      <div class="hub-divider" aria-hidden="true"></div>
+
+      <div role="button" tabindex="0" class="hub-portal is-support is-building" data-idx="3" aria-disabled="true" style="--p-acc:#4FC08B">
+        <div class="hub-portal-bg"><img src="images/badminton-shuttle.webp" alt=""></div>
+        <div class="hub-portal-top">
+          <span class="hub-portal-no">04</span>
+          <span class="hub-portal-badge" data-i18n="status.building">构建中</span>
+        </div>
+        <div class="hub-portal-bottom">
+          <div class="hub-portal-name" data-i18n="p3.name">羽毛球</div>
+          <div class="hub-portal-sub" data-i18n="p3.sub">步法 · 节奏 · 对抗</div>
+        </div>
+      </div>
+
+      <div role="button" tabindex="0" class="hub-portal is-support is-building" data-idx="4" aria-disabled="true" style="--p-acc:#DD7A52">
+        <div class="hub-portal-bg"><img src="images/tennis-net.webp" alt=""></div>
+        <div class="hub-portal-top">
+          <span class="hub-portal-no">05</span>
+          <span class="hub-portal-badge" data-i18n="status.building">构建中</span>
+        </div>
+        <div class="hub-portal-bottom">
+          <div class="hub-portal-name" data-i18n="p4.name">网球</div>
+          <div class="hub-portal-sub" data-i18n="p4.sub">红土 · 旋转 · 底线</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <script>
 window.PAGE_I18N = {
   zh: {
-    'page.title':'运动 — 戚俊皓','page.desc':'运动记录 — 正在建设中',
-    'page.ogtitle':'运动 | 戚俊皓','page.ogdesc':'运动记录 — 还没做好，敬请期待',
-    'page.h1':'运动',
-    'coming.status':'还没做好','coming.desc':'这个页面还在施工中<br>运动记录会放在这里','coming.back':'回到首页',
-  },
-  en: {
-    'page.title':'Sport — Qi JunHao','page.desc':'Sport — still in progress',
-    'page.ogtitle':'Sport | Qi JunHao','page.ogdesc':'Sport — not quite ready yet',
-    'page.h1':'Sport',
-    'coming.status':'Not quite ready','coming.desc':'Still putting this one together<br>Sports content lands here soon','coming.back':'Back to Home',
+    'page.title': '运动 — 戚俊皓',
+    'page.desc': '赛车、滑雪、高尔夫，以及羽毛球与网球',
+    'page.ogtitle': '运动 | 戚俊皓',
+    'page.ogdesc': '五项运动，五个独立章节：赛车、滑雪、高尔夫、羽毛球与网球',
+    'group.primary': '主打 · 01 — 03',
+    'group.support': '球场 · 04 — 05',
+    'status.building': '构建中',
+    'p0.name': '赛车', 'p0.sub': '速度 · 弯道 · 冰雪',
+    'p1.name': '滑雪', 'p1.sub': '纯白 · 雪线 · 滑行',
+    'p2.name': '高尔夫', 'p2.sub': '球道 · 策略 · 十八洞',
+    'p3.name': '羽毛球', 'p3.sub': '步法 · 节奏 · 对抗',
+    'p4.name': '网球', 'p4.sub': '红土 · 旋转 · 底线'
   },
   hant: {
-    'page.title':'運動 — 戚俊皓','page.desc':'運動記錄 — 還在整理中',
-    'page.ogtitle':'運動 | 戚俊皓','page.ogdesc':'運動記錄 — 還沒做好，請稍候',
-    'page.h1':'運動',
-    'coming.status':'還沒做好','coming.desc':'這個頁面還在整理中<br>運動記錄稍後補上','coming.back':'回到首頁',
+    'page.title': '運動 — 戚俊皓',
+    'page.desc': '賽車、滑雪、高爾夫，以及羽毛球與網球',
+    'page.ogtitle': '運動 | 戚俊皓',
+    'page.ogdesc': '五項運動，五個獨立章節：賽車、滑雪、高爾夫、羽毛球與網球',
+    'group.primary': '主打 · 01 — 03',
+    'group.support': '球場 · 04 — 05',
+    'status.building': '構建中',
+    'p0.name': '賽車', 'p0.sub': '速度 · 彎道 · 冰雪',
+    'p1.name': '滑雪', 'p1.sub': '純白 · 雪線 · 滑行',
+    'p2.name': '高爾夫', 'p2.sub': '球道 · 策略 · 十八洞',
+    'p3.name': '羽毛球', 'p3.sub': '步法 · 節奏 · 對抗',
+    'p4.name': '網球', 'p4.sub': '紅土 · 旋轉 · 底線'
+  },
+  en: {
+    'page.title': 'Sport — Qi JunHao',
+    'page.desc': 'Racing, Skiing, Golf, Badminton & Tennis',
+    'page.ogtitle': 'Sport | Qi JunHao',
+    'page.ogdesc': 'Five sports, five dedicated chapters.',
+    'group.primary': 'Core · 01 — 03',
+    'group.support': 'Courts · 04 — 05',
+    'status.building': 'Building',
+    'p0.name': 'Racing', 'p0.sub': 'Speed · Apex · Ice',
+    'p1.name': 'Skiing', 'p1.sub': 'White · Carving · Snow',
+    'p2.name': 'Golf', 'p2.sub': 'Fairway · 18 Holes',
+    'p3.name': 'Badminton', 'p3.sub': 'Footwork · Pace',
+    'p4.name': 'Tennis', 'p4.sub': 'Clay · Topspin · Baseline'
   }
 };
 </script>
 <script src="../common.js"></script>
-  <script src="../gooey-nav.js"></script>
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var gooeyContainer = document.getElementById('navGooey');
-    if (gooeyContainer && typeof window.GooeyNav === 'function') {
-      var lang = Prefs.get('lang') || 'zh';
-      window.GooeyNav(gooeyContainer, {
-        items: [
-          { label: '首页', href: '/' },
-          { label: '音乐', href: '/music' },
-          { label: '旅行', href: '/travel' },
-          { label: '摄影', href: '/photography' },
-          { label: '运动', href: '/sports' },
-          { label: '游戏', href: '/gaming' },
-          { label: '简历', href: '/resume' },
-          { label: '联系', href: '/contact' },
-        ],
-        animationTime: 600,
-        particleCount: 12,
-      });
+<script src="../gooey-nav.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var isFile = location.protocol === 'file:';
+  var gooeyContainer = document.getElementById('navGooey');
+  if (gooeyContainer && typeof window.GooeyNav === 'function') {
+    window.GooeyNav(gooeyContainer, {
+      items: isFile ? [
+        { label: '首页', href: '../index.html' },
+        { label: '音乐', href: '../music/index.html' },
+        { label: '旅行', href: '/travel' },
+        { label: '摄影', href: '/photography' },
+        { label: '运动', href: 'index.html' },
+        { label: '游戏', href: '/gaming' },
+        { label: '简历', href: '../resume/index.html' },
+        { label: '联系', href: '../contact/index.html' }
+      ] : [
+        { label: '首页', href: '/' },
+        { label: '音乐', href: '/music' },
+        { label: '旅行', href: '/travel' },
+        { label: '摄影', href: '/photography' },
+        { label: '运动', href: '/sports' },
+        { label: '游戏', href: '/gaming' },
+        { label: '简历', href: '/resume' },
+        { label: '联系', href: '/contact' }
+      ],
+      initialActiveIndex: isFile ? 4 : undefined,
+      animationTime: 600,
+      particleCount: 12
+    });
+  }
+
+  var SPORTS = [
+    {
+      href: 'racing/index.html',
+      building: false,
+      accent: '#D5001C',
+      enSub: 'Motorsport',
+      zh:   { role: '主打', name: '赛车',   desc: '弯心、刹车点与抓地力边界。从柏油赛道到冰面控滑，在分秒之间追求最干脆的走线。', facts: '柏油赛道 · 冰雪驾驶 · 场地赛照', cta: '进入赛车' },
+      hant: { role: '主打', name: '賽車',   desc: '彎心、煞車點與抓地力邊界。從柏油賽道到冰面控滑，在分秒之間追求最乾脆的走線。', facts: '柏油賽道 · 冰雪駕駛 · 場地賽照', cta: '進入賽車' },
+      en:   { role: 'Core', name: 'Racing', desc: 'Apexes, braking points, and the limit of grip — from asphalt circuits to controlled ice slides.', facts: 'Asphalt Circuit · Ice Driving · Racing License', cta: 'Explore Racing' }
+    },
+    {
+      href: '',
+      building: true,
+      accent: '#7DB0D8',
+      enSub: 'Alpine Skiing',
+      zh:   { role: '主打 · 构建中', name: '滑雪',   desc: '开阔纯粹的白色雪山与清冽空气。立刃换向，顺着坡度与重力滑出连贯弧线。', facts: '高寒雪景 · 粉雪 · 刻滑', cta: '构建中' },
+      hant: { role: '主打 · 構建中', name: '滑雪',   desc: '開闊純粹的白色雪山與清冽空氣。立刃換向，順著坡度與重力滑出連貫弧線。', facts: '高寒雪景 · 粉雪 · 刻滑', cta: '構建中' },
+      en:   { role: 'Core · Coming Soon', name: 'Skiing', desc: 'Open white alpine ridges and crisp winter air — tipping on edge and linking smooth carved turns.', facts: 'White Landscapes · Powder · Carving', cta: 'Under Construction' }
+    },
+    {
+      href: '',
+      building: true,
+      accent: '#6DBB92',
+      enSub: 'Golf',
+      zh:   { role: '主打 · 构建中', name: '高尔夫', desc: '十八洞草坪、风向与球杆选择。节奏、精准与克制，决定每一杆的落点与归宿。', facts: '18 洞 · 场均 110 杆 · 破百目标', cta: '构建中' },
+      hant: { role: '主打 · 構建中', name: '高爾夫', desc: '十八洞草坪、風向與球桿選擇。節奏、精準與克制，決定每一桿的落點與歸宿。', facts: '18 洞 · 場均 110 桿 · 破百目標', cta: '構建中' },
+      en:   { role: 'Core · Coming Soon', name: 'Golf', desc: 'Eighteen holes, shifting wind, and club selection — where tempo and restraint decide every shot.', facts: '18 Holes · Avg ~110 · Target Break 100', cta: 'Under Construction' }
+    },
+    {
+      href: '',
+      building: true,
+      accent: '#4FC08B',
+      enSub: 'Badminton',
+      zh:   { role: '球场 · 构建中', name: '羽毛球', desc: '方寸场地内的高速往返。启动、拉吊、网前抢点，胜负常在半步与一瞬之间。', facts: '高速对抗 · 商学院院队', cta: '构建中' },
+      hant: { role: '球場 · 構建中', name: '羽毛球', desc: '方寸場地內的高速往返。啟動、拉吊、網前搶點，勝負常在半步與一瞬之間。', facts: '高速對抗 · 商學院院隊', cta: '構建中' },
+      en:   { role: 'Court · Coming Soon', name: 'Badminton', desc: 'Rapid rallies inside compact court lines — split-step speed, net deception, and decisive smashes.', facts: 'High-Speed Rallies · Business School Team', cta: 'Under Construction' }
+    },
+    {
+      href: '',
+      building: true,
+      accent: '#DD7A52',
+      enSub: 'Tennis',
+      zh:   { role: '球场 · 构建中', name: '网球',   desc: '阳光下的底线较量。蹬转蓄力、上旋压制与发球落点，力量和节奏同样关键。', facts: '底线对拉 · 发球 · 上旋', cta: '构建中' },
+      hant: { role: '球場 · 構建中', name: '網球',   desc: '陽光下的底線較量。蹬轉蓄力、上旋壓制與發球落點，力量和節奏同樣關鍵。', facts: '底線對拉 · 發球 · 上旋', cta: '構建中' },
+      en:   { role: 'Court · Coming Soon', name: 'Tennis', desc: 'Outdoor baseline duels shaped by spin, serve placement, and full-body kinetic chains.', facts: 'Baseline Rallies · Serve · Topspin', cta: 'Under Construction' }
+    }
+  ];
+
+  var cur = 0;
+  var lang = window.Prefs ? (Prefs.get('lang') || 'zh') : 'zh';
+  var bgs = Array.prototype.slice.call(document.querySelectorAll('.hub-bg'));
+  var portals = Array.prototype.slice.call(document.querySelectorAll('.hub-portal'));
+  var indexEl = document.getElementById('hubIndex');
+  var roleEl = document.getElementById('hubRole');
+  var titleEl = document.getElementById('hubTitle');
+  var nameEl = document.getElementById('hubName');
+  var enEl = document.getElementById('hubEn');
+  var descEl = document.getElementById('hubDesc');
+  var factsEl = document.getElementById('hubFacts');
+  var enterEl = document.getElementById('hubEnter');
+  var enterTextEl = document.getElementById('hubEnterText');
+  var switchTimer = null;
+
+  function renderStage(idx, animate) {
+    cur = (idx + SPORTS.length) % SPORTS.length;
+    var sp = SPORTS[cur];
+    var copy = sp[lang] || sp.zh;
+
+    document.body.style.setProperty('--hub-acc', sp.accent);
+    bgs.forEach(function (bg, i) { bg.classList.toggle('is-active', i === cur); });
+    portals.forEach(function (p, i) { p.classList.toggle('is-active', i === cur); });
+
+    if (switchTimer) clearTimeout(switchTimer);
+
+    function applyText() {
+      indexEl.textContent = '0' + (cur + 1) + ' / 05';
+      roleEl.textContent = copy.role;
+      nameEl.textContent = copy.name;
+      enEl.textContent = sp.enSub;
+      descEl.textContent = copy.desc;
+      factsEl.textContent = copy.facts;
+      if (sp.building) {
+        enterEl.removeAttribute('href');
+        enterEl.classList.add('is-building');
+        enterEl.setAttribute('aria-disabled', 'true');
+      } else {
+        enterEl.setAttribute('href', sp.href);
+        enterEl.classList.remove('is-building');
+        enterEl.removeAttribute('aria-disabled');
+      }
+      enterTextEl.textContent = copy.cta;
+      titleEl.classList.remove('is-switching');
+      descEl.classList.remove('is-switching');
+      factsEl.classList.remove('is-switching');
+    }
+
+    if (!animate) {
+      applyText();
+      return;
+    }
+
+    titleEl.classList.add('is-switching');
+    descEl.classList.add('is-switching');
+    factsEl.classList.add('is-switching');
+    switchTimer = setTimeout(applyText, 150);
+  }
+
+  var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+  portals.forEach(function (p, i) {
+    p.addEventListener('mouseenter', function () {
+      if (i !== cur) renderStage(i, true);
+    });
+    p.addEventListener('focus', function () {
+      if (i !== cur) renderStage(i, true);
+    });
+    p.addEventListener('click', function (e) {
+      if (SPORTS[i] && SPORTS[i].building) {
+        e.preventDefault();
+        if (i !== cur) renderStage(i, true);
+        return;
+      }
+      if (isTouch && i !== cur) {
+        e.preventDefault();
+        renderStage(i, true);
+      }
+    });
+    p.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && SPORTS[i] && SPORTS[i].building) {
+        e.preventDefault();
+        if (i !== cur) renderStage(i, true);
+      }
+    });
+  });
+
+  enterEl.addEventListener('click', function (e) {
+    if (SPORTS[cur] && SPORTS[cur].building) e.preventDefault();
+  });
+
+  document.getElementById('hubPrev').addEventListener('click', function () { renderStage(cur - 1, true); });
+  document.getElementById('hubNext').addEventListener('click', function () { renderStage(cur + 1, true); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') renderStage(cur + 1, true);
+    else if (e.key === 'ArrowLeft') renderStage(cur - 1, true);
+    else if (e.key >= '1' && e.key <= '5') renderStage(Number(e.key) - 1, true);
+  });
+
+  document.addEventListener('langchange', function (e) {
+    if (e.detail && e.detail.lang) {
+      lang = e.detail.lang;
+      renderStage(cur, false);
     }
   });
-  </script>
+
+  renderStage(0, false);
+});
+</script>
 </body>
+</html>
