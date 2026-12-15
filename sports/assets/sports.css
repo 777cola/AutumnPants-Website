@@ -26,6 +26,46 @@
   --sp-accent: #EE2B3B;
   --sp-accent-ink: #FFFFFF;
 }
+/* 赛车页全暗色调：子导航同步暗色玻璃态，避免亮色白条割裂画面 */
+.sp--racing .sp-nav {
+  background: rgba(14, 15, 17, 0.84) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+.sp--racing .sp-nav .nav-logo { color: #F2F2F0; }
+.sp--racing .sp-nav .nav-logo .dot { color: #EE2B3B; }
+.sp--racing .sp-nav .mnav-home {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(242, 242, 240, 0.9);
+}
+.sp--racing .sp-nav .mnav-home:hover {
+  background: #EE2B3B;
+  border-color: #EE2B3B;
+  color: #FFFFFF;
+}
+.sp--racing .sp-nav .mnav-tabs { background: rgba(255, 255, 255, 0.07); }
+.sp--racing .sp-nav .mnav-tabs a { color: rgba(242, 242, 240, 0.68); }
+.sp--racing .sp-nav .mnav-tabs a:hover { color: #FFFFFF; }
+.sp--racing .sp-nav .mnav-tabs a.here { background: #EE2B3B; color: #FFFFFF; }
+.sp--racing .sp-nav .sp-tab-building { color: rgba(242, 242, 240, 0.44); }
+.sp--racing .sp-nav .lang-toggle {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+.sp--racing .sp-nav .lang-item { color: rgba(242, 242, 240, 0.62); }
+.sp--racing .sp-nav .lang-item.active { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.sp--racing .sp-nav .lang-item:hover:not(.active) { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+.sp--racing .sp-nav .theme-toggle {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(242, 242, 240, 0.82);
+}
+.sp--racing .sp-nav .theme-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
 
 .sp--skiing {
   --sp-bg: #F2F5F7;
@@ -505,16 +545,20 @@
 .sp-gallery .g-b { grid-column: span 5; }
 .sp-gallery .g-c { grid-column: span 4; }
 .sp-gallery .g-d { grid-column: span 8; }
+.sp-gallery .g-half { grid-column: span 6; }
 .sp-gallery .g-full { grid-column: 1 / -1; }
 .sp-gallery .g-b .sp-figure-frame,
 .sp-gallery .g-a .sp-figure-frame,
 .sp-gallery .g-c .sp-figure-frame,
 .sp-gallery .g-d .sp-figure-frame { height: clamp(220px, 32vw, 460px); }
+.sp-gallery .g-half .sp-figure-frame { height: clamp(300px, 40vw, 540px); }
+.sp-figure.is-hidden { display: none; }
 @media (max-width: 720px) {
   .sp-gallery .g-a,
   .sp-gallery .g-b,
   .sp-gallery .g-c,
-  .sp-gallery .g-d { grid-column: 1 / -1; }
+  .sp-gallery .g-d,
+  .sp-gallery .g-half { grid-column: 1 / -1; }
   .sp-gallery .sp-figure-frame { height: auto !important; aspect-ratio: 3 / 2; }
 }
 
@@ -656,11 +700,19 @@
 @media (max-width: 820px) {
   .sp-nav .mnav-tabs {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     justify-content: flex-start;
+    max-width: 100%;
   }
   .sp-nav .mnav-tabs::-webkit-scrollbar { display: none; }
-  .sp-nav .mnav-tabs a { padding: 6px 11px; flex-shrink: 0; }
+  .sp-nav .mnav-tabs a { padding: 6px 13px; min-height: 36px; flex-shrink: 0; }
+  .sp-nav .sp-tab-building { padding: 4px 11px; min-height: 36px; }
+  .sp-nav .sp-tab-sub { font-size: 0.66rem; }
+  .sp-hero { padding-top: 116px; min-height: 92svh; }
+  .sp-hero-copy { padding-bottom: 2.25rem; }
+  .sp-title { font-size: clamp(2.65rem, 12vw, 4.4rem); margin-bottom: 1.1rem; }
+  .sp-facts { margin-top: 1.85rem; }
 }
 
 .sp-notes-3 {
@@ -792,6 +844,7 @@
 }
 .sp-filter-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.35rem;
 }
 .sp-filter-btn {
@@ -876,8 +929,12 @@
 .sp-lb-prev  { left: 1.5rem; top: 50%; transform: translateY(-50%); }
 .sp-lb-next  { right: 1.5rem; top: 50%; transform: translateY(-50%); }
 @media (max-width: 640px) {
-  .sp-lb-prev { left: 0.6rem; }
-  .sp-lb-next { right: 0.6rem; }
+  .sp-lightbox { padding: 4rem 0.75rem calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+  .sp-lb-img { max-width: 96vw; max-height: 70vh; }
+  .sp-lb-btn { width: 44px; height: 44px; background: rgba(14, 15, 17, 0.72); border-color: rgba(255, 255, 255, 0.28); }
+  .sp-lb-close { top: max(14px, env(safe-area-inset-top, 14px)); right: 14px; }
+  .sp-lb-prev { left: 18px; top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: none; }
+  .sp-lb-next { right: 18px; top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: none; }
 }
 
 /* ============================================================
@@ -935,11 +992,15 @@
   box-shadow: none;
 }
 @media (max-width: 820px) {
-  .sp-hero-ctrl { right: 1.25rem; top: 116px; }
+  .sp-hero-ctrl { right: 1.15rem; top: calc(108px + 0.75rem); min-height: 36px; font-size: 0.78rem; }
 }
 .sp--racing .sp-hero::after {
   background:
     linear-gradient(180deg, rgba(10, 11, 14, 0.52) 0%, rgba(10, 11, 14, 0.14) 30%, rgba(10, 11, 14, 0.24) 55%, rgba(10, 11, 14, 0.86) 100%);
+}
+.sp--skiing .sp-hero::after {
+  background:
+    linear-gradient(180deg, rgba(10, 18, 28, 0.44) 0%, rgba(10, 18, 28, 0.10) 32%, rgba(10, 18, 28, 0.28) 58%, rgba(10, 18, 28, 0.84) 100%);
 }
 
 /* ----- 赛道日实录数据卡 ----- */
@@ -1245,6 +1306,12 @@
   box-shadow: 0 32px 96px rgba(0, 0, 0, 0.65);
   outline: none;
 }
+.sp-vm-video.is-portrait {
+  width: auto;
+  max-width: 100%;
+  height: min(74vh, 680px);
+  aspect-ratio: 3 / 4;
+}
 .sp-vm-bar {
   width: 100%;
   display: flex;
@@ -1270,7 +1337,17 @@
   white-space: nowrap;
 }
 @media (max-width: 720px) {
-  .sp-video-modal { padding: 3.5rem 1rem 1.5rem; }
+  .sp-sec { padding: 3.5rem 0; }
+  .sp-figure figcaption { flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.84rem; }
+  .sp-tele-val { white-space: normal; font-size: clamp(1.3rem, 5.5vw, 1.8rem); }
+  .sp-filter-btn { min-height: 38px; padding: 7px 14px; font-size: 0.84rem; }
+  .sp-next, .sp-next-inner { min-height: 42vh; }
+  .sp-next-inner { padding-top: 2.5rem; padding-bottom: 2.25rem; }
+  .sp-next-name { flex-wrap: wrap; font-size: clamp(2.1rem, 10vw, 3.6rem); }
+  .sp-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .sp-video-modal { padding: 4rem 0.85rem calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+  .sp-vm-stage { width: 100%; }
+  .sp-vm-video.is-portrait { height: min(62vh, 520px); }
   .sp-gallery .sp-figure.is-portrait .sp-figure-frame { aspect-ratio: 3 / 4; }
 }
 @media (prefers-reduced-motion: reduce) {

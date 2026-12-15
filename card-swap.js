@@ -77,6 +77,7 @@
     var easing = opts.easing || 'elastic';
     var onCardClick = opts.onCardClick || null;
     var buildingText = opts.buildingText || '网站制作中';
+    var ctaText = opts.ctaText || '探索 →';
 
     var total = items.length;
     if (total === 0) return;
@@ -89,12 +90,18 @@
 
     var refs = [];
     var ctas = [];
+    var pills = [];
     var order = items.map(function (_, i) { return i; });
+    var activeMobileIdx = 0;
+
+    function isMobileView() {
+      return window.innerWidth <= 900;
+    }
 
     /* ─── Build cards ─── */
     items.forEach(function (item, idx) {
       var card = document.createElement('div');
-      card.className = 'card';
+      card.className = 'card' + (item.image ? '' : ' is-building-card');
       card.style.width = width + 'px';
       card.style.height = height + 'px';
       card.style.background = '#ffffff';
@@ -110,19 +117,22 @@
       hdr.className = 'card-header';
       hdr.style.background = 'rgba(240,227,200,0.5)';
       hdr.style.color = '#1a2332';
-      hdr.innerHTML = getIcon(item.icon) + '<span class="card-label">' + (item.label || item.text) + '</span><span class="card-cta">探索 →</span>';
+      hdr.innerHTML = getIcon(item.icon) + '<span class="card-label">' + (item.label || item.text) + '</span><span class="card-cta">' + ctaText + '</span>';
       card.appendChild(hdr);
 
       var ctaEl = hdr.querySelector('.card-cta');
       ctas.push(ctaEl);
 
       /* === CTA "探索" click: press animation + navigate === */
-      ctaEl.addEventListener('click', function (e) {
-        e.stopPropagation();
+      function navigateCard() {
         if (ctaEl.dataset.navigating === '1') return;
-        // Safety: if this card is NOT at the front, only bring it forward (no navigation)
-        if (order[0] !== idx) { bringToFront(idx); return; }
+        if (!item.href) return;
         ctaEl.dataset.navigating = '1';
+
+        if (isMobileView()) {
+          window.location.href = item.href;
+          return;
+        }
 
         var accent = item.accent || '#3B82F6';
         var glow = hexToRgba(accent, 0.45);
@@ -145,8 +155,14 @@
           }, 0);
 
         setTimeout(function () {
-          if (item.href) window.location.href = item.href;
+          window.location.href = item.href;
         }, 600);
+      }
+
+      ctaEl.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!isMobileView() && order[0] !== idx) { bringToFront(idx); return; }
+        navigateCard();
       });
 
       /* === Card Body === */
@@ -172,6 +188,13 @@
       refs.push(card);
 
       card.addEventListener('click', function () {
+        if (isMobileView()) {
+          if (item.image && item.href) {
+            navigateCard();
+          }
+          if (onCardClick) onCardClick(idx, item);
+          return;
+        }
         bringToFront(idx);
         if (onCardClick) onCardClick(idx, item);
       });
@@ -179,9 +202,97 @@
       initPixelHover(ctaEl, card, canvas, width, height);
     });
 
+    /* ─── Mobile pill dock (sibling right below container) ─── */
+    var dock = document.createElement('div');
+    dock.className = 'card-swap-dock';
+    var pillsWrap = document.createElement('div');
+    pillsWrap.className = 'card-swap-pills';
+    items.forEach(function (item, idx) {
+      var pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'card-swap-pill' + (idx === 0 ? ' active' : '') + (item.image ? '' : ' is-building');
+      pill.style.setProperty('--pill-acc', item.accent || '#3B82F6');
+      pill.innerHTML = '<span class="pill-dot" aria-hidden="true"></span><span class="pill-text">' + (item.label || item.text) + '</span>';
+      pill.addEventListener('click', function () {
+        activeMobileIdx = idx;
+        updateMobilePills(idx);
+        refs[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      pillsWrap.appendChild(pill);
+      pills.push(pill);
+    });
+    dock.appendChild(pillsWrap);
+    if (container.parentNode) {
+      container.parentNode.insertBefore(dock, container.nextSibling);
+    }
+
+    function updateMobilePills(idx) {
+      pills.forEach(function (p, i) {
+        p.classList.toggle('active', i === idx);
+      });
+    }
+
+    function syncPillLabels() {
+      refs.forEach(function (card, i) {
+        var lbl = card.querySelector('.card-label');
+        var pt = pills[i] && pills[i].querySelector('.pill-text');
+        if (lbl && pt) pt.textContent = lbl.textContent;
+      });
+    }
+    document.addEventListener('langchange', function () {
+      setTimeout(syncPillLabels, 30);
+    });
+    setTimeout(syncPillLabels, 120);
+
+    var scrollTimer = null;
+    container.addEventListener('scroll', function () {
+      if (!isMobileView()) return;
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var center = container.scrollLeft + container.clientWidth / 2;
+        var bestIdx = 0;
+        var bestDist = Infinity;
+        refs.forEach(function (card, i) {
+          var cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          var dist = Math.abs(cardCenter - center);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+        });
+        activeMobileIdx = bestIdx;
+        updateMobilePills(bestIdx);
+      }, 60);
+    }, { passive: true });
+
+    var wasMobile = null;
+    function applyLayoutMode() {
+      var mob = isMobileView();
+      if (mob === wasMobile) return;
+      wasMobile = mob;
+      if (mob) {
+        container.classList.add('is-mobile-deck');
+        refs.forEach(function (card) {
+          gsap.killTweensOf(card);
+          gsap.set(card, { clearProps: 'transform,zIndex' });
+        });
+        updateMobilePills(activeMobileIdx);
+      } else {
+        container.classList.remove('is-mobile-deck');
+        container.style.width = width + 'px';
+        container.style.height = height + 'px';
+        refs.forEach(function (card) {
+          card.style.width = width + 'px';
+          card.style.height = height + 'px';
+        });
+        placeAll();
+        updateFrontCta();
+      }
+    }
+
     /* ─── Initial placement ─── */
-    placeAll();
-    updateFrontCta();
+    applyLayoutMode();
+    window.addEventListener('resize', applyLayoutMode);
+    window.addEventListener('pageshow', function () {
+      ctas.forEach(function (c) { delete c.dataset.navigating; });
+    });
 
     function placeAll() {
       order.forEach(function (id, i) {

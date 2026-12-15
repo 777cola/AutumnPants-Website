@@ -475,30 +475,150 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 /* ============================================
    Responsive
    ============================================ */
-@media (max-width: 768px) {
-  .music-page { position: relative; overflow-y: auto; }
-  html, body { height: auto; overflow: auto; }
-  .top-section { flex: 0 0 auto; padding: 4rem 2rem 1.5rem; }
-  .mid-section { flex-direction: column; }
-  .col-1, .col-2, .col-3, .col-4 { flex: none !important; min-height: 120px; width: auto; }
-  .col-1 { min-height: 150px; }
-  .col::before { left: 0; right: 0; transform: none; }
-  .col-highlight { left: 0; right: 0; transform: none; }
+@media (max-width: 900px) {
+  html, body { height: auto; overflow-x: hidden; overflow-y: auto; }
+  .music-page {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 100dvh;
+    width: 100%;
+    overflow: visible;
+  }
+  .top-section {
+    flex: none;
+    padding: calc(56px + 2.25rem) 1.5rem 1.75rem;
+  }
+  .top-staff {
+    top: calc(50% + 1.1rem);
+    opacity: 0.72;
+  }
+  .top-title .char {
+    font-size: clamp(2.85rem, 11vw, 3.8rem);
+  }
+  .top-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    max-width: 300px;
+  }
+  .mid-section {
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem 1.15rem 1.5rem;
+    overflow: visible;
+  }
+  .col, .col-1, .col-2, .col-3, .col-4 {
+    flex: none !important;
+    width: 100% !important;
+    min-height: 152px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+  .col-bg-wrap {
+    inset: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+  }
+  .col-bgimg {
+    inset: 0;
+    transform: none;
+    filter: saturate(0.85) brightness(0.6) blur(1.5px);
+  }
+  .col::before {
+    inset: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    background: linear-gradient(90deg, rgba(10, 22, 46, 0.84) 0%, rgba(10, 22, 46, 0.58) 65%, rgba(10, 22, 46, 0.34) 100%);
+  }
+  .col-highlight {
+    inset: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+  }
   .col::after { display: none; }
-  .col-char { font-size: clamp(1.8rem, 7vw, 2.5rem); margin-bottom: 0.4rem; }
-  .col-desc { max-width: 220px; opacity: 1; transform: none; }
-  .col-stat { opacity: 1; transform: none; }
-  .col-arrow { opacity: 1; transform: none; bottom: 0.75rem; right: 1rem; }
-  .col:hover .col-char { transform: none; margin-bottom: 0.4rem; }
-  .col:hover .col-rule { width: 20px; }
-  .mid-section:has(.col-1:hover) .col-1,
-  .mid-section:has(.col-1:hover) .col-2,
-  .mid-section:has(.col-2:hover) .col-1,
-  .mid-section:has(.col-2:hover) .col-2,
-  .mid-section:has(.col-3:hover) .col-1,
-  .mid-section:has(.col-3:hover) .col-3,
-  .mid-section:has(.col-4:hover) .col-4,
-  .mid-section:has(.col-4:hover) .col-1 { flex: none !important; }
+  .col-1 .col-inner,
+  .col-2 .col-inner,
+  .col-3 .col-inner,
+  .col-4 .col-inner {
+    transform: none !important;
+    height: auto;
+    overflow: visible;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1.25rem 3.75rem 1.25rem 1.3rem;
+  }
+  .col-char {
+    font-size: clamp(1.9rem, 7.5vw, 2.4rem);
+    font-weight: 300;
+    margin-bottom: 0.35rem;
+  }
+  .col-rule {
+    margin: 0 0 0.45rem;
+    width: 24px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .col-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.96);
+    margin-bottom: 0.15rem;
+  }
+  .col-sub {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 0.35rem;
+  }
+  .col-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.55;
+    max-width: none;
+    opacity: 1;
+    transform: none;
+  }
+  .col-stat {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    margin-top: 0.55rem;
+    opacity: 1;
+    transform: none;
+  }
+  .col-arrow {
+    opacity: 1;
+    top: 50%;
+    bottom: auto;
+    right: 1rem;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .col-arrow svg {
+    width: 15px;
+    height: 15px;
+    stroke: rgba(255, 255, 255, 0.92);
+  }
+  .col:hover .col-char { transform: none; margin-bottom: 0.35rem; }
+  .col:hover .col-rule { width: 24px; }
+  .col:hover .col-arrow { transform: translateY(-50%); }
+  .mid-section:has(.col-1:hover) .col,
+  .mid-section:has(.col-2:hover) .col,
+  .mid-section:has(.col-3:hover) .col,
+  .mid-section:has(.col-4:hover) .col { flex: none !important; }
+  .music-page .footer { padding: 1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px)) !important; }
+  .music-page .footer .footer-text { font-size: 0.8rem !important; }
 }
 [data-theme="dark"] .col-1::before,
 [data-theme="dark"] .col-2::before,
@@ -583,7 +703,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
       <div class="col-bg-wrap"><div class="col-bgimg" style="background-image:url('首页封面/听 封面.webp')"></div></div>
       <div class="col-highlight"></div>
       <div class="col-arrow">
-        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
       <div class="col-inner">
         <div class="col-char" data-i18n="col1.char">听</div>
@@ -603,7 +723,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
       <div class="col-bg-wrap"><div class="col-bgimg" style="background-image:url('首页封面/赏 封面.webp')"></div></div>
       <div class="col-highlight"></div>
       <div class="col-arrow">
-        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
       <div class="col-inner">
         <div class="col-char" data-i18n="col2.char">赏</div>
@@ -623,7 +743,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
       <div class="col-bg-wrap"><div class="col-bgimg" style="background-image:url('首页封面/演 封面.webp');background-position:98% center;"></div></div>
       <div class="col-highlight"></div>
       <div class="col-arrow">
-        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
       <div class="col-inner">
         <div class="col-char" data-i18n="col3.char">演</div>
@@ -643,7 +763,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
       <div class="col-bg-wrap"><div class="col-bgimg" style="background-image:url('首页封面/创 封面.webp')"></div></div>
       <div class="col-highlight"></div>
       <div class="col-arrow">
-        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
       <div class="col-inner">
         <div class="col-char" data-i18n="col4.char">创</div>
@@ -778,3 +898,4 @@ loadLang();
   });
   </script>
 </body>
+</html>

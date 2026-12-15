@@ -94,8 +94,8 @@
   }
 
   function initLightbox() {
-    var items = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
-    if (!items.length) return;
+    var allItems = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+    if (!allItems.length) return;
 
     var lb = document.createElement('div');
     lb.className = 'sp-lightbox';
@@ -111,11 +111,23 @@
 
     var imgEl = lb.querySelector('.sp-lb-img');
     var capEl = lb.querySelector('.sp-lb-cap');
+    var activeGroup = allItems;
     var cur = 0;
 
+    function getGroup(fig) {
+      var gallery = fig.closest('.sp-gallery');
+      if (gallery) {
+        return Array.prototype.slice.call(gallery.querySelectorAll('[data-lightbox]:not(.is-hidden)'));
+      }
+      return allItems.filter(function (el) {
+        return !el.closest('.sp-gallery') && !el.classList.contains('is-hidden');
+      });
+    }
+
     function show(idx) {
-      cur = (idx + items.length) % items.length;
-      var fig = items[cur];
+      if (!activeGroup.length) return;
+      cur = (idx + activeGroup.length) % activeGroup.length;
+      var fig = activeGroup[cur];
       var srcImg = fig.querySelector('img');
       var cap = fig.querySelector('figcaption span') || fig.querySelector('figcaption');
       imgEl.src = srcImg ? srcImg.currentSrc || srcImg.src : '';
@@ -130,15 +142,32 @@
       document.body.style.overflow = '';
     }
 
-    items.forEach(function (fig, i) {
+    allItems.forEach(function (fig) {
       var frame = fig.querySelector('.sp-figure-frame') || fig;
-      frame.addEventListener('click', function () { show(i); });
+      frame.addEventListener('click', function () {
+        activeGroup = getGroup(fig);
+        var pos = activeGroup.indexOf(fig);
+        show(pos >= 0 ? pos : 0);
+      });
     });
 
     lb.querySelector('.sp-lb-close').addEventListener('click', close);
     lb.querySelector('.sp-lb-prev').addEventListener('click', function () { show(cur - 1); });
     lb.querySelector('.sp-lb-next').addEventListener('click', function () { show(cur + 1); });
     lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+
+    var lbTouchX = null;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) lbTouchX = e.touches[0].clientX;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (lbTouchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - lbTouchX;
+      lbTouchX = null;
+      if (Math.abs(dx) > 48 && activeGroup.length > 1) {
+        show(dx > 0 ? cur - 1 : cur + 1);
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', function (e) {
       if (!lb.classList.contains('is-open')) return;
@@ -186,7 +215,9 @@
       var titleNode = card.querySelector('.sp-reel-title');
       var subNode = card.querySelector('.sp-reel-sub');
 
+      var isPortrait = card.hasAttribute('data-video-portrait');
       vidEl.pause();
+      vidEl.classList.toggle('is-portrait', isPortrait);
       vidEl.poster = img ? (img.currentSrc || img.src) : '';
       vidEl.src = src;
       vidEl.currentTime = 0;
@@ -218,6 +249,19 @@
     modal.querySelector('.sp-lb-prev').addEventListener('click', function () { open(cur - 1); });
     modal.querySelector('.sp-lb-next').addEventListener('click', function () { open(cur + 1); });
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+
+    var vmTouchX = null;
+    modal.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) vmTouchX = e.touches[0].clientX;
+    }, { passive: true });
+    modal.addEventListener('touchend', function (e) {
+      if (vmTouchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - vmTouchX;
+      vmTouchX = null;
+      if (Math.abs(dx) > 54 && reels.length > 1) {
+        open(dx > 0 ? cur - 1 : cur + 1);
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', function (e) {
       if (!modal.classList.contains('is-open')) return;
@@ -288,6 +332,116 @@
 
     render();
     document.addEventListener('langchange', render);
+  }
+
+  function initSkiingLog() {
+    var root = document.getElementById('skiingLogRoot');
+    if (!root || !window.SPORTS_ARCHIVE || !window.SPORTS_ARCHIVE.skiing) return;
+    var trips = window.SPORTS_ARCHIVE.skiing.trips || [];
+    if (!trips.length) return;
+
+    function pick(val, lang) {
+      if (val && typeof val === 'object') return val[lang] || val.zh || '';
+      return val || '';
+    }
+
+    function render() {
+      var lang = window.Prefs ? (Prefs.get('lang') || 'zh') : 'zh';
+      var labels = {
+        zh:   { gearK: '装备与时段', hlK: '行程亮点' },
+        hant: { gearK: '裝備與時段', hlK: '行程亮點' },
+        en:   { gearK: 'Setup', hlK: 'Highlights' }
+      }[lang] || { gearK: '装备与时段', hlK: '行程亮点' };
+
+      root.className = 'sp-session-list';
+      root.innerHTML = trips.map(function (t) {
+        var gear = pick(t.gear, lang);
+        var hls = pick(t.highlights, lang);
+        return (
+          '<article class="sp-session-card">' +
+            '<div class="sp-session-head">' +
+              '<span class="sp-session-eyebrow">' + (t.date || '') + ' · ' + pick(t.style, lang) + '</span>' +
+              '<span class="sp-session-sub">' + pick(t.location, lang) + '</span>' +
+              '<h3 class="sp-session-title">' + pick(t.resort, lang) + '</h3>' +
+            '</div>' +
+            '<div class="sp-telemetry">' +
+              '<div class="sp-tele-cell">' +
+                '<div class="sp-tele-val is-accent">' + pick(t.m1Val, lang) + '</div>' +
+                '<div class="sp-tele-lbl">' + pick(t.m1Lbl, lang) + '</div>' +
+              '</div>' +
+              '<div class="sp-tele-cell">' +
+                '<div class="sp-tele-val">' + pick(t.m2Val, lang) + '</div>' +
+                '<div class="sp-tele-lbl">' + pick(t.m2Lbl, lang) + '</div>' +
+              '</div>' +
+              '<div class="sp-tele-cell">' +
+                '<div class="sp-tele-val">' + pick(t.m3Val, lang) + '</div>' +
+                '<div class="sp-tele-lbl">' + pick(t.m3Lbl, lang) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sp-spec-rows">' +
+              '<div class="sp-spec-row">' +
+                '<span class="sp-spec-k">' + labels.gearK + '</span>' +
+                '<div class="sp-chips">' + (Array.isArray(gear) ? gear : []).map(function (g) { return '<span class="sp-chip">' + g + '</span>'; }).join('') + '</div>' +
+              '</div>' +
+              '<div class="sp-spec-row">' +
+                '<span class="sp-spec-k">' + labels.hlK + '</span>' +
+                '<div class="sp-chips">' + (Array.isArray(hls) ? hls : []).map(function (h) { return '<span class="sp-chip">' + h + '</span>'; }).join('') + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    render();
+    document.addEventListener('langchange', render);
+  }
+
+  function initGalleryFilter() {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-filter]'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('.sp-gallery [data-resort]'));
+    if (!btns.length || !items.length) return;
+    var summaryEl = document.getElementById('skiGallerySummary');
+    var current = 'all';
+
+    function updateSummary(shown) {
+      if (!summaryEl) return;
+      var lang = window.Prefs ? (Prefs.get('lang') || 'zh') : 'zh';
+      if (lang === 'en') summaryEl.textContent = shown + ' photos · Click to zoom';
+      else if (lang === 'hant') summaryEl.textContent = '顯示 ' + shown + ' 張實拍 · 點擊可全螢幕檢視';
+      else summaryEl.textContent = '显示 ' + shown + ' 张实拍 · 点击可全屏查看';
+    }
+
+    function apply(filterVal) {
+      current = filterVal || 'all';
+      var shown = 0;
+      items.forEach(function (el) {
+        var match = current === 'all' || el.getAttribute('data-resort') === current;
+        el.classList.toggle('is-hidden', !match);
+        if (match) {
+          el.classList.add('is-in');
+          shown++;
+        }
+      });
+      btns.forEach(function (b) {
+        var active = b.getAttribute('data-gallery-filter') === current;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      updateSummary(shown);
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        apply(btn.getAttribute('data-gallery-filter'));
+      });
+    });
+
+    apply('all');
+    document.addEventListener('langchange', function () {
+      var shown = items.filter(function (el) { return !el.classList.contains('is-hidden'); }).length;
+      updateSummary(shown);
+    });
   }
 
   function initGolfLedger() {
@@ -366,7 +520,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+      }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
       targets.forEach(function (el) { io.observe(el); });
     } else {
       targets.forEach(function (el) { el.classList.add('is-in'); });
@@ -376,6 +530,8 @@
     initLightbox();
     initVideoModal();
     initRacingLog();
+    initSkiingLog();
+    initGalleryFilter();
     initGolfLedger();
   });
 })();

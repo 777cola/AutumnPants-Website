@@ -51,6 +51,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://qijunhao.com/sports/skiing/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://qijunhao.com/gaming/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

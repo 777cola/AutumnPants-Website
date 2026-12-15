@@ -11,83 +11,11 @@
 <meta property="og:title" data-i18n-meta="page.ogtitle" content="摄影 | 戚俊皓">
 <meta property="og:description" data-i18n-meta="page.ogdesc" content="摄影作品 — 还没做好，敬请期待">
 <meta property="og:type" content="website">
-<text y='.9em' font-size='90'>📷</text></svg>">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
 <style>
-:root {
-  --bg: #ffffff;
-  --text: #1a2332;
-  --text-secondary: #5a6a7e;
-  --text-muted: #8a9baa;
-  --accent: #F59E0B;
-  --accent-light: #FBBF24;
-  --border: #e2e8f0;
-  --radius: 16px;
-  --font-sans: 'Instrument Sans', -apple-system, sans-serif;
-  --font-cn: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: var(--font-cn);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  -webkit-font-smoothing: antialiased;
-}
-.container {
-  text-align: center;
-  padding: 2rem;
-}
-.icon {
-  font-size: 4rem;
-  margin-bottom: 1.5rem;
-  display: block;
-}
-h1 {
-  font-family: var(--font-sans);
-  font-size: 2.5rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  letter-spacing: -0.02em;
-}
-.status {
-  display: inline-block;
-  padding: 0.35rem 1.2rem;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  background: rgba(245,158,11,0.08);
-  color: var(--accent);
-  border: 1px solid rgba(245,158,11,0.15);
-  margin-bottom: 1.5rem;
-}
-p {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.8;
-  max-width: 400px;
-  margin: 0 auto 2rem;
-}
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: opacity 0.2s;
-}
-.back-link:hover { opacity: 0.7; }
-.back-link::before {
-  content: '←';
-  font-size: 1.1rem;
-}
+:root { --accent: #F59E0B; --accent-light: #FBBF24; --accent-subtle: rgba(245,158,11,0.09); --accent-border: rgba(245,158,11,0.22); }
+[data-theme="dark"] { --accent: #FBBF24; --accent-subtle: rgba(251,191,36,0.12); --accent-border: rgba(251,191,36,0.25); }
 </style>
 </head>
 <body>
@@ -163,3 +91,4 @@ window.PAGE_I18N = {
   });
   </script>
 </body>
+</html>

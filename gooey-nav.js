@@ -208,6 +208,103 @@
       ro.observe(container);
     }
 
+    /* ---- mobile menu button + glass drawer (<= 900px) ---- */
+    var navbarEl = container.closest('.navbar');
+    var navRight = navbarEl ? navbarEl.querySelector('.nav-right') : null;
+    var mobileBtn = null, mobileDrawer = null, mobileBackdrop = null;
+    if (navbarEl && navRight && !navbarEl.classList.contains('music-navbar') && !navbarEl.querySelector('.mobile-menu-btn')) {
+      mobileBtn = document.createElement('button');
+      mobileBtn.type = 'button';
+      mobileBtn.className = 'mobile-menu-btn';
+      mobileBtn.setAttribute('aria-label', '打开导航菜单');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileBtn.innerHTML = '<span class="mm-lines"><span></span><span></span><span></span></span>';
+      navRight.appendChild(mobileBtn);
+
+      mobileBackdrop = document.createElement('div');
+      mobileBackdrop.className = 'mobile-nav-backdrop';
+      mobileBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(mobileBackdrop);
+
+      mobileDrawer = document.createElement('div');
+      mobileDrawer.className = 'mobile-nav-drawer';
+      mobileDrawer.setAttribute('role', 'navigation');
+      mobileDrawer.setAttribute('aria-label', '主导航');
+      var grid = document.createElement('div');
+      grid.className = 'mobile-nav-grid';
+
+      var drawerLinks = [];
+      items.forEach(function (item, idx) {
+        var building = BUILDING_HREF.test(item.href || '');
+        var el = document.createElement(building ? 'span' : 'a');
+        el.className = 'mobile-nav-item' + (idx === activeIndex ? ' active' : '') + (building ? ' is-building' : '');
+        if (!building) {
+          el.href = item.href || '#';
+        } else {
+          el.setAttribute('aria-disabled', 'true');
+        }
+        var labelSpan = document.createElement('span');
+        labelSpan.className = 'mobile-nav-label';
+        labelSpan.textContent = item.label;
+        el.appendChild(labelSpan);
+
+        var badgeSpan = null;
+        if (building) {
+          badgeSpan = document.createElement('span');
+          badgeSpan.className = 'mobile-nav-badge';
+          var _lang = (window.Prefs && window.Prefs.get('lang')) || (function(){ try { return localStorage.getItem('lang'); } catch(e){ return null; } })() || 'zh';
+          badgeSpan.textContent = _lang === 'en' ? 'Soon' : (_lang === 'hant' ? '建置中' : '构建中');
+          el.appendChild(badgeSpan);
+        }
+        if (!building) {
+          el.addEventListener('click', function () { setDrawerOpen(false); });
+        }
+        grid.appendChild(el);
+        drawerLinks.push({ el: el, label: labelSpan, badge: badgeSpan, building: building });
+      });
+
+      mobileDrawer.appendChild(grid);
+      document.body.appendChild(mobileDrawer);
+
+      function setDrawerOpen(open) {
+        mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.classList.toggle('open', open);
+        mobileBackdrop.classList.toggle('open', open);
+        document.body.classList.toggle('nav-drawer-open', open);
+      }
+
+      mobileBtn.addEventListener('click', function () {
+        var isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+        setDrawerOpen(!isOpen);
+      });
+      mobileBackdrop.addEventListener('click', function () { setDrawerOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) setDrawerOpen(false);
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 900 && mobileDrawer.classList.contains('open')) setDrawerOpen(false);
+      });
+
+      function syncDrawerLabels() {
+        var lang = (window.Prefs && window.Prefs.get('lang')) || 'zh';
+        var navAnchors = navEl.querySelectorAll('ul li a');
+        var subText = lang === 'en' ? 'Soon' : (lang === 'hant' ? '建置中' : '构建中');
+        drawerLinks.forEach(function (entry, i) {
+          if (navAnchors[i] && navAnchors[i].textContent) {
+            entry.label.textContent = navAnchors[i].textContent;
+          }
+          if (entry.badge) entry.badge.textContent = subText;
+        });
+        mobileBtn.setAttribute('aria-label', lang === 'en' ? 'Toggle navigation menu' : (lang === 'hant' ? '切換導覽選單' : '打开导航菜单'));
+      }
+
+      document.addEventListener('langchange', function () {
+        setTimeout(syncDrawerLabels, 30);
+      });
+      setTimeout(syncDrawerLabels, 120);
+      setTimeout(syncDrawerLabels, 700);
+    }
+
     return {
       setActive: function (idx) {
         var lis = navEl.querySelectorAll('li');
@@ -215,6 +312,9 @@
       },
       destroy: function () {
         if (window.ResizeObserver) ro && ro.disconnect();
+        if (mobileBtn && mobileBtn.parentNode) mobileBtn.parentNode.removeChild(mobileBtn);
+        if (mobileDrawer && mobileDrawer.parentNode) mobileDrawer.parentNode.removeChild(mobileDrawer);
+        if (mobileBackdrop && mobileBackdrop.parentNode) mobileBackdrop.parentNode.removeChild(mobileBackdrop);
       }
     };
   };

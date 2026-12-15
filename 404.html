@@ -8,7 +8,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>首页 · 页面不存在 — 戚俊皓</title>
 <meta name="robots" content="noindex, follow">
-<text y='.9em' font-size='90'>🏠</text></svg>">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <style>
@@ -22,20 +21,25 @@
   .nf-code {
     font-family: var(--font-display, 'Instrument Sans', sans-serif);
     font-size: clamp(5rem, 18vw, 11rem); font-weight: 700; line-height: 1;
-    letter-spacing: -0.05em; color: #1A4B8C; opacity: .16; margin: 0;
+    letter-spacing: -0.05em; color: var(--accent); opacity: .18; margin: 0;
   }
-  .nf-title { font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 600; margin-top: -1rem; }
-  .nf-desc { color: var(--text-secondary); font-size: 1rem; line-height: 1.9; max-width: 34rem; margin-top: .9rem; }
-  .nf-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 2.25rem; }
+  .nf-title { font-size: clamp(1.35rem, 4.5vw, 1.9rem); font-weight: 600; margin-top: -0.8rem; }
+  .nf-desc { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.85; max-width: 34rem; margin-top: .9rem; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 2rem; }
   .nf-btn {
-    display: inline-flex; align-items: center; gap: .4rem;
-    padding: .7rem 1.5rem; border-radius: 999px; font-size: .92rem; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    min-height: 44px; padding: .7rem 1.5rem; border-radius: 999px; font-size: .92rem; font-weight: 500;
     text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease;
   }
-  .nf-btn.primary { background: #1A4B8C; color: #fff; border: 1px solid #1A4B8C; }
+  .nf-btn.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
   .nf-btn.primary:hover { transform: translateY(-2px); }
   .nf-btn.ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
-  .nf-btn.ghost:hover { border-color: #1A4B8C; color: #1A4B8C; }
+  .nf-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 480px) {
+    .nf-wrap { padding: 5.5rem 1.25rem 3rem; }
+    .nf-actions { width: 100%; max-width: 300px; flex-direction: column; }
+    .nf-btn { width: 100%; }
+  }
   @media (prefers-reduced-motion: reduce) { .nf-btn, .nf-btn.primary:hover { transition: none; transform: none; } }
 </style>
 </head>

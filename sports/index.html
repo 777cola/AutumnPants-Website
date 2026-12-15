@@ -25,7 +25,6 @@ if (location.protocol !== 'file:' && /\/sports$/.test(location.pathname)) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qijunhao.com/sports/og-cover.jpg">
-<text y='.9em' font-size='90'>🏁</text></svg>">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
 <style>
@@ -70,6 +69,41 @@ body.hub-body {
   border-color: rgba(255, 255, 255, 0.4);
   color: #FFFFFF;
   background: rgba(255, 255, 255, 0.14);
+}
+.hub-body .mobile-menu-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+.hub-body .mobile-menu-btn:hover,
+.hub-body .mobile-menu-btn[aria-expanded="true"] {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+.hub-body .mobile-nav-drawer {
+  background: rgba(11, 13, 18, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+.hub-body .mobile-nav-item {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+}
+.hub-body .mobile-nav-item.active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--hub-acc, #D5001C);
+  color: #FFFFFF;
+}
+.hub-body .mobile-nav-item.active::after {
+  background: var(--hub-acc, #D5001C);
+}
+.hub-body .mobile-nav-item.is-building {
+  color: rgba(255, 255, 255, 0.45);
+}
+.hub-body .mobile-nav-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.56);
 }
 @media (max-width: 640px) {
   .hub-body .nav-logo { white-space: nowrap; flex-shrink: 0; }
@@ -465,19 +499,26 @@ body.hub-body {
   .hub-portal { min-height: 92px; padding: 0.8rem 0.9rem; }
 }
 @media (max-width: 600px) {
-  .hub-stage { min-height: 100svh; }
+  .hub-stage { min-height: 100dvh; padding-top: 56px; }
   .hub-center { padding: 1.5rem 1.25rem 1rem; align-items: flex-end; }
-  .hub-dock-wrap { padding: 0 1.25rem 1.25rem; }
+  .hub-title { font-size: clamp(2.6rem, 11.5vw, 3.8rem); }
+  .hub-desc { min-height: 0; font-size: 0.94rem; line-height: 1.75; }
+  .hub-facts { font-size: 0.82rem; margin-top: 0.85rem; }
+  .hub-dock-wrap { padding: 0 1.15rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
   .hub-portals {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
   .hub-portal.is-primary:first-child { grid-column: 1 / -1; }
   .hub-portal.is-primary,
   .hub-portal.is-support { grid-column: span 1; }
-  .hub-portal { min-height: 76px; padding: 0.72rem 0.85rem; }
+  .hub-portal { min-height: 76px; padding: 0.72rem 0.85rem; border-radius: 10px; }
   .hub-portal-name { font-size: 0.98rem; }
+  .hub-portal-badge { font-size: 0.72rem; padding: 2px 8px; }
   .hub-portal-sub { display: none; }
-  .hub-actions { margin-top: 1.4rem; }
+  .hub-actions { margin-top: 1.35rem; gap: 0.85rem; }
+  .hub-enter { min-height: 44px; padding: 0.78rem 1.45rem; }
+  .hub-step-btn { width: 42px; height: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -519,7 +560,7 @@ body.hub-body {
 <main class="hub-stage" id="hubStage">
   <div class="hub-backdrops" aria-hidden="true">
     <div class="hub-bg is-active" data-bg="0"><img src="images/racing-drift.webp" alt=""></div>
-    <div class="hub-bg" data-bg="1"><img src="images/ski-carve.webp" alt=""></div>
+    <div class="hub-bg" data-bg="1"><img src="images/ski-hub.webp" alt=""></div>
     <div class="hub-bg" data-bg="2"><img src="images/golf-sunset.webp" alt=""></div>
     <div class="hub-bg" data-bg="3"><img src="images/badminton-shuttle.webp" alt=""></div>
     <div class="hub-bg" data-bg="4"><img src="images/tennis-net.webp" alt=""></div>
@@ -575,17 +616,17 @@ body.hub-body {
         </div>
       </a>
 
-      <div role="button" tabindex="0" class="hub-portal is-primary is-building" data-idx="1" aria-disabled="true" style="--p-acc:#7DB0D8">
-        <div class="hub-portal-bg"><img src="images/ski-carve.webp" alt=""></div>
+      <a href="skiing/index.html" class="hub-portal is-primary" data-idx="1" style="--p-acc:#7DB0D8">
+        <div class="hub-portal-bg"><img src="images/ski-hub.webp" alt=""></div>
         <div class="hub-portal-top">
           <span class="hub-portal-no">02</span>
-          <span class="hub-portal-badge" data-i18n="status.building">构建中</span>
+          <span class="hub-portal-arr" aria-hidden="true">→</span>
         </div>
         <div class="hub-portal-bottom">
           <div class="hub-portal-name" data-i18n="p1.name">滑雪</div>
-          <div class="hub-portal-sub" data-i18n="p1.sub">纯白 · 雪线 · 滑行</div>
+          <div class="hub-portal-sub" data-i18n="p1.sub">北海道 · 抚顺 · 大明山</div>
         </div>
-      </div>
+      </a>
 
       <div role="button" tabindex="0" class="hub-portal is-primary is-building" data-idx="2" aria-disabled="true" style="--p-acc:#6DBB92">
         <div class="hub-portal-bg"><img src="images/golf-sunset.webp" alt=""></div>
@@ -639,7 +680,7 @@ window.PAGE_I18N = {
     'group.support': '球场 · 04 — 05',
     'status.building': '构建中',
     'p0.name': '赛车', 'p0.sub': '速度 · 弯道 · 冰雪',
-    'p1.name': '滑雪', 'p1.sub': '纯白 · 雪线 · 滑行',
+    'p1.name': '滑雪', 'p1.sub': '北海道 · 抚顺 · 大明山',
     'p2.name': '高尔夫', 'p2.sub': '球道 · 策略 · 十八洞',
     'p3.name': '羽毛球', 'p3.sub': '步法 · 节奏 · 对抗',
     'p4.name': '网球', 'p4.sub': '红土 · 旋转 · 底线'
@@ -653,7 +694,7 @@ window.PAGE_I18N = {
     'group.support': '球場 · 04 — 05',
     'status.building': '構建中',
     'p0.name': '賽車', 'p0.sub': '速度 · 彎道 · 冰雪',
-    'p1.name': '滑雪', 'p1.sub': '純白 · 雪線 · 滑行',
+    'p1.name': '滑雪', 'p1.sub': '北海道 · 撫順 · 大明山',
     'p2.name': '高爾夫', 'p2.sub': '球道 · 策略 · 十八洞',
     'p3.name': '羽毛球', 'p3.sub': '步法 · 節奏 · 對抗',
     'p4.name': '網球', 'p4.sub': '紅土 · 旋轉 · 底線'
@@ -667,7 +708,7 @@ window.PAGE_I18N = {
     'group.support': 'Courts · 04 — 05',
     'status.building': 'Building',
     'p0.name': 'Racing', 'p0.sub': 'Speed · Apex · Ice',
-    'p1.name': 'Skiing', 'p1.sub': 'White · Carving · Snow',
+    'p1.name': 'Skiing', 'p1.sub': 'Hokkaido · Fushun · Hangzhou',
     'p2.name': 'Golf', 'p2.sub': 'Fairway · 18 Holes',
     'p3.name': 'Badminton', 'p3.sub': 'Footwork · Pace',
     'p4.name': 'Tennis', 'p4.sub': 'Clay · Topspin · Baseline'
@@ -720,13 +761,13 @@ document.addEventListener('DOMContentLoaded', function () {
       en:   { role: 'Core', name: 'Racing', desc: 'Apexes, braking points, and the limit of grip — from asphalt circuits to controlled ice slides.', facts: 'Asphalt Circuit · Ice Driving · Racing License', cta: 'Explore Racing' }
     },
     {
-      href: '',
-      building: true,
+      href: 'skiing/index.html',
+      building: false,
       accent: '#7DB0D8',
       enSub: 'Alpine Skiing',
-      zh:   { role: '主打 · 构建中', name: '滑雪',   desc: '开阔纯粹的白色雪山与清冽空气。立刃换向，顺着坡度与重力滑出连贯弧线。', facts: '高寒雪景 · 粉雪 · 刻滑', cta: '构建中' },
-      hant: { role: '主打 · 構建中', name: '滑雪',   desc: '開闊純粹的白色雪山與清冽空氣。立刃換向，順著坡度與重力滑出連貫弧線。', facts: '高寒雪景 · 粉雪 · 刻滑', cta: '構建中' },
-      en:   { role: 'Core · Coming Soon', name: 'Skiing', desc: 'Open white alpine ridges and crisp winter air — tipping on edge and linking smooth carved turns.', facts: 'White Landscapes · Powder · Carving', cta: 'Under Construction' }
+      zh:   { role: '主打', name: '滑雪',   desc: '从札幌手稻的蓝调夜场与城市灯海，到抚顺童话城堡与大明山雾凇日落，单板与双板交替滑过三个雪季。', facts: '北海道手稻 · 抚顺热高 · 杭州大明山', cta: '进入滑雪' },
+      hant: { role: '主打', name: '滑雪',   desc: '從札幌手稻的藍調夜場與城市燈海，到撫順童話城堡與大明山霧凇日落，單板與雙板交替滑過三個雪季。', facts: '北海道手稻 · 撫順熱高 · 杭州大明山', cta: '進入滑雪' },
+      en:   { role: 'Core', name: 'Skiing', desc: 'From night runs overlooking Sapporo\'s lights at Teine to Fushun\'s winter castle and Daming Mountain\'s rime-frosted sunsets across three seasons.', facts: 'Sapporo Teine · Fushun Hotgo · Hangzhou Daming', cta: 'Explore Skiing' }
     },
     {
       href: '',
@@ -850,6 +891,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.getElementById('hubPrev').addEventListener('click', function () { renderStage(cur - 1, true); });
   document.getElementById('hubNext').addEventListener('click', function () { renderStage(cur + 1, true); });
+
+  /* Touch swipe on stage to cycle sports */
+  var stageEl = document.getElementById('hubStage');
+  var touchX = null, touchY = null;
+  if (stageEl) {
+    stageEl.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function (e) {
+      if (touchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      var dy = e.changedTouches[0].clientY - touchY;
+      touchX = null; touchY = null;
+      if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        renderStage(dx < 0 ? cur + 1 : cur - 1, true);
+      }
+    }, { passive: true });
+  }
 
   document.addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
