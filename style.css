@@ -570,11 +570,15 @@ img { max-width: 100%; height: auto; display: block; }
   .nav-links.active { display: flex; }
 }
 
-/* 中等桌面/横屏平板 (901px–1099px)：保持单行导航不挤压 */
-@media (min-width: 901px) and (max-width: 1099px) {
-  .nav-inner { gap: 0.5rem; padding: 0 1.25rem; }
-  .nav-inner .gooey-nav-container nav ul { gap: 0.1rem; padding: 0 0.25rem; }
-  .nav-inner .gooey-nav-container nav ul li a { padding: 0.38rem 0.6rem; font-size: 0.84rem; white-space: nowrap; }
+/* 中等桌面/横屏平板 (901px–1239px)：防止三列等宽把中间导航挤出视口 */
+@media (min-width: 901px) and (max-width: 1239px) {
+  .navbar:not(.music-navbar) .nav-inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.5rem;
+    padding: 0 1.25rem;
+  }
+  .nav-inner .gooey-nav-container nav ul { gap: 0.1rem; padding: 0 0.25rem; width: auto; }
+  .nav-inner .gooey-nav-container nav ul li a { padding: 0.38rem 0.58rem; font-size: 0.84rem; white-space: nowrap; }
 }
 
 /* ─── Mobile Nav Menu Button & Glass Drawer (<= 900px) ─── */
@@ -822,10 +826,10 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--accent-subtle);
 }
 
-/* 导航条定宽：切换语言时长度不变，避免整条导航左右伸缩（≤900 用移动端菜单，不受影响） */
-@media (min-width: 1100px) {
+/* 导航条定宽：宽屏桌面切换语言时长度不变，避免整条导航左右伸缩 */
+@media (min-width: 1240px) {
   .gooey-nav-container nav ul {
-    width: clamp(620px, 50vw, 720px);
+    width: clamp(620px, 48vw, 720px);
     justify-content: space-between;
   }
 }

@@ -757,12 +757,12 @@ html[lang="en"] .slide-cta {
   color: var(--text-secondary);
 }
 
-/* Responsive */
+/* Responsive — Tablet & Compact (<= 1080px) */
 @media (max-width: 1080px) {
   .cinema-stage {
     grid-template-columns: 1fr;
-    padding: 86px 1.5rem 3rem;
-    gap: 2rem;
+    padding: 82px 1.5rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
+    gap: 1.85rem;
     align-content: start;
   }
   .cinema-right {
@@ -774,32 +774,245 @@ html[lang="en"] .slide-cta {
     text-align: center;
     transform: none;
   }
-  .cinema-left .hero-line,
-  .cinema-left .hero-typing-wrap {
+  .cinema-left .hero-greeting {
+    font-size: clamp(3.1rem, 8.5vw, 4.8rem);
+    height: auto;
+    margin-bottom: 0.75rem;
+  }
+  .cinema-left .hero-line {
+    font-size: clamp(1.06rem, 2.6vw, 1.38rem);
     justify-content: center;
     white-space: normal;
     height: auto;
+    min-height: 1.85em;
     line-height: 1.85;
+  }
+  .cinema-left .hero-typing-wrap {
+    margin-top: 0.85rem;
+    font-size: clamp(1.14rem, 2.9vw, 1.48rem);
+    justify-content: center;
+    white-space: normal;
+    height: auto;
+    min-height: 1.8em;
+    line-height: 1.75;
+  }
+  html[lang="en"] .cinema-left .hero-line {
+    font-size: clamp(1.02rem, 2.4vw, 1.32rem);
+  }
+  html[lang="en"] .cinema-left .hero-typing-wrap {
+    font-size: clamp(1.06rem, 2.6vw, 1.36rem);
   }
   .slide-title {
     white-space: normal;
   }
   .cinema-left-foot {
     justify-content: center;
-    margin-top: 1.4rem;
+    margin-top: 1.15rem;
+    font-size: 0.74rem;
   }
 }
+
+/* Responsive — Mobile Phones (<= 720px) */
 @media (max-width: 720px) {
-  .viewport-frame {
-    aspect-ratio: 4 / 4.5;
-    min-height: 400px;
+  .cinema-aura {
+    width: 92vw;
+    height: 92vw;
+    right: -12%;
+    top: 58%;
+    filter: blur(46px);
   }
-  .slide-hud { padding: 20px; }
-  .slide-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .dossier-mid, .contact-channels { grid-template-columns: 1fr; gap: 8px; }
-  .dossier-card { padding: 12px 14px; min-height: auto; }
-  .chapter-console { grid-template-columns: repeat(2, 1fr); }
-  .chap-soon { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; }
+  .cinema-stage {
+    padding: calc(56px + 1.1rem) 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
+    gap: 1.25rem;
+  }
+  .cinema-left .hero-greeting {
+    font-size: clamp(2.85rem, 12vw, 3.6rem);
+    margin-bottom: 0.5rem;
+  }
+  .cinema-left .hero-line {
+    font-size: 1rem;
+    line-height: 1.72;
+    min-height: 1.72em;
+    letter-spacing: 0.06em;
+  }
+  .cinema-left .hero-typing-wrap {
+    margin-top: 0.55rem;
+    font-size: 1.08rem;
+    min-height: 1.7em;
+    letter-spacing: 0.05em;
+  }
+  html[lang="en"] .cinema-left .hero-line {
+    font-size: 0.98rem;
+  }
+  html[lang="en"] .cinema-left .hero-typing-wrap {
+    font-size: 1.04rem;
+  }
+  .cinema-left-foot {
+    margin-top: 0.85rem;
+    font-size: 0.7rem;
+  }
+
+  .cinema-right {
+    gap: 10px;
+  }
+  .viewport-frame {
+    aspect-ratio: auto;
+    max-height: none;
+    height: clamp(475px, 64svh, 540px);
+    min-height: 468px;
+    border-radius: 22px;
+    touch-action: pan-y;
+  }
+  .vf-corner {
+    width: 12px;
+    height: 12px;
+  }
+  .vf-tl { top: 12px; left: 12px; }
+  .vf-tr { top: 12px; right: 12px; }
+  .vf-bl { bottom: 12px; left: 12px; }
+  .vf-br { bottom: 12px; right: 12px; }
+
+  .slide-hud {
+    padding: 18px 18px 20px;
+  }
+  .slide-top {
+    gap: 8px;
+  }
+  .slide-tag {
+    padding: 4px 10px;
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+  .slide-tag.hide-xs {
+    display: none;
+  }
+  .slide-sub-toggle button {
+    padding: 5px 11px;
+    font-size: 0.72rem;
+    min-height: 28px;
+  }
+  .slide-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .slide-copy {
+    max-width: 100%;
+  }
+  .slide-kicker {
+    font-size: 0.65rem;
+    margin-bottom: 4px;
+  }
+  .slide-title,
+  html[lang="en"] .slide-title {
+    font-size: clamp(1.5rem, 6.2vw, 1.9rem);
+    min-height: 1.18em;
+  }
+  .slide-desc {
+    margin-top: 5px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    min-height: 2.5em;
+  }
+  .slide-stats {
+    margin-top: 6px;
+    font-size: 0.68rem;
+  }
+  .slide-cta {
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 18px;
+    font-size: 0.82rem;
+  }
+
+  /* Resume slide compact cards on phone */
+  .dossier-mid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 6px 0;
+  }
+  .dossier-card {
+    padding: 10px 13px;
+    min-height: auto;
+    border-radius: 13px;
+  }
+  .dossier-card .dc-label {
+    font-size: 0.6rem;
+    margin-bottom: 2px;
+  }
+  .dossier-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+  }
+  .dossier-card p {
+    font-size: 0.71rem;
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Contact slide compact layout on phone */
+  .contact-hub-mid {
+    gap: 9px;
+  }
+  .email-copy-pill {
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    min-height: 44px;
+  }
+  .contact-channels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .channel-card {
+    padding: 10px 10px;
+    border-radius: 13px;
+    gap: 2px;
+  }
+  .channel-card .ch-k {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+  .channel-card strong {
+    font-size: 0.82rem;
+  }
+  .channel-card span {
+    font-size: 0.64rem;
+  }
+
+  /* Chapter console 2x2 grid + slim footer bar */
+  .chapter-console {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .chap-btn {
+    height: 66px;
+    padding: 10px 12px 12px;
+    border-radius: 14px;
+  }
+  .chap-num {
+    font-size: 0.62rem;
+    margin-bottom: 2px;
+  }
+  .chap-name {
+    font-size: 0.84rem;
+  }
+  .chap-sub {
+    font-size: 0.66rem;
+  }
+  .chap-soon {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 12px;
+  }
 }
 </style>
 </head>
@@ -925,7 +1138,7 @@ html[lang="en"] .slide-cta {
         <div class="slide-hud">
           <div class="slide-top">
             <span class="slide-tag" style="--s-acc:#1A4B8C"><span class="pulse"></span>03 · CURRICULUM VITAE</span>
-            <span class="slide-tag" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-glow)">ECUST · FINANCE · MBA</span>
+            <span class="slide-tag hide-xs" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-glow)">ECUST · FINANCE · MBA</span>
           </div>
           <div class="dossier-mid">
             <div class="dossier-card">
@@ -1053,7 +1266,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'hero.greeting':'Halo','hero.line1':'欢迎来到我的个人网站','hero.line2':'在这里','hero.line3':'你将看到我',
       'hero.type1':'对音乐的热爱','hero.type2':'对远方的向往','hero.type3':'对光影的捕捉','hero.type4':'对自由的享受','hero.type5':'对成长的记录',
       'nav.home':'首页','nav.music':'音乐','nav.travel':'旅行','nav.photo':'摄影','nav.sport':'运动','nav.game':'游戏','nav.resume':'履历','nav.contact':'联系',
-      'v3.tip':'悬停暂停 · 滚轮切章',
+      'v3.tip':'悬停暂停 · 滚轮切章','v3.tipTouch':'左右滑动 · 点击切章',
       'sp.tab1':'赛车','sp.tab2':'滑雪',
       'sp0.tag':'01 · SPORTS · 赛车','sp0.kicker':'MOTORSPORT','sp0.title':'赛车','sp0.desc':'弯心、刹车点与抓地力边界，在分秒之间追求最干脆的走线。','sp0.stat':'速度 · 弯道 · 冰雪',
       'sp1.tag':'01 · SPORTS · 滑雪','sp1.kicker':'SKIING','sp1.title':'滑雪','sp1.desc':'从蓝调夜场到雾凇日落，单板与双板交替滑过三个雪季。','sp1.stat':'纯白 · 雪线 · 滑行',
@@ -1078,7 +1291,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'hero.greeting':'Halo','hero.line1':'歡迎來到我的個人網站','hero.line2':'在這裡','hero.line3':'你會見到',
       'hero.type1':'我對音樂的熱愛','hero.type2':'對遠方的嚮往','hero.type3':'對光影的捕捉','hero.type4':'對自由的享受','hero.type5':'成長的記錄',
       'nav.home':'首頁','nav.music':'音樂','nav.travel':'旅行','nav.photo':'攝影','nav.sport':'運動','nav.game':'遊戲','nav.resume':'履歷','nav.contact':'聯絡',
-      'v3.tip':'懸停暫停 · 滾輪切章',
+      'v3.tip':'懸停暫停 · 滾輪切章','v3.tipTouch':'左右滑動 · 點擊切章',
       'sp.tab1':'賽車','sp.tab2':'滑雪',
       'sp0.tag':'01 · SPORTS · 賽車','sp0.kicker':'MOTORSPORT','sp0.title':'賽車','sp0.desc':'彎心、煞車點與抓地力邊界，在分秒之間追求最乾脆的走線。','sp0.stat':'速度 · 彎道 · 冰雪',
       'sp1.tag':'01 · SPORTS · 滑雪','sp1.kicker':'SKIING','sp1.title':'滑雪','sp1.desc':'從藍調夜場到霧凇日落，單板與雙板交替滑過三個雪季。','sp1.stat':'純白 · 雪線 · 滑行',
@@ -1103,7 +1316,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'hero.greeting':'Halo','hero.line1':'Welcome to my site','hero.line2':"Here's where",'hero.line3':"you'll find",
       'hero.type1':'my love of music','hero.type2':'a longing for elsewhere','hero.type3':'the light I chase','hero.type4':'a taste for freedom','hero.type5':'notes on growing up',
       'nav.home':'Home','nav.music':'Music','nav.travel':'Travel','nav.photo':'Photography','nav.sport':'Sport','nav.game':'Gaming','nav.resume':'Resume','nav.contact':'Contact',
-      'v3.tip':'Hover to pause · Scroll chapters',
+      'v3.tip':'Hover to pause · Scroll chapters','v3.tipTouch':'Swipe · Tap chapters',
       'sp.tab1':'Racing','sp.tab2':'Skiing',
       'sp0.tag':'01 · SPORTS · RACING','sp0.kicker':'MOTORSPORT','sp0.title':'Racing','sp0.desc':'Apexes, braking points, and grip limits — chasing the cleanest line.','sp0.stat':'Speed · Corners · Ice',
       'sp1.tag':'01 · SPORTS · SKIING','sp1.kicker':'SKIING','sp1.title':'Skiing','sp1.desc':'From blue-hour night slopes to frosted sunsets across three winter seasons.','sp1.stat':'Powder · Lines · Freedom',
@@ -1206,10 +1419,15 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('musicStat').textContent = t(p + 'stat');
   }
 
+  var hasFineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function isTouchOrCompact() { return !hasFineHover || window.innerWidth <= 1080; }
+
   function applyLocalI18N(l) {
     lang = l;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var val = t(el.getAttribute('data-i18n'), l);
+      var key = el.getAttribute('data-i18n');
+      if (key === 'v3.tip' && isTouchOrCompact()) key = 'v3.tipTouch';
+      var val = t(key, l);
       if (val) el.textContent = val;
     });
     document.title = t('title', l);
@@ -1219,6 +1437,10 @@ document.addEventListener('DOMContentLoaded', function () {
     renderMusicSub(musicSub);
     restartTypewriter(l);
   }
+  window.addEventListener('resize', function () {
+    var tipEl = document.querySelector('[data-i18n="v3.tip"]');
+    if (tipEl) tipEl.textContent = t(isTouchOrCompact() ? 'v3.tipTouch' : 'v3.tip', lang);
+  });
   applyLocalI18N(lang);
   document.addEventListener('langchange', function (e) {
     if (e.detail && e.detail.lang) applyLocalI18N(e.detail.lang);
@@ -1387,30 +1609,49 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Hover pause & 3D parallax
+  // Hover pause & 3D parallax (desktop fine-pointer only; avoids sticky hover pause on iOS)
   var cinemaRight = document.querySelector('.cinema-right');
-  cinemaRight.addEventListener('mouseenter', function () {
-    isPaused = true;
-    if (progressTween) progressTween.pause();
-  });
-  cinemaRight.addEventListener('mouseleave', function () {
-    isPaused = false;
-    if (progressTween) progressTween.resume();
-    frame.style.transform = '';
-  });
+  if (hasFineHover) {
+    cinemaRight.addEventListener('mouseenter', function () {
+      isPaused = true;
+      if (progressTween) progressTween.pause();
+    });
+    cinemaRight.addEventListener('mouseleave', function () {
+      isPaused = false;
+      if (progressTween) progressTween.resume();
+      frame.style.transform = '';
+    });
 
-  frame.addEventListener('mousemove', function (e) {
-    if (window.innerWidth <= 900) return;
-    var r = frame.getBoundingClientRect();
-    var rx = ((e.clientY - r.top) / r.height - 0.5) * -3.8;
-    var ry = ((e.clientX - r.left) / r.width - 0.5) * 4.4;
-    frame.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-  });
+    frame.addEventListener('mousemove', function (e) {
+      if (window.innerWidth <= 1080) return;
+      var r = frame.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - 0.5) * -3.8;
+      var ry = ((e.clientX - r.left) / r.width - 0.5) * 4.4;
+      frame.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    });
+  }
 
-  // Wheel scrub
+  // Touch horizontal swipe on mobile/tablet viewport
+  var touchStartX = 0, touchStartY = 0;
+  frame.addEventListener('touchstart', function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  frame.addEventListener('touchend', function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      var next = dx < 0 ? (current + 1) % slides.length : (current - 1 + slides.length) % slides.length;
+      goTo(next);
+    }
+  }, { passive: true });
+
+  // Wheel scrub (desktop split view only so mobile/tablet page scroll never gets trapped)
   var wheelLock = false;
   frame.addEventListener('wheel', function (e) {
-    if (Math.abs(e.deltaY) < 18 || wheelLock) return;
+    if (window.innerWidth <= 1080 || Math.abs(e.deltaY) < 18 || wheelLock) return;
     e.preventDefault();
     wheelLock = true;
     var next = e.deltaY > 0 ? (current + 1) % slides.length : (current - 1 + slides.length) % slides.length;
