@@ -24,8 +24,788 @@
 <meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<style>
+/* ============================================================
+   HOMEPAGE — CINEMA SHOWCASE
+   ============================================================ */
+:root {
+  --cinema-ring: rgba(26, 75, 140, 0.14);
+  --cinema-shadow: 0 32px 80px rgba(15, 34, 66, 0.18), 0 8px 24px rgba(15, 34, 66, 0.08);
+  --rail-bg: rgba(255, 255, 255, 0.86);
+  --rail-border: rgba(26, 75, 140, 0.1);
+  --dossier-surface: linear-gradient(145deg, #f7fbff 0%, #eaf2fc 52%, #dce8f8 100%);
+  --dossier-text: #0f2544;
+  --dossier-sub: #4f6482;
+}
+[data-theme="dark"] {
+  --cinema-ring: rgba(148, 163, 184, 0.18);
+  --cinema-shadow: 0 36px 90px rgba(0, 0, 0, 0.65), 0 8px 24px rgba(0, 0, 0, 0.4);
+  --rail-bg: rgba(19, 28, 49, 0.78);
+  --rail-border: rgba(148, 163, 184, 0.14);
+  --dossier-surface: linear-gradient(145deg, #0d182e 0%, #142545 52%, #0c1528 100%);
+  --dossier-text: #eef4fc;
+  --dossier-sub: #95a9c7;
+}
+
+body {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.cinema-aura {
+  position: fixed;
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.14) 0%, transparent 68%);
+  filter: blur(56px);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.7s ease;
+}
+
+.cinema-stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  max-width: 1580px;
+  margin: 0 auto;
+  padding: 96px clamp(1.5rem, 3.4vw, 3.4rem) 2.2rem;
+  display: grid;
+  grid-template-columns: minmax(360px, 41%) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.8rem);
+  align-items: center;
+}
+
+/* Left Hero Copy: fixed box dimensions & line slots so ZH/HANT/EN switches have 0px layout shift */
+.cinema-left {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.cinema-left .hero-text {
+  position: static;
+  left: auto;
+  top: auto;
+  width: clamp(320px, 26vw, 410px);
+  max-width: 100%;
+  margin: 0 auto;
+  pointer-events: auto;
+  transform: translateX(3%);
+}
+.cinema-left .hero-greeting {
+  font-size: clamp(5.2rem, 8.2vw, 8rem);
+  line-height: 1.02;
+  height: 1.04em;
+  margin-bottom: 1.3rem;
+}
+.cinema-left .hero-line {
+  font-size: clamp(1.38rem, 2.05vw, 1.82rem);
+  line-height: 1;
+  height: clamp(2.8rem, 4vw, 3.55rem);
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+.cinema-left .hero-typing-wrap {
+  margin-top: 1.35rem;
+  font-size: clamp(1.48rem, 2.15vw, 1.92rem);
+  font-weight: 600;
+  line-height: 1;
+  height: clamp(2.4rem, 3.4vw, 3rem);
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.cinema-left-foot {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  height: 1.4rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.cinema-left-foot .divider {
+  width: 24px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Native English typography locked into identical line slots (zero jump) */
+html[lang="en"] body {
+  font-family: var(--font-sans);
+}
+html[lang="en"] .cinema-left .hero-line {
+  font-family: var(--font-sans);
+  font-size: clamp(1.32rem, 1.9vw, 1.72rem);
+  letter-spacing: 0.005em;
+}
+html[lang="en"] .cinema-left .hero-typing-wrap {
+  font-family: var(--font-sans);
+  font-size: clamp(1.34rem, 1.92vw, 1.74rem);
+  letter-spacing: 0.005em;
+}
+html[lang="en"] .slide-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.55vw, 2.32rem);
+  letter-spacing: -0.02em;
+}
+html[lang="en"] .slide-desc,
+html[lang="en"] .chap-name,
+html[lang="en"] .chap-sub,
+html[lang="en"] .slide-cta {
+  font-family: var(--font-sans);
+}
+
+/* ============================================================
+   RIGHT: CINEMA VIEWPORT + CHAPTER CONSOLE
+   ============================================================ */
+.cinema-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin-top: clamp(16px, 2.6vh, 30px);
+  perspective: 1400px;
+}
+
+.viewport-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.4;
+  max-height: 62vh;
+  min-height: 410px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--cinema-ring);
+  box-shadow: var(--cinema-shadow);
+  background: #0b1220;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease-out, box-shadow 0.4s ease;
+  isolation: isolate;
+}
+
+/* Leica-like viewfinder corner reticles */
+.vf-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0.42;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+.viewport-frame:hover .vf-corner { opacity: 0.78; }
+.vf-tl { top: 18px; left: 18px; border-top: 1.5px solid #fff; border-left: 1.5px solid #fff; }
+.vf-tr { top: 18px; right: 18px; border-top: 1.5px solid #fff; border-right: 1.5px solid #fff; }
+.vf-bl { bottom: 18px; left: 18px; border-bottom: 1.5px solid #fff; border-left: 1.5px solid #fff; }
+.vf-br { bottom: 18px; right: 18px; border-bottom: 1.5px solid #fff; border-right: 1.5px solid #fff; }
+.viewport-frame.is-light-slide .vf-corner { border-color: var(--accent); }
+
+/* Slides stack */
+.cinema-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  color: #ffffff;
+  overflow: hidden;
+}
+.cinema-slide.is-active {
+  z-index: 5;
+  opacity: 1;
+  pointer-events: auto;
+}
+.cinema-slide.is-prev {
+  z-index: 3;
+  opacity: 1;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.slide-bg img,
+.slide-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-bg .media-layer.is-shown {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(7, 11, 22, 0.44) 0%, rgba(7, 11, 22, 0.1) 42%, rgba(7, 11, 22, 0.88) 100%);
+}
+
+/* Slide inner HUD */
+.slide-hud {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.slide-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(8, 13, 26, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.slide-tag .pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--s-acc, #ef4444);
+  box-shadow: 0 0 8px var(--s-acc, #ef4444);
+}
+.slide-sub-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(8, 13, 26, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.slide-sub-toggle button {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-cn);
+  font-size: 0.74rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.slide-sub-toggle button.active {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.slide-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.slide-copy {
+  max-width: 520px;
+  min-width: 0;
+}
+.slide-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.76;
+  margin-bottom: 6px;
+}
+.slide-title {
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  min-height: 1.18em;
+  white-space: nowrap;
+  transition: opacity 0.24s ease, transform 0.28s ease;
+}
+.slide-desc {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  min-height: 2.85em;
+  opacity: 0.86;
+  transition: opacity 0.24s ease;
+}
+.slide-stats {
+  margin-top: 8px;
+  min-height: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  opacity: 0.82;
+}
+.slide-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 142px;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  transition: transform 0.28s var(--ease), background 0.25s ease, color 0.25s ease;
+}
+.slide-cta:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Music slide subtle 5-line musical staff overlay */
+.music-staff-overlay {
+  position: absolute;
+  left: 0; right: 0;
+  top: 46%;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.16;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.8) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+/* ============================================================
+   SLIDE 03: RESUME EDITORIAL DOSSIER
+   ============================================================ */
+.slide-dossier {
+  background: var(--dossier-surface);
+  color: var(--dossier-text);
+}
+.slide-dossier .dossier-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--accent-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--accent-border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.45;
+}
+.slide-dossier .slide-tag {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.dossier-mid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: auto 0;
+  padding: 12px 0;
+}
+.dossier-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 17px;
+  min-height: 126px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--accent-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(26, 75, 140, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease;
+}
+.dossier-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+[data-theme="dark"] .dossier-card {
+  background: rgba(18, 30, 54, 0.76);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+}
+.dossier-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px rgba(26, 75, 140, 0.14);
+}
+.dossier-card:hover::before {
+  opacity: 1;
+}
+[data-theme="dark"] .dossier-card:hover {
+  border-color: var(--accent-light);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+}
+.dossier-card .dc-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.dossier-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.dossier-card p {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--dossier-sub);
+}
+.slide-dossier .slide-desc,
+.slide-dossier .slide-kicker {
+  color: var(--dossier-sub);
+  opacity: 1;
+}
+.slide-dossier .slide-cta {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(26, 75, 140, 0.28);
+}
+
+/* ============================================================
+   SLIDE 04: CONTACT — AIRY SWISS MINIMAL
+   ============================================================ */
+.slide-contact {
+  color: #13233d;
+  background:
+    radial-gradient(75% 75% at 82% 16%, rgba(58, 123, 200, 0.14) 0%, transparent 65%),
+    radial-gradient(60% 60% at 15% 88%, rgba(212, 168, 67, 0.11) 0%, transparent 62%),
+    linear-gradient(148deg, #ffffff 0%, #f3f7fd 55%, #e8f0fb 100%);
+}
+[data-theme="dark"] .slide-contact {
+  color: #edf3fc;
+  background:
+    radial-gradient(75% 75% at 82% 16%, rgba(91, 156, 245, 0.16) 0%, transparent 65%),
+    radial-gradient(60% 60% at 15% 88%, rgba(232, 200, 106, 0.1) 0%, transparent 62%),
+    linear-gradient(148deg, #0d1527 0%, #121e38 55%, #0b1222 100%);
+}
+.minimal-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.slide-contact .slide-tag {
+  background: rgba(26, 75, 140, 0.07);
+  border-color: rgba(26, 75, 140, 0.14);
+  color: var(--accent);
+}
+[data-theme="dark"] .slide-contact .slide-tag {
+  background: rgba(91, 156, 245, 0.12);
+  border-color: rgba(91, 156, 245, 0.24);
+  color: var(--accent-light);
+}
+.contact-hub-mid {
+  position: relative;
+  z-index: 6;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.email-copy-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(26, 75, 140, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #13233d;
+  box-shadow: 0 8px 24px rgba(26, 75, 140, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
+}
+.email-copy-pill:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .email-copy-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #edf3fc;
+}
+.email-copy-badge {
+  font-family: var(--font-cn);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(26, 75, 140, 0.09);
+  color: var(--accent);
+}
+[data-theme="dark"] .email-copy-badge {
+  background: rgba(91, 156, 245, 0.18);
+  color: #bfdbfe;
+}
+.contact-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.channel-card {
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(26, 75, 140, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #13233d;
+  box-shadow: 0 8px 22px rgba(26, 75, 140, 0.06);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.channel-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+[data-theme="dark"] .channel-card {
+  background: rgba(19, 30, 54, 0.74);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #edf3fc;
+}
+.channel-card .ch-k {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.channel-card strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.channel-card span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #5a6e8a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-theme="dark"] .channel-card span {
+  color: #9bb0cc;
+}
+.slide-contact .slide-kicker,
+.slide-contact .slide-desc {
+  color: #536884;
+  opacity: 1;
+}
+[data-theme="dark"] .slide-contact .slide-kicker,
+[data-theme="dark"] .slide-contact .slide-desc {
+  color: #9bb0cc;
+}
+.slide-contact .slide-cta {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(26, 75, 140, 0.24);
+}
+
+/* ============================================================
+   CHAPTER CONSOLE RAIL (below viewport)
+   ============================================================ */
+.chapter-console {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 156px;
+  gap: 10px;
+  align-items: stretch;
+}
+.chap-btn {
+  position: relative;
+  text-align: left;
+  height: 76px;
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--rail-border);
+  background: var(--rail-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-secondary);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.chap-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  color: var(--text);
+}
+.chap-btn.is-active {
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.chap-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.chap-btn.is-active .chap-num {
+  color: var(--accent);
+  font-weight: 600;
+}
+.chap-name {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chap-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.chap-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--border-light);
+}
+.chap-progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+}
+.chap-progress .tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rail-bg);
+  z-index: 2;
+}
+
+.chap-soon {
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.chap-soon strong {
+  font-family: var(--font-cn);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .cinema-stage {
+    grid-template-columns: 1fr;
+    padding: 86px 1.5rem 3rem;
+    gap: 2rem;
+    align-content: start;
+  }
+  .cinema-right {
+    margin-top: 0;
+  }
+  .cinema-left .hero-text {
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+    transform: none;
+  }
+  .cinema-left .hero-line,
+  .cinema-left .hero-typing-wrap {
+    justify-content: center;
+    white-space: normal;
+    height: auto;
+    line-height: 1.85;
+  }
+  .slide-title {
+    white-space: normal;
+  }
+  .cinema-left-foot {
+    justify-content: center;
+    margin-top: 1.4rem;
+  }
+}
+@media (max-width: 720px) {
+  .viewport-frame {
+    aspect-ratio: 4 / 4.5;
+    min-height: 400px;
+  }
+  .slide-hud { padding: 20px; }
+  .slide-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .dossier-mid, .contact-channels { grid-template-columns: 1fr; gap: 8px; }
+  .dossier-card { padding: 12px 14px; min-height: auto; }
+  .chapter-console { grid-template-columns: repeat(2, 1fr); }
+  .chap-soon { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; }
+}
+</style>
 </head>
 <body>
+
+<div class="cinema-aura" id="cinemaAura" aria-hidden="true"></div>
 
 <!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar">
@@ -47,253 +827,618 @@
   </div>
 </nav>
 
-<!-- ============ CARD SWAP (full page) ============ -->
-<div class="card-swap-section" style="position:relative;min-height:100dvh">
-
-  <!-- Hero text on left -->
-  <div class="hero-text">
-    <div class="hero-greeting" data-i18n="hero.greeting">Halo</div>
-    <div class="hero-line" data-i18n="hero.line1">欢迎来到我的个人网站</div>
-    <div class="hero-line" data-i18n="hero.line2">在这里</div>
-    <div class="hero-line" data-i18n="hero.line3">你将看到我</div>
-    <div class="hero-typing-wrap">
-      <span class="hero-typing" id="heroTyping"></span>
-      <span class="hero-cursor">|</span>
+<!-- ============ STAGE ============ -->
+<main class="cinema-stage">
+  <section class="cinema-left">
+    <div class="hero-text">
+      <div class="hero-greeting" data-i18n="hero.greeting">Halo</div>
+      <div class="hero-line" data-i18n="hero.line1">欢迎来到我的个人网站</div>
+      <div class="hero-line" data-i18n="hero.line2">在这里</div>
+      <div class="hero-line" data-i18n="hero.line3">你将看到我</div>
+      <div class="hero-typing-wrap">
+        <span class="hero-typing" id="heroTyping"></span>
+        <span class="hero-cursor">|</span>
+      </div>
+      <div class="cinema-left-foot">
+        <span id="chapterCounter">01 / 04</span>
+        <span class="divider"></span>
+        <span data-i18n="v3.tip">悬停暂停 · 滚轮切章</span>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="card-swap-container" id="cardSwapContainer"></div>
-</div>
+  <section class="cinema-right" aria-label="个人主视觉放映机">
+    <div class="viewport-frame" id="viewportFrame">
+      <span class="vf-corner vf-tl" aria-hidden="true"></span>
+      <span class="vf-corner vf-tr" aria-hidden="true"></span>
+      <span class="vf-corner vf-bl" aria-hidden="true"></span>
+      <span class="vf-corner vf-br" aria-hidden="true"></span>
+
+      <!-- SLIDE 0: SPORTS (2.1s 赛车 + 2.1s 滑雪) -->
+      <article class="cinema-slide is-active" data-idx="0" data-aura="rgba(239, 68, 68, 0.16)">
+        <div class="slide-bg">
+          <video class="media-layer is-shown" id="cVidRace" autoplay muted loop playsinline preload="metadata" poster="sports/images/racing-hub.webp">
+            <source src="sports/videos/racing-hero-loop.mp4" type="video/mp4">
+          </video>
+          <video class="media-layer" id="cVidSki" autoplay muted loop playsinline preload="metadata" poster="sports/images/ski-hub.webp">
+            <source src="sports/videos/ski-hero-loop.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="slide-veil"></div>
+        <div class="slide-hud">
+          <div class="slide-top">
+            <span class="slide-tag" style="--s-acc:#ef4444"><span class="pulse"></span><span id="sportTopTag">01 · SPORTS · 赛车</span></span>
+            <div class="slide-sub-toggle" role="tablist" aria-label="运动子项">
+              <button type="button" class="active" data-sport-sub="0" data-i18n="sp.tab1">赛车</button>
+              <button type="button" data-sport-sub="1" data-i18n="sp.tab2">滑雪</button>
+            </div>
+          </div>
+          <div class="slide-bottom">
+            <div class="slide-copy">
+              <div class="slide-kicker" id="sportKicker">MOTORSPORT</div>
+              <h2 class="slide-title" id="sportTitle" data-i18n="sp0.title">赛车</h2>
+              <p class="slide-desc" id="sportDesc" data-i18n="sp0.desc">弯心、刹车点与抓地力边界，在分秒之间追求最干脆的走线。</p>
+              <div class="slide-stats">
+                <span id="sportStat" data-i18n="sp0.stat">速度 · 弯道 · 冰雪</span>
+              </div>
+            </div>
+            <a class="slide-cta" href="/sports/" data-local-href="sports/index.html" data-i18n="s1.cta">进入运动 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 1: MUSIC (2.1s 听 + 2.1s 赏 + 2.1s 演) -->
+      <article class="cinema-slide" data-idx="1" data-aura="rgba(59, 130, 246, 0.18)">
+        <div class="slide-bg">
+          <img class="media-layer is-shown" id="musicImg0" src="music/首页封面/听 封面.webp" alt="听 · 音乐档案">
+          <img class="media-layer" id="musicImg1" src="music/首页封面/赏 封面.webp" alt="赏 · 演唱会现场">
+          <img class="media-layer" id="musicImg2" src="music/首页封面/演 封面.webp" alt="演 · 舞台时光" style="object-position:center 38%">
+        </div>
+        <div class="music-staff-overlay" aria-hidden="true"></div>
+        <div class="slide-veil"></div>
+        <div class="slide-hud">
+          <div class="slide-top">
+            <span class="slide-tag" style="--s-acc:#60a5fa"><span class="pulse"></span><span id="musicTopTag">02 · MUSIC · 听</span></span>
+            <div class="slide-sub-toggle" role="tablist" aria-label="音乐子项">
+              <button type="button" class="active" data-music-sub="0" data-i18n="mu.tab0">听</button>
+              <button type="button" data-music-sub="1" data-i18n="mu.tab1">赏</button>
+              <button type="button" data-music-sub="2" data-i18n="mu.tab2">演</button>
+            </div>
+          </div>
+          <div class="slide-bottom">
+            <div class="slide-copy">
+              <div class="slide-kicker" id="musicKicker">LISTEN · ARCHIVE</div>
+              <h2 class="slide-title" id="musicTitle" data-i18n="mu0.title">听 · 音乐档案</h2>
+              <p class="slide-desc" id="musicDesc" data-i18n="mu0.desc">从陈奕迅到 Taylor Swift，每一首歌都是一段记忆。</p>
+              <div class="slide-stats">
+                <span id="musicStat" data-i18n="mu0.stat">3,904 首 · 1,470 位歌手</span>
+              </div>
+            </div>
+            <a class="slide-cta" href="/music/" data-local-href="music/index.html" data-i18n="s2.cta">进入音乐 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2: RESUME (整页 2.5s) -->
+      <article class="cinema-slide slide-dossier" data-idx="2" data-light="1" data-aura="rgba(26, 75, 140, 0.16)">
+        <div class="dossier-bg-grid" aria-hidden="true"></div>
+        <div class="slide-hud">
+          <div class="slide-top">
+            <span class="slide-tag" style="--s-acc:#1A4B8C"><span class="pulse"></span>03 · CURRICULUM VITAE</span>
+            <span class="slide-tag" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-glow)">ECUST · FINANCE · MBA</span>
+          </div>
+          <div class="dossier-mid">
+            <div class="dossier-card">
+              <div class="dc-label">01 · EDUCATION</div>
+              <h4 data-i18n="d1.h">金融学本科 &amp; MBA</h4>
+              <p data-i18n="d1.p">华东理工大学商学院 · Mini-MBA 体系 · 爱丁堡 &amp; 哥大 PBL</p>
+            </div>
+            <div class="dossier-card">
+              <div class="dc-label">02 · EXPERIENCE</div>
+              <h4 data-i18n="d2.h">4 段金融实习</h4>
+              <p data-i18n="d2.p">中信期货机构业务 · 中信证券并购 · 量化私募基金</p>
+            </div>
+            <div class="dossier-card">
+              <div class="dc-label">03 · HONORS</div>
+              <h4 data-i18n="d3.h">7+ 竞赛与学术项目</h4>
+              <p data-i18n="d3.p">金融科技区块链 · 跨境清算研究 · 广发杯 / 东方财富交易赛</p>
+            </div>
+          </div>
+          <div class="slide-bottom">
+            <div class="slide-copy">
+              <div class="slide-kicker">FINANCE · QUANT · RESEARCH</div>
+              <h2 class="slide-title" data-i18n="s3.title">个人履历</h2>
+              <p class="slide-desc" data-i18n="s3.desc">教育背景、金融实习与竞赛研究的完整成长档案。</p>
+            </div>
+            <a class="slide-cta" href="/resume/" data-local-href="resume/index.html" data-i18n="s3.cta">查看履历 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3: CONTACT (极简纸艺背景 · 整页 3.0s) -->
+      <article class="cinema-slide slide-contact" data-idx="3" data-light="1" data-aura="rgba(26, 75, 140, 0.14)">
+        <svg class="minimal-arcs" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40,390 C190,260 440,460 840,180" fill="none" stroke="rgba(26,75,140,0.12)" stroke-width="1.2"/>
+          <path d="M-40,435 C230,305 490,480 840,240" fill="none" stroke="rgba(212,168,67,0.22)" stroke-width="1.2"/>
+          <circle cx="670" cy="128" r="145" fill="none" stroke="rgba(26,75,140,0.08)" stroke-width="1"/>
+        </svg>
+
+        <div class="slide-hud">
+          <div class="slide-top">
+            <span class="slide-tag" style="--s-acc:#1A4B8C"><span class="pulse"></span>04 · GET IN TOUCH</span>
+          </div>
+
+          <div class="contact-hub-mid">
+            <button type="button" class="email-copy-pill" id="copyEmailPill" data-email="AndyQJH@foxmail.com">
+              <span>AndyQJH@foxmail.com</span>
+              <span class="email-copy-badge" id="copyBadge" data-i18n="ct.copy">点击复制</span>
+            </button>
+            <div class="contact-channels">
+              <a class="channel-card" href="/contact/" data-local-href="contact/index.html">
+                <span class="ch-k">WECHAT</span>
+                <strong data-i18n="ct.wx">微信</strong>
+                <span>CocaCola__007</span>
+              </a>
+              <a class="channel-card" href="https://instagram.com/mr.autumnpants" target="_blank" rel="noopener">
+                <span class="ch-k">INSTAGRAM</span>
+                <strong>Instagram</strong>
+                <span>@mr.autumnpants</span>
+              </a>
+              <a class="channel-card" href="https://github.com/777cola" target="_blank" rel="noopener">
+                <span class="ch-k">GITHUB</span>
+                <strong>GitHub</strong>
+                <span>777cola</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="slide-bottom">
+            <div class="slide-copy">
+              <div class="slide-kicker">AUTUMNPANTS · QI JUNHAO</div>
+              <h2 class="slide-title" data-i18n="s4.title">期待与你的交流</h2>
+              <p class="slide-desc" data-i18n="s4.desc">无论是金融研究、音乐合作、运动同好，还是打个招呼，都欢迎随时联系。</p>
+            </div>
+            <a class="slide-cta" href="/contact/" data-local-href="contact/index.html" data-i18n="s4.cta">保持联系 →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- CHAPTER CONSOLE RAIL -->
+    <div class="chapter-console" id="chapterConsole" role="tablist" aria-label="章节切换">
+      <button type="button" class="chap-btn is-active" data-target="0" role="tab" aria-selected="true">
+        <span class="chap-num">01</span>
+        <span class="chap-name" data-i18n="c1.name">运动</span>
+        <span class="chap-sub" data-i18n="c1.sub">赛车 · 滑雪</span>
+        <span class="chap-progress"><i></i><span class="tick" style="left:50%"></span></span>
+      </button>
+      <button type="button" class="chap-btn" data-target="1" role="tab" aria-selected="false">
+        <span class="chap-num">02</span>
+        <span class="chap-name" data-i18n="c2.name">音乐</span>
+        <span class="chap-sub" data-i18n="c2.sub">听 · 赏 · 演</span>
+        <span class="chap-progress"><i></i><span class="tick" style="left:33.3%"></span><span class="tick" style="left:66.6%"></span></span>
+      </button>
+      <button type="button" class="chap-btn" data-target="2" role="tab" aria-selected="false">
+        <span class="chap-num">03</span>
+        <span class="chap-name" data-i18n="c3.name">履历</span>
+        <span class="chap-sub" data-i18n="c3.sub">教育 · 实习 · 荣誉</span>
+        <span class="chap-progress"><i></i></span>
+      </button>
+      <button type="button" class="chap-btn" data-target="3" role="tab" aria-selected="false">
+        <span class="chap-num">04</span>
+        <span class="chap-name" data-i18n="c4.name">联系</span>
+        <span class="chap-sub" data-i18n="c4.sub">Email · 社交</span>
+        <span class="chap-progress"><i></i></span>
+      </button>
+      <div class="chap-soon">
+        <span>05–07 · SOON</span>
+        <strong data-i18n="c5.soon">旅行 · 摄影 · 游戏</strong>
+      </div>
+    </div>
+  </section>
+</main>
 
 <!-- ============ SCRIPTS ============ -->
 <script src="gsap.min.js"></script>
 <script src="gooey-nav.js"></script>
-<script src="card-swap.js"></script>
 <script src="common.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  // ─── I18N Translations ──────────────────────────────
   var I18N = {
     zh: {
-      'hero.greeting':'Halo',
-      'hero.line1':'欢迎来到我的个人网站',
-      'hero.line2':'在这里',
-      'hero.line3':'你将看到我',
-      'hero.type1':'对音乐的热爱',
-      'hero.type2':'对远方的向往',
-      'hero.type3':'对光影的捕捉',
-      'hero.type4':'对自由的享受',
-      'hero.type5':'对成长的记录',
-      'nav.home':'首页','nav.music':'音乐','nav.travel':'旅行',
-      'nav.photo':'摄影','nav.sport':'运动','nav.game':'游戏','nav.resume':'履历',
-      'nav.contact':'联系',
-      'card.music':'音乐','card.travel':'旅行','card.photo':'摄影',
-      'card.sport':'运动','card.game':'游戏','card.resume':'履历','card.contact':'联系',
-      'card.cta':'探索 →',
-      'card.building':'网站制作中',
+      'title':'Qi JunHao · AutumnPants',
       'theme.aria':'切换主题',
-      'title':'Qi JunHao · AutumnPants',
-    },
-    en: {
-      'hero.greeting':'Halo',
-      'hero.line1':'Welcome to my site',
-      'hero.line2':"Here's where",
-      'hero.line3':"you'll find",
-      'hero.type1':'my love of music',
-      'hero.type2':'a longing for elsewhere',
-      'hero.type3':'the light I chase',
-      'hero.type4':'a taste for freedom',
-      'hero.type5':'notes on growing up',
-      'nav.home':'Home','nav.music':'Music','nav.travel':'Travel',
-      'nav.photo':'Photography','nav.sport':'Sport','nav.game':'Gaming','nav.resume':'Resume',
-      'nav.contact':'Contact',
-      'card.music':'Music','card.travel':'Travel','card.photo':'Photography',
-      'card.sport':'Sport','card.game':'Gaming','card.resume':'Resume','card.contact':'Contact',
-      'card.cta':'Explore →',
-      'card.building':'In the works',
-      'theme.aria':'Toggle theme',
-      'title':'Qi JunHao · AutumnPants',
+      'hero.greeting':'Halo','hero.line1':'欢迎来到我的个人网站','hero.line2':'在这里','hero.line3':'你将看到我',
+      'hero.type1':'对音乐的热爱','hero.type2':'对远方的向往','hero.type3':'对光影的捕捉','hero.type4':'对自由的享受','hero.type5':'对成长的记录',
+      'nav.home':'首页','nav.music':'音乐','nav.travel':'旅行','nav.photo':'摄影','nav.sport':'运动','nav.game':'游戏','nav.resume':'履历','nav.contact':'联系',
+      'v3.tip':'悬停暂停 · 滚轮切章',
+      'sp.tab1':'赛车','sp.tab2':'滑雪',
+      'sp0.tag':'01 · SPORTS · 赛车','sp0.kicker':'MOTORSPORT','sp0.title':'赛车','sp0.desc':'弯心、刹车点与抓地力边界，在分秒之间追求最干脆的走线。','sp0.stat':'速度 · 弯道 · 冰雪',
+      'sp1.tag':'01 · SPORTS · 滑雪','sp1.kicker':'SKIING','sp1.title':'滑雪','sp1.desc':'从蓝调夜场到雾凇日落，单板与双板交替滑过三个雪季。','sp1.stat':'纯白 · 雪线 · 滑行',
+      's1.cta':'进入运动 →',
+      'mu.tab0':'听','mu.tab1':'赏','mu.tab2':'演',
+      'mu0.tag':'02 · MUSIC · 听','mu0.kicker':'LISTEN · ARCHIVE','mu0.title':'听 · 音乐档案','mu0.desc':'从陈奕迅到 Taylor Swift，每一首歌都是一段记忆。','mu0.stat':'3,904 首 · 1,470 位歌手',
+      'mu1.tag':'02 · MUSIC · 赏','mu1.kicker':'LIVE · CONCERT','mu1.title':'赏 · 演唱会现场','mu1.desc':'从万人场馆到 Livehouse，每一次都是和音乐的共振。','mu1.stat':'10 场演唱会',
+      'mu2.tag':'02 · MUSIC · 演','mu2.kicker':'STAGE · BAND','mu2.title':'演 · 舞台时光','mu2.desc':'聚光灯下，话筒前——每一场演出都在靠近自己。','mu2.stat':'6 场演出 · 吉他社 / 校园歌手 / 路演',
+      's2.cta':'进入音乐 →',
+      'd1.h':'金融学本科 & MBA','d1.p':'华东理工大学商学院 · Mini-MBA 体系 · 爱丁堡 & 哥大 PBL',
+      'd2.h':'4 段金融实习','d2.p':'中信期货机构业务 · 中信证券并购 · 量化私募基金',
+      'd3.h':'7+ 竞赛与学术项目','d3.p':'金融科技区块链 · 跨境清算研究 · 广发杯 / 东方财富交易赛',
+      's3.title':'个人履历','s3.desc':'教育背景、金融实习与竞赛研究的完整成长档案。','s3.cta':'查看履历 →',
+      'ct.copy':'点击复制','ct.copied':'已复制 ✓','ct.wx':'微信',
+      's4.title':'期待与你的交流','s4.desc':'无论是金融研究、音乐合作、运动同好，还是打个招呼，都欢迎随时联系。','s4.cta':'保持联系 →',
+      'c1.name':'运动','c1.sub':'赛车 · 滑雪','c2.name':'音乐','c2.sub':'听 · 赏 · 演',
+      'c3.name':'履历','c3.sub':'教育 · 实习 · 荣誉','c4.name':'联系','c4.sub':'Email · 社交','c5.soon':'旅行 · 摄影 · 游戏'
     },
     hant: {
-      'hero.greeting':'Halo',
-      'hero.line1':'歡迎來到我的個人網站',
-      'hero.line2':'在這裡',
-      'hero.line3':'你會見到',
-      'hero.type1':'我對音樂的熱愛',
-      'hero.type2':'對遠方的嚮往',
-      'hero.type3':'對光影的捕捉',
-      'hero.type4':'對自由的享受',
-      'hero.type5':'成長的記錄',
-      'nav.home':'首頁','nav.music':'音樂','nav.travel':'旅行',
-      'nav.photo':'攝影','nav.sport':'運動','nav.game':'遊戲','nav.resume':'履歷',
-      'nav.contact':'聯絡',
-      'card.music':'音樂','card.travel':'旅行','card.photo':'攝影',
-      'card.sport':'運動','card.game':'遊戲','card.resume':'履歷','card.contact':'聯絡',
-      'card.cta':'探索 →',
-      'card.building':'網站製作中',
-      'theme.aria':'切換主題',
       'title':'Qi JunHao · AutumnPants',
+      'theme.aria':'切換主題',
+      'hero.greeting':'Halo','hero.line1':'歡迎來到我的個人網站','hero.line2':'在這裡','hero.line3':'你會見到',
+      'hero.type1':'我對音樂的熱愛','hero.type2':'對遠方的嚮往','hero.type3':'對光影的捕捉','hero.type4':'對自由的享受','hero.type5':'成長的記錄',
+      'nav.home':'首頁','nav.music':'音樂','nav.travel':'旅行','nav.photo':'攝影','nav.sport':'運動','nav.game':'遊戲','nav.resume':'履歷','nav.contact':'聯絡',
+      'v3.tip':'懸停暫停 · 滾輪切章',
+      'sp.tab1':'賽車','sp.tab2':'滑雪',
+      'sp0.tag':'01 · SPORTS · 賽車','sp0.kicker':'MOTORSPORT','sp0.title':'賽車','sp0.desc':'彎心、煞車點與抓地力邊界，在分秒之間追求最乾脆的走線。','sp0.stat':'速度 · 彎道 · 冰雪',
+      'sp1.tag':'01 · SPORTS · 滑雪','sp1.kicker':'SKIING','sp1.title':'滑雪','sp1.desc':'從藍調夜場到霧凇日落，單板與雙板交替滑過三個雪季。','sp1.stat':'純白 · 雪線 · 滑行',
+      's1.cta':'進入運動 →',
+      'mu.tab0':'聽','mu.tab1':'賞','mu.tab2':'演',
+      'mu0.tag':'02 · MUSIC · 聽','mu0.kicker':'LISTEN · ARCHIVE','mu0.title':'聽 · 音樂檔案','mu0.desc':'從陳奕迅到 Taylor Swift，每一首歌都是一段記憶。','mu0.stat':'3,904 首 · 1,470 位歌手',
+      'mu1.tag':'02 · MUSIC · 賞','mu1.kicker':'LIVE · CONCERT','mu1.title':'賞 · 演唱會現場','mu1.desc':'從萬人場館到 Livehouse，每一次都是和音樂的共振。','mu1.stat':'10 場演唱會',
+      'mu2.tag':'02 · MUSIC · 演','mu2.kicker':'STAGE · BAND','mu2.title':'演 · 舞台時光','mu2.desc':'聚光燈下，話筒前——每一場演出都在靠近自己。','mu2.stat':'6 場演出 · 吉他社 / 校園歌手 / 路演',
+      's2.cta':'進入音樂 →',
+      'd1.h':'金融學本科 & MBA','d1.p':'華東理工大學商學院 · Mini-MBA 體系 · 愛丁堡 & 哥大 PBL',
+      'd2.h':'4 段金融實習','d2.p':'中信期貨機構業務 · 中信證券併購 · 量化私募基金',
+      'd3.h':'7+ 競賽與學術項目','d3.p':'金融科技區塊鏈 · 跨境清算研究 · 廣發杯 / 東方財富交易賽',
+      's3.title':'個人履歷','s3.desc':'教育背景、金融實習與競賽研究的完整成長檔案。','s3.cta':'查看履歷 →',
+      'ct.copy':'點擊複製','ct.copied':'已複製 ✓','ct.wx':'微信',
+      's4.title':'期待與你的交流','s4.desc':'無論是金融研究、音樂合作、運動同好，還是打個招呼，都歡迎隨時聯絡。','s4.cta':'保持聯絡 →',
+      'c1.name':'運動','c1.sub':'賽車 · 滑雪','c2.name':'音樂','c2.sub':'聽 · 賞 · 演',
+      'c3.name':'履歷','c3.sub':'教育 · 實習 · 榮譽','c4.name':'聯絡','c4.sub':'Email · 社交','c5.soon':'旅行 · 攝影 · 遊戲'
+    },
+    en: {
+      'title':'Qi JunHao · AutumnPants',
+      'theme.aria':'Toggle theme',
+      'hero.greeting':'Halo','hero.line1':'Welcome to my site','hero.line2':"Here's where",'hero.line3':"you'll find",
+      'hero.type1':'my love of music','hero.type2':'a longing for elsewhere','hero.type3':'the light I chase','hero.type4':'a taste for freedom','hero.type5':'notes on growing up',
+      'nav.home':'Home','nav.music':'Music','nav.travel':'Travel','nav.photo':'Photography','nav.sport':'Sport','nav.game':'Gaming','nav.resume':'Resume','nav.contact':'Contact',
+      'v3.tip':'Hover to pause · Scroll chapters',
+      'sp.tab1':'Racing','sp.tab2':'Skiing',
+      'sp0.tag':'01 · SPORTS · RACING','sp0.kicker':'MOTORSPORT','sp0.title':'Racing','sp0.desc':'Apexes, braking points, and grip limits — chasing the cleanest line.','sp0.stat':'Speed · Corners · Ice',
+      'sp1.tag':'01 · SPORTS · SKIING','sp1.kicker':'SKIING','sp1.title':'Skiing','sp1.desc':'From blue-hour night slopes to frosted sunsets across three winter seasons.','sp1.stat':'Powder · Lines · Freedom',
+      's1.cta':'Explore Sports →',
+      'mu.tab0':'Listen','mu.tab1':'Live','mu.tab2':'Stage',
+      'mu0.tag':'02 · MUSIC · LISTEN','mu0.kicker':'LISTEN · ARCHIVE','mu0.title':'Listen · Music Archive','mu0.desc':'From Eason Chan to Taylor Swift — every song holds a memory.','mu0.stat':'3,904 Tracks · 1,470 Artists',
+      'mu1.tag':'02 · MUSIC · LIVE','mu1.kicker':'LIVE · CONCERT','mu1.title':'Live · Concerts','mu1.desc':'From stadium crowds to livehouses — resonating with every note.','mu1.stat':'10 Live Concerts',
+      'mu2.tag':'02 · MUSIC · STAGE','mu2.kicker':'STAGE · BAND','mu2.title':'Stage · Band Nights','mu2.desc':'Under the spotlight, behind the mic — getting closer to myself every gig.','mu2.stat':'6 Stage Performances',
+      's2.cta':'Explore Music →',
+      'd1.h':'B.Econ Finance & MBA','d1.p':'ECUST Business School · Mini-MBA · Edinburgh & Columbia PBL',
+      'd2.h':'4 Finance Internships','d2.p':'CITIC Futures · CITIC Securities M&A · Quant Hedge Fund',
+      'd3.h':'7+ Awards & Research','d3.p':'FinTech Blockchain · Cross-border Insolvency · Trading Competitions',
+      's3.title':'Resume & Experience','s3.desc':'Education, finance internships, research projects, and honors at a glance.','s3.cta':'View Resume →',
+      'ct.copy':'Copy','ct.copied':'Copied ✓','ct.wx':'WeChat',
+      's4.title':"Let's Stay in Touch",'s4.desc':'Finance, music, racing, skiing, or just saying hello — always glad to connect.','s4.cta':'Contact Me →',
+      'c1.name':'Sports','c1.sub':'Racing · Skiing','c2.name':'Music','c2.sub':'Listen · Live · Stage',
+      'c3.name':'Resume','c3.sub':'Edu · Exp · Honors','c4.name':'Contact','c4.sub':'Email · Social','c5.soon':'Travel · Photo · Game'
     }
   };
+  window.PAGE_I18N = I18N;
 
-  var NAV_KEYS  = ['nav.home','nav.music','nav.travel','nav.photo','nav.sport','nav.game','nav.resume','nav.contact'];
-  var CARD_KEYS = ['card.music','card.travel','card.photo','card.sport','card.game','card.resume','card.contact'];
+  var lang = (window.Prefs && Prefs.get('lang')) || 'zh';
+  function t(k, l) { return (I18N[l || lang] && I18N[l || lang][k]) || I18N.zh[k] || k; }
 
-  function getCurrentLang() {
-    return Prefs.get('lang') || 'zh';
+  // Support opening directly over file:// for local preview
+  var isFile = location.protocol === 'file:';
+  if (isFile) {
+    document.querySelectorAll('a[data-local-href]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('data-local-href'));
+    });
   }
 
-  function t(key, lang) {
-    return (I18N[lang] && I18N[lang][key]) || I18N['zh'][key] || key;
-  }
+  var sportSub = 0; // 0: 赛车, 1: 滑雪
+  var musicSub = 0; // 0: 听, 1: 赏, 2: 演
 
-  // ─── Apply translations ─────────────────────────────
-  function applyI18N(lang) {
-    // 1) Static data-i18n elements
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      var txt = t(key, lang);
-      if (txt) el.innerHTML = txt;
-    });
-
-    // 2) Document title
-    document.title = t('title', lang);
-
-    // 3) Theme toggle aria-label
-    var themeBtn = document.getElementById('themeToggle');
-    if (themeBtn) themeBtn.setAttribute('aria-label', t('theme.aria', lang));
-
-    // 4) GooeyNav link labels
-    var navLinks = document.querySelectorAll('.gooey-nav-container nav ul li a');
-    navLinks.forEach(function (a, i) {
-      if (NAV_KEYS[i]) a.textContent = t(NAV_KEYS[i], lang);
-    });
-
-    // 5) CardSwap — card labels
-    var cardLabels = document.querySelectorAll('.card-swap-container .card .card-label');
-    cardLabels.forEach(function (label, i) {
-      if (CARD_KEYS[i]) label.textContent = t(CARD_KEYS[i], lang);
-    });
-
-    // 6) CardSwap — CTAs
-    document.querySelectorAll('.card-cta').forEach(function (cta) {
-      cta.textContent = t('card.cta', lang);
-    });
-
-    // 7) Card body — "Under Construction" text
-    var buildingText = t('card.building', lang);
-    var buildingSet = ['网站制作中', 'Under Construction', 'In the works', '網站製作中'];
-    document.querySelectorAll('.card-body').forEach(function (body) {
-      var bodyText = body.textContent.trim();
-      if (buildingSet.indexOf(bodyText) !== -1) {
-        body.textContent = buildingText;
-      }
-    });
-
-    // 8) Restart typewriter with translated phrases
-    restartTypewriter(t, lang);
-  }
-
-  // ─── Hero typewriter ──────────────────────────────────
+  // Typewriter
   var typingEl = document.getElementById('heroTyping');
   var typingTimer = null;
-
-  function restartTypewriter(translateFn, lang) {
-    if (typingTimer) { clearTimeout(typingTimer); typingTimer = null; }
+  function restartTypewriter(l) {
+    if (typingTimer) clearTimeout(typingTimer);
     if (!typingEl) return;
-
-    var phrases = [
-      translateFn('hero.type1', lang),
-      translateFn('hero.type2', lang),
-      translateFn('hero.type3', lang),
-      translateFn('hero.type4', lang),
-      translateFn('hero.type5', lang),
-    ];
-    var idx = 0;
-    var charIdx = 0;
-    var isDeleting = false;
-    var speed = 80;
-
+    var phrases = [1,2,3,4,5].map(function (n) { return t('hero.type' + n, l); });
+    var idx = 0, charIdx = 0, isDeleting = false, speed = 80;
     function tick() {
       var phrase = phrases[idx];
-
       if (!isDeleting) {
         typingEl.textContent = phrase.slice(0, charIdx + 1);
         charIdx++;
-        if (charIdx === phrase.length) {
-          isDeleting = true;
-          typingTimer = setTimeout(tick, 2000);
-          return;
-        }
-        typingTimer = setTimeout(tick, speed + (Math.random() * 40));
+        if (charIdx === phrase.length) { isDeleting = true; typingTimer = setTimeout(tick, 1800); return; }
+        typingTimer = setTimeout(tick, speed + Math.random() * 40);
       } else {
         typingEl.textContent = phrase.slice(0, charIdx - 1);
         charIdx--;
-        if (charIdx === 0) {
-          isDeleting = false;
-          idx = (idx + 1) % phrases.length;
-          typingTimer = setTimeout(tick, 400);
-          return;
-        }
-        typingTimer = setTimeout(tick, speed * 0.5 + (Math.random() * 20));
+        if (charIdx === 0) { isDeleting = false; idx = (idx + 1) % phrases.length; typingTimer = setTimeout(tick, 380); return; }
+        typingTimer = setTimeout(tick, speed * 0.5 + Math.random() * 20);
       }
     }
-
     typingEl.textContent = '';
     tick();
   }
 
-  // ─── Listen for lang changes from common.js ───────────
+  // Sub-scene renderers
+  var cVidRace = document.getElementById('cVidRace');
+  var cVidSki = document.getElementById('cVidSki');
+  var sportBtns = Array.prototype.slice.call(document.querySelectorAll('[data-sport-sub]'));
+
+  function renderSportSub(idx) {
+    sportSub = idx;
+    sportBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+    cVidRace.classList.toggle('is-shown', idx === 0);
+    cVidSki.classList.toggle('is-shown', idx === 1);
+    if (idx === 0) cVidRace.play().catch(function(){});
+    else cVidSki.play().catch(function(){});
+
+    var p = 'sp' + idx + '.';
+    document.getElementById('sportTopTag').textContent = t(p + 'tag');
+    document.getElementById('sportKicker').textContent = t(p + 'kicker');
+    document.getElementById('sportTitle').textContent = t(p + 'title');
+    document.getElementById('sportDesc').textContent = t(p + 'desc');
+    document.getElementById('sportStat').textContent = t(p + 'stat');
+  }
+
+  var musicImgs = [
+    document.getElementById('musicImg0'),
+    document.getElementById('musicImg1'),
+    document.getElementById('musicImg2')
+  ];
+  var musicBtns = Array.prototype.slice.call(document.querySelectorAll('[data-music-sub]'));
+
+  function renderMusicSub(idx) {
+    musicSub = idx;
+    musicBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+    musicImgs.forEach(function (img, i) { if (img) img.classList.toggle('is-shown', i === idx); });
+
+    var p = 'mu' + idx + '.';
+    document.getElementById('musicTopTag').textContent = t(p + 'tag');
+    document.getElementById('musicKicker').textContent = t(p + 'kicker');
+    document.getElementById('musicTitle').textContent = t(p + 'title');
+    document.getElementById('musicDesc').textContent = t(p + 'desc');
+    document.getElementById('musicStat').textContent = t(p + 'stat');
+  }
+
+  function applyLocalI18N(l) {
+    lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var val = t(el.getAttribute('data-i18n'), l);
+      if (val) el.textContent = val;
+    });
+    document.title = t('title', l);
+    var themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.setAttribute('aria-label', t('theme.aria', l));
+    renderSportSub(sportSub);
+    renderMusicSub(musicSub);
+    restartTypewriter(l);
+  }
+  applyLocalI18N(lang);
   document.addEventListener('langchange', function (e) {
-    if (e.detail && e.detail.lang) applyI18N(e.detail.lang);
+    if (e.detail && e.detail.lang) applyLocalI18N(e.detail.lang);
   });
 
-  // ─── Initialize with current language ─────────────────
-  var initialLang = getCurrentLang();
-  applyI18N(initialLang);
-
-  // ─── GooeyNav ───────────────────────────────────
+  // GooeyNav
   var gooeyContainer = document.getElementById('navGooey');
-  if (gooeyContainer) {
+  if (gooeyContainer && window.GooeyNav) {
     window.GooeyNav(gooeyContainer, {
+      initialActiveIndex: 0,
       items: [
-        { label: t('nav.home', initialLang), href: '/' },
-        { label: t('nav.music', initialLang), href: '/music/' },
-        { label: t('nav.travel', initialLang), href: '/travel/' },
-        { label: t('nav.photo', initialLang), href: '/photography/' },
-        { label: t('nav.sport', initialLang), href: '/sports/' },
-        { label: t('nav.game', initialLang), href: '/gaming/' },
-        { label: t('nav.resume', initialLang), href: '/resume/' },
-        { label: t('nav.contact', initialLang), href: '/contact/' },
+        { label: t('nav.home'), href: isFile ? 'index.html' : '/' },
+        { label: t('nav.music'), href: isFile ? 'music/index.html' : '/music/' },
+        { label: t('nav.travel'), href: '/travel/' },
+        { label: t('nav.photo'), href: '/photography/' },
+        { label: t('nav.sport'), href: isFile ? 'sports/index.html' : '/sports/' },
+        { label: t('nav.game'), href: '/gaming/' },
+        { label: t('nav.resume'), href: isFile ? 'resume/index.html' : '/resume/' },
+        { label: t('nav.contact'), href: isFile ? 'contact/index.html' : '/contact/' },
       ],
       animationTime: 600,
       particleCount: 12,
     });
   }
 
-  // ─── CardSwap ──────────────────────────────────
-  var swapContainer = document.getElementById('cardSwapContainer');
-  if (swapContainer && typeof window.CardSwap === 'function') {
-    window.CardSwap(swapContainer, {
-      items: [
-        { text: t('card.music', initialLang), label: t('card.music', initialLang), accent: '#3B82F6', icon: 'note',  image: 'music.webp',    href: '/music/' },
-        { text: t('card.travel', initialLang), label: t('card.travel', initialLang), accent: '#10B981', icon: 'map',                         href: '/travel/' },
-        { text: t('card.photo', initialLang), label: t('card.photo', initialLang), accent: '#F59E0B', icon: 'camera',                      href: '/photography/' },
-        { text: t('card.sport', initialLang), label: t('card.sport', initialLang), accent: '#8B5CF6', icon: 'run',   image: 'sports.webp',   href: '/sports/' },
-        { text: t('card.game', initialLang), label: t('card.game', initialLang), accent: '#0EA5E9', icon: 'game',                        href: '/gaming/' },
-        { text: t('card.resume', initialLang), label: t('card.resume', initialLang), accent: '#64748B', icon: 'doc',   image: 'resume.webp',   href: '/resume/' },
-        { text: t('card.contact', initialLang), label: t('card.contact', initialLang), accent: '#EC4899', icon: 'mail',  image: 'contact.webp',  href: '/contact/' },
-      ],
-      buildingText: t('card.building', initialLang),
-      ctaText: t('card.cta', initialLang),
-      width: 930,
-      height: 720,
-      cardDistance: 75,
-      verticalDistance: 80,
-      skewAmount: 12,
-      onCardClick: function(idx, item) {},
+  // ============================================================
+  // PLAYBACK TIMING
+  // Sports:  4.2s (2.1s 赛车 + 2.1s 滑雪)
+  // Music:   6.3s (2.1s 听 + 2.1s 赏 + 2.1s 演)
+  // Resume:  2.5s (整页)
+  // Contact: 3.0s (整页)
+  // ============================================================
+  var CHAPTER_CFG = [
+    { duration: 4.2, subs: 2, onSub: renderSportSub },
+    { duration: 6.3, subs: 3, onSub: renderMusicSub },
+    { duration: 2.5, subs: 1, onSub: null },
+    { duration: 3.0, subs: 1, onSub: null }
+  ];
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.cinema-slide'));
+  var chapBtns = Array.prototype.slice.call(document.querySelectorAll('.chap-btn'));
+  var frame = document.getElementById('viewportFrame');
+  var aura = document.getElementById('cinemaAura');
+  var counter = document.getElementById('chapterCounter');
+  var current = 0;
+  var animating = false;
+  var isPaused = false;
+  var progressTween = null;
+  var lastSubForChapter = -1;
+
+  function startChapterProgress(idx, startRatio) {
+    var cfg = CHAPTER_CFG[idx];
+    var ratio = typeof startRatio === 'number' ? startRatio : 0;
+
+    chapBtns.forEach(function (btn, i) {
+      var bar = btn.querySelector('.chap-progress i');
+      if (window.gsap) gsap.killTweensOf(bar);
+      bar.style.width = i < idx ? '100%' : '0%';
+    });
+
+    lastSubForChapter = -1;
+    function syncSubFromProgress(p) {
+      if (!cfg.onSub || cfg.subs <= 1) return;
+      var subIdx = Math.min(cfg.subs - 1, Math.floor(p * cfg.subs));
+      if (subIdx !== lastSubForChapter) {
+        lastSubForChapter = subIdx;
+        cfg.onSub(subIdx);
+      }
+    }
+
+    syncSubFromProgress(ratio);
+
+    var activeBar = chapBtns[idx].querySelector('.chap-progress i');
+    var remainingDur = Math.max(0.25, cfg.duration * (1 - ratio));
+
+    if (window.gsap) {
+      var state = { p: ratio };
+      activeBar.style.width = (ratio * 100) + '%';
+      progressTween = gsap.to(state, {
+        p: 1,
+        duration: remainingDur,
+        ease: 'none',
+        onUpdate: function () {
+          activeBar.style.width = (state.p * 100) + '%';
+          syncSubFromProgress(state.p);
+        },
+        onComplete: function () {
+          if (!isPaused) goTo((current + 1) % slides.length);
+        }
+      });
+      if (isPaused) progressTween.pause();
+    }
+  }
+
+  function goTo(nextIdx) {
+    if (nextIdx === current || animating) return;
+    animating = true;
+    var prevSlide = slides[current];
+    var nextSlide = slides[nextIdx];
+    var dir = nextIdx > current ? 1 : -1;
+
+    if (CHAPTER_CFG[nextIdx].onSub) CHAPTER_CFG[nextIdx].onSub(0);
+
+    chapBtns.forEach(function (b, i) {
+      b.classList.toggle('is-active', i === nextIdx);
+      b.setAttribute('aria-selected', i === nextIdx ? 'true' : 'false');
+    });
+    if (counter) counter.textContent = '0' + (nextIdx + 1) + ' / 04';
+    frame.classList.toggle('is-light-slide', nextSlide.dataset.light === '1');
+    if (aura && nextSlide.dataset.aura) {
+      aura.style.background = 'radial-gradient(circle, ' + nextSlide.dataset.aura + ' 0%, transparent 68%)';
+    }
+
+    prevSlide.classList.remove('is-active');
+    prevSlide.classList.add('is-prev');
+    nextSlide.classList.add('is-active');
+
+    if (window.gsap) {
+      var startClip = dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+      gsap.fromTo(nextSlide,
+        { clipPath: startClip, scale: 1.035 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          scale: 1,
+          duration: 0.62,
+          ease: 'power3.inOut',
+          onComplete: function () {
+            prevSlide.classList.remove('is-prev');
+            gsap.set(nextSlide, { clearProps: 'clipPath,transform' });
+            current = nextIdx;
+            animating = false;
+            startChapterProgress(current, 0);
+          }
+        }
+      );
+    } else {
+      prevSlide.classList.remove('is-prev');
+      current = nextIdx;
+      animating = false;
+      startChapterProgress(current, 0);
+    }
+  }
+
+  chapBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var idx = parseInt(btn.dataset.target, 10);
+      if (idx === current) startChapterProgress(current, 0);
+      else goTo(idx);
+    });
+  });
+
+  sportBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var sub = parseInt(btn.dataset.sportSub, 10);
+      renderSportSub(sub);
+      if (current === 0) startChapterProgress(0, sub / 2);
+    });
+  });
+  musicBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var sub = parseInt(btn.dataset.musicSub, 10);
+      renderMusicSub(sub);
+      if (current === 1) startChapterProgress(1, sub / 3);
+    });
+  });
+
+  // Hover pause & 3D parallax
+  var cinemaRight = document.querySelector('.cinema-right');
+  cinemaRight.addEventListener('mouseenter', function () {
+    isPaused = true;
+    if (progressTween) progressTween.pause();
+  });
+  cinemaRight.addEventListener('mouseleave', function () {
+    isPaused = false;
+    if (progressTween) progressTween.resume();
+    frame.style.transform = '';
+  });
+
+  frame.addEventListener('mousemove', function (e) {
+    if (window.innerWidth <= 900) return;
+    var r = frame.getBoundingClientRect();
+    var rx = ((e.clientY - r.top) / r.height - 0.5) * -3.8;
+    var ry = ((e.clientX - r.left) / r.width - 0.5) * 4.4;
+    frame.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+  });
+
+  // Wheel scrub
+  var wheelLock = false;
+  frame.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) < 18 || wheelLock) return;
+    e.preventDefault();
+    wheelLock = true;
+    var next = e.deltaY > 0 ? (current + 1) % slides.length : (current - 1 + slides.length) % slides.length;
+    goTo(next);
+    setTimeout(function () { wheelLock = false; }, 720);
+  }, { passive: false });
+
+  // Contact email one-click copy
+  var copyPill = document.getElementById('copyEmailPill');
+  var copyBadge = document.getElementById('copyBadge');
+  if (copyPill) {
+    copyPill.addEventListener('click', function () {
+      var email = copyPill.dataset.email;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(function(){});
+      copyBadge.textContent = t('ct.copied');
+      setTimeout(function () { copyBadge.textContent = t('ct.copy'); }, 1600);
+    });
+  }
+
+  startChapterProgress(0, 0);
+
+  // Entrance
+  if (window.gsap) {
+    gsap.from('.cinema-left .hero-greeting, .cinema-left .hero-line, .cinema-left .hero-typing-wrap, .cinema-left-foot', {
+      y: 20, opacity: 0, duration: 0.72, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity'
+    });
+    gsap.from('.viewport-frame, .chapter-console', {
+      y: 28, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.08, clearProps: 'transform,opacity'
     });
   }
 });
