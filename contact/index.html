@@ -3,27 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="../favicon.png">
-<link rel="shortcut icon" href="../favicon.ico">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png?v=2">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
   <title>联系 — 戚俊皓</title>
-<link rel="canonical" href="https://qijunhao.com/contact/">
-  <meta name="description" content="联系戚俊皓 — 邮箱与社交媒体" data-i18n-meta="page.desc">
-<meta property="og:title" content="联系 | 戚俊皓">
-<meta property="og:description" content="联系戚俊皓 — 邮箱、GitHub 与 Instagram">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://qijunhao.com/contact/">
-<meta property="og:site_name" content="Qi JunHao">
-<meta property="og:image" content="https://qijunhao.com/og-cover.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
-  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="canonical" href="https://qijunhao.com/contact/">
+  <meta name="description" content="联系戚俊皓 — 邮箱、微信、Instagram 与 GitHub" data-i18n-meta="page.desc">
+  <meta property="og:title" content="联系 | 戚俊皓">
+  <meta property="og:description" content="联系戚俊皓 — 邮箱、微信、Instagram 与 GitHub" data-i18n-meta="page.desc">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qijunhao.com/contact/">
+  <meta property="og:site_name" content="Qi JunHao">
+  <meta property="og:image" content="https://qijunhao.com/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="联系 | 戚俊皓">
+  <meta name="twitter:description" content="联系戚俊皓 — 邮箱、微信、Instagram 与 GitHub" data-i18n-meta="page.desc">
+  <meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
+  <link rel="stylesheet" href="../fonts/fonts.css">
   <link rel="stylesheet" href="../style.css">
   <style>
-    /* ─── Contact Hero ───────────────────────────── */
+    /* ============================================================
+       CONTACT PAGE — AIRY SWISS MINIMAL & COMFORTABLE DARK MODE
+       Aligned with Homepage Slide 04
+       ============================================================ */
+    :root {
+      --ct-canvas:
+        radial-gradient(62% 58% at 86% 14%, rgba(58, 123, 200, 0.11) 0%, transparent 64%),
+        radial-gradient(50% 52% at 10% 88%, rgba(212, 168, 67, 0.095) 0%, transparent 62%),
+        linear-gradient(152deg, #ffffff 0%, #f5f9fe 52%, #eaf1fb 100%);
+      --ct-card-bg: rgba(255, 255, 255, 0.84);
+      --ct-card-bg-hover: rgba(255, 255, 255, 0.96);
+      --ct-card-border: rgba(26, 75, 140, 0.11);
+      --ct-card-border-hover: rgba(26, 75, 140, 0.28);
+      --ct-card-shadow: 0 12px 32px rgba(26, 75, 140, 0.055), 0 2px 6px rgba(15, 34, 66, 0.03);
+      --ct-card-shadow-hover: 0 20px 44px rgba(26, 75, 140, 0.11), 0 4px 12px rgba(15, 34, 66, 0.04);
+      --ct-arc-primary: rgba(26, 75, 140, 0.10);
+      --ct-arc-gold: rgba(212, 168, 67, 0.22);
+      --ct-arc-circle: rgba(26, 75, 140, 0.075);
+
+      --ct-wx: #07B359;
+      --ct-wx-bg: rgba(7, 179, 89, 0.10);
+      --ct-wx-border: rgba(7, 179, 89, 0.28);
+      --ct-wx-bar: linear-gradient(90deg, #07C160, #12b886);
+
+      --ct-ig: #D62976;
+      --ct-ig-bg: rgba(214, 41, 118, 0.09);
+      --ct-ig-border: rgba(214, 41, 118, 0.26);
+      --ct-ig-bar: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF);
+
+      --ct-gh: #1f2937;
+      --ct-gh-bg: rgba(31, 41, 55, 0.07);
+      --ct-gh-border: rgba(31, 41, 55, 0.24);
+      --ct-gh-bar: linear-gradient(90deg, #374151, #111827);
+
+      --ct-ok: #0f766e;
+      --ct-ok-bg: rgba(15, 118, 110, 0.10);
+      --ct-ok-border: rgba(15, 118, 110, 0.28);
+    }
+
+    /* Refined Dark Mode: warm-neutral graphite-slate, soft off-white ink,
+       desaturated accents, zero electric-blue glare or low-contrast dim text */
+    [data-theme="dark"] {
+      --bg: #111318;
+      --bg-soft: #161921;
+      --surface: #191d26;
+      --surface-hover: #212632;
+      --glass: rgba(23, 27, 36, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.08);
+
+      --text: #eceff6;
+      --text-secondary: #a8b2c3;
+      --text-muted: #8692a6;
+
+      --border: rgba(255, 255, 255, 0.085);
+      --border-light: rgba(255, 255, 255, 0.055);
+
+      --accent: #95b6e8;
+      --accent-light: #b5cef5;
+      --accent-dark: #7195d1;
+      --accent-glow: rgba(149, 182, 232, 0.14);
+      --accent-subtle: rgba(149, 182, 232, 0.085);
+      --accent-border: rgba(149, 182, 232, 0.22);
+      --gold: #d6bc82;
+
+      --ct-canvas:
+        radial-gradient(60% 56% at 86% 14%, rgba(142, 174, 224, 0.075) 0%, transparent 64%),
+        radial-gradient(50% 52% at 10% 88%, rgba(214, 188, 130, 0.055) 0%, transparent 62%),
+        linear-gradient(155deg, #111318 0%, #141820 55%, #101217 100%);
+      --ct-card-bg: rgba(25, 29, 38, 0.80);
+      --ct-card-bg-hover: rgba(32, 37, 49, 0.94);
+      --ct-card-border: rgba(255, 255, 255, 0.085);
+      --ct-card-border-hover: rgba(255, 255, 255, 0.18);
+      --ct-card-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --ct-card-shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --ct-arc-primary: rgba(255, 255, 255, 0.06);
+      --ct-arc-gold: rgba(214, 188, 130, 0.13);
+      --ct-arc-circle: rgba(255, 255, 255, 0.045);
+
+      /* Desaturated, eye-friendly dark platform accents */
+      --ct-wx: #6bc795;
+      --ct-wx-bg: rgba(107, 199, 149, 0.11);
+      --ct-wx-border: rgba(107, 199, 149, 0.32);
+      --ct-wx-bar: linear-gradient(90deg, #5eb888, #7fd4a8);
+
+      --ct-ig: #de87ae;
+      --ct-ig-bg: rgba(222, 135, 174, 0.11);
+      --ct-ig-border: rgba(222, 135, 174, 0.32);
+      --ct-ig-bar: linear-gradient(90deg, #d89f76, #d97ea5, #a386c9);
+
+      --ct-gh: #dfe5f0;
+      --ct-gh-bg: rgba(223, 229, 240, 0.09);
+      --ct-gh-border: rgba(223, 229, 240, 0.28);
+      --ct-gh-bar: linear-gradient(90deg, #cbd5e1, #94a3b8);
+
+      --ct-ok: #78d1a0;
+      --ct-ok-bg: rgba(120, 209, 160, 0.13);
+      --ct-ok-border: rgba(120, 209, 160, 0.34);
+    }
+
+    /* Seamless dark navbar & drawer harmonizing with graphite canvas */
+    [data-theme="dark"] .navbar {
+      background: rgba(17, 19, 24, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.07);
+    }
+    [data-theme="dark"] .mobile-nav-drawer {
+      background: rgba(19, 22, 29, 0.96);
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+    }
+    [data-theme="dark"] .mobile-nav-item {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
     html, body {
       min-height: 100dvh;
       overflow-x: hidden;
@@ -32,96 +146,286 @@
       display: flex;
       flex-direction: column;
       min-height: 100dvh;
-    }
-    .contact-hero {
-      flex: 1 0 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 2rem 1.5rem;
-      text-align: center;
+      background: var(--bg);
+      color: var(--text);
       position: relative;
     }
-    .contact-hero-inner {
-      max-width: 580px;
-      width: 100%;
+    html[lang="en"] body {
+      font-family: var(--font-sans);
     }
 
-    /* ─── Eyebrow ──────────────────────────────── */
-    .contact-eyebrow {
+    /* ─── Ambient Swiss Minimal Backdrop ─────────────────────── */
+    .contact-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: var(--ct-canvas);
+      overflow: hidden;
+    }
+    .contact-arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ─── Main Asymmetric Stage ──────────────────────────────── */
+    .contact-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(64px + clamp(2.4rem, 5vh, 4.2rem)) clamp(1.5rem, 4vw, 3rem) clamp(2.4rem, 5vh, 3.8rem);
+      display: grid;
+      grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.32fr);
+      gap: clamp(2.2rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    /* ─── Left Column: Editorial Intro ───────────────────────── */
+    .contact-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .contact-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 50px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
       font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-subtle);
       border: 1px solid var(--accent-border);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
     }
-    .contact-eyebrow svg {
-      width: 12px;
-      height: 12px;
+    .contact-tag .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      animation: ctPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes ctPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.86); }
     }
 
-    /* ─── Title ──────────────────────────────────── */
     .contact-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-size: clamp(2.6rem, 4.6vw, 3.75rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 0.5rem;
+      line-height: 1.12;
+      margin-bottom: 1.15rem;
       color: var(--text);
     }
     .contact-title span {
       color: var(--accent);
     }
+
     .contact-sub {
-      font-size: 1rem;
+      font-size: clamp(0.98rem, 1.2vw, 1.06rem);
+      line-height: 1.85;
       color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-      text-wrap: balance;
+      max-width: 23em;
+      text-wrap: pretty;
     }
 
-    /* ─── Email Card ─────────────────────────────── */
-    .contact-email {
+    .contact-colophon {
+      margin-top: 2.4rem;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 18px 40px;
-      border-radius: var(--radius);
-      background: var(--accent-subtle);
-      border: 1px solid var(--accent-border);
-      font-size: 1.15rem;
-      color: var(--accent);
-      font-weight: 600;
-      transition: all var(--transition);
-      text-decoration: none;
-      margin-bottom: 2rem;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
-    .contact-email:hover {
-      background: var(--accent-glow);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(26,75,140,0.12);
-    }
-    .contact-email svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
+    .contact-colophon .divider {
+      width: 26px;
+      height: 1px;
+      background: var(--border);
     }
 
-    /* ─── Social Grid ────────────────────────────── */
+    /* ─── Right Column: Contact Bento Hub ────────────────────── */
+    .contact-hub {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    /* Primary Email Bento Card */
+    .email-card {
+      position: relative;
+      padding: 1.65rem 1.85rem;
+      border-radius: 22px;
+      background: var(--ct-card-bg);
+      border: 1px solid var(--ct-card-border);
+      box-shadow: var(--ct-card-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      overflow: hidden;
+    }
+    .email-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      opacity: 0.55;
+      transition: opacity var(--transition);
+    }
+    .email-card:hover {
+      background: var(--ct-card-bg-hover);
+      border-color: var(--ct-card-border-hover);
+      box-shadow: var(--ct-card-shadow-hover);
+    }
+    .email-card:hover::before {
+      opacity: 0.95;
+    }
+
+    .email-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .email-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .email-kicker svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.9;
+    }
+    .email-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .email-address-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .email-address {
+      font-family: var(--font-mono);
+      font-size: clamp(1.12rem, 1.9vw, 1.42rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .email-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 42px;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.22s var(--ease-smooth), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-action svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .btn-action:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Primary copy button */
+    .btn-copy {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid transparent;
+      box-shadow: 0 6px 18px rgba(26, 75, 140, 0.20);
+    }
+    .btn-copy:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(26, 75, 140, 0.26);
+    }
+    [data-theme="dark"] .btn-copy {
+      background: rgba(149, 182, 232, 0.16);
+      color: #d7e5fb;
+      border-color: rgba(149, 182, 232, 0.30);
+      box-shadow: none;
+    }
+    [data-theme="dark"] .btn-copy:hover {
+      background: rgba(149, 182, 232, 0.24);
+      border-color: rgba(149, 182, 232, 0.45);
+      color: #eef4fe;
+    }
+
+    .btn-copy.is-copied,
+    [data-theme="dark"] .btn-copy.is-copied {
+      background: var(--ct-ok-bg);
+      color: var(--ct-ok);
+      border-color: var(--ct-ok-border);
+      box-shadow: none;
+    }
+
+    /* Secondary mailto button */
+    .btn-mail {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--ct-card-border);
+    }
+    .btn-mail:hover {
+      color: var(--text);
+      border-color: var(--ct-card-border-hover);
+      background: var(--accent-subtle);
+      transform: translateY(-1px);
+    }
+
+    /* ─── Social Channel Bento Grid ──────────────────────────── */
     .social-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
       width: 100%;
     }
@@ -130,15 +434,20 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 1.4rem 1.25rem;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      align-items: flex-start;
+      text-align: left;
+      padding: 1.35rem 1.35rem 1.25rem;
+      border-radius: 20px;
+      background: var(--ct-card-bg);
+      border: 1px solid var(--ct-card-border);
+      box-shadow: var(--ct-card-shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       cursor: pointer;
       text-decoration: none;
-      transition: all var(--transition);
+      color: inherit;
+      font: inherit;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
       overflow: hidden;
     }
     .social-card::before {
@@ -147,116 +456,162 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
+      height: 2.5px;
       opacity: 0;
       transition: opacity var(--transition);
     }
     .social-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: transparent;
+      background: var(--ct-card-bg-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--ct-card-shadow-hover);
     }
     .social-card:hover::before {
       opacity: 1;
     }
     .social-card:active {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
+    }
+    .social-card:focus-visible,
+    .btn-action:focus-visible,
+    .qr-copy-btn:focus-visible,
+    .qr-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    /* Per-platform accent */
-    .social-card.wechat::before { background: linear-gradient(90deg, #07C160, #06AD56); }
-    .social-card.instagram::before { background: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF); }
-    .social-card.github::before { background: linear-gradient(90deg, #333, #24292e); }
-    [data-theme="dark"] .social-card.github::before { background: linear-gradient(90deg, #f0f6fc, #8b949e); }
+    /* Per-platform tokens */
+    .social-card.wechat::before { background: var(--ct-wx-bar); }
+    .social-card.instagram::before { background: var(--ct-ig-bar); }
+    .social-card.github::before { background: var(--ct-gh-bar); }
 
-    .social-card.wechat:hover { border-color: #07C16033; box-shadow: 0 8px 28px rgba(7,193,96,0.12); }
-    .social-card.instagram:hover { border-color: #DD2A7B33; box-shadow: 0 8px 28px rgba(221,42,123,0.12); }
-    .social-card.github:hover { border-color: #33333333; box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+    .social-card.wechat:hover { border-color: var(--ct-wx-border); }
+    .social-card.instagram:hover { border-color: var(--ct-ig-border); }
+    .social-card.github:hover { border-color: var(--ct-gh-border); }
+
+    .social-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
 
     .social-icon {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
-      transition: all var(--transition);
+      transition: transform var(--transition);
+      flex-shrink: 0;
     }
-    .social-card.wechat .social-icon { background: #07C16015; color: #07C160; }
-    .social-card.instagram .social-icon { background: #DD2A7B15; color: #DD2A7B; }
-    .social-card.github .social-icon { background: #33333310; color: #333; }
-    [data-theme="dark"] .social-card.github .social-icon { background: rgba(240,246,252,0.08); color: #f0f6fc; }
-
+    .social-card.wechat .social-icon { background: var(--ct-wx-bg); color: var(--ct-wx); }
+    .social-card.instagram .social-icon { background: var(--ct-ig-bg); color: var(--ct-ig); }
+    .social-card.github .social-icon { background: var(--ct-gh-bg); color: var(--ct-gh); }
     .social-card:hover .social-icon {
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
+    .social-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .social-info {
+      width: 100%;
+      min-width: 0;
+    }
     .social-name {
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.2rem;
     }
     .social-handle {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-family: var(--font-mono);
       color: var(--text-muted);
       font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
+
     .social-action {
-      margin-top: 0.75rem;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+      width: 100%;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 6px;
       transition: color var(--transition);
     }
     .social-card:hover .social-action {
-      color: var(--text-secondary);
+      color: var(--text);
     }
     .social-action svg {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
       transition: transform var(--transition);
     }
     .social-card:hover .social-action svg {
-      transform: translateX(2px);
+      transform: translate(2px, -2px);
     }
 
-    /* ─── QR Modal ───────────────────────────────── */
+    /* ─── QR Modal ───────────────────────────────────────────── */
     .qr-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(12, 16, 24, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 2000;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 1rem;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease-out);
+      transition: opacity 0.28s var(--ease-out), visibility 0s linear 0.28s;
+    }
+    [data-theme="dark"] .qr-overlay {
+      background: rgba(6, 8, 12, 0.72);
     }
     .qr-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.28s var(--ease-out), visibility 0s linear 0s;
     }
 
     .qr-modal {
       background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      max-width: 360px;
-      width: calc(100% - 2rem);
+      border-radius: 26px;
+      padding: 2.85rem 1.85rem 1.75rem;
+      max-width: 372px;
+      width: 100%;
       text-align: center;
       position: relative;
-      transform: scale(0.92) translateY(12px);
-      transition: transform 0.4s var(--ease-out);
+      transform: scale(0.94) translateY(10px);
+      transition: transform 0.34s var(--ease-out);
       border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.24);
+    }
+    [data-theme="dark"] .qr-modal {
+      background: #1a1e27;
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65);
     }
     .qr-overlay.open .qr-modal {
       transform: scale(1) translateY(0);
@@ -264,139 +619,280 @@
 
     .qr-close {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      right: 14px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: none;
+      border: 1px solid var(--border-light);
       background: var(--bg-soft);
       color: var(--text-secondary);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition);
-      font-size: 1.1rem;
+      transition: all 0.22s ease;
     }
     .qr-close:hover {
       background: var(--surface-hover);
       color: var(--text);
+      border-color: var(--border);
     }
 
+    /* Seamless QR frame matching IMG_9895.webp's natural #eeeeee card backdrop */
+    .qr-frame {
+      width: min(268px, 70vw);
+      margin: 0.35rem auto 1.25rem;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ededed;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] .qr-frame {
+      background: #e3e3e1;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
     .qr-image {
-      width: 300px;
-      height: 300px;
-      object-fit: contain;
-      margin: 0 auto 1.25rem;
-      border-radius: var(--radius-sm);
-      background: white;
-      padding: 8px;
-      border: 1px solid var(--border-light);
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    [data-theme="dark"] .qr-image {
+      filter: brightness(0.92) contrast(1.03);
     }
 
     .qr-modal h3 {
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
       color: var(--text);
     }
     .qr-modal p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
-    .qr-wechat-id {
+
+    .qr-copy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 0.75rem;
-      padding: 6px 16px;
-      border-radius: 50px;
-      background: #07C16010;
-      color: #07C160;
-      font-size: 0.8rem;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 1rem;
+      padding: 8px 14px 8px 16px;
+      border-radius: 999px;
+      background: var(--ct-wx-bg);
+      color: var(--ct-wx);
+      border: 1px solid var(--ct-wx-border);
+      font-size: 0.82rem;
       font-weight: 600;
       font-family: var(--font-mono);
-      border: 1px solid #07C16020;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .qr-copy-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(7, 179, 89, 0.15);
+    }
+    [data-theme="dark"] .qr-copy-btn:hover {
+      background: rgba(107, 199, 149, 0.18);
+    }
+    .qr-copy-btn.is-copied {
+      background: var(--ct-ok-bg);
+      color: var(--ct-ok);
+      border-color: var(--ct-ok-border);
+    }
+    .qr-copy-badge {
+      font-family: var(--font-cn);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      color: inherit;
+    }
+    [data-theme="dark"] .qr-copy-badge {
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    /* ─── Footer tweaks ──────────────────────────── */
-    .footer { position: relative; }
+    .qr-save-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 0.85rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .qr-save-link:hover {
+      color: var(--text);
+    }
+    .qr-save-link svg {
+      width: 13px;
+      height: 13px;
+    }
 
-    /* ─── Responsive ─────────────────────────────── */
-    @media (max-width: 768px) {
-      .contact-hero {
-        padding: calc(56px + 2.25rem) 1.25rem 2.25rem;
+    /* ─── Seamless Footer ────────────────────────────────────── */
+    .footer {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.45);
+      border-top: 1px solid rgba(26, 75, 140, 0.08);
+      padding: 2rem 1.5rem;
+    }
+    [data-theme="dark"] .footer {
+      background: rgba(17, 19, 24, 0.52);
+      border-top-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ─── Responsive: Tablet ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .contact-stage {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+        gap: 2.2rem;
+        padding: calc(56px + 2.4rem) 1.5rem 2.8rem;
+      }
+      .contact-intro {
+        align-items: center;
+        text-align: center;
+      }
+      .contact-sub {
+        max-width: 480px;
+      }
+      .contact-colophon {
+        margin-top: 1.4rem;
+      }
+    }
+
+    /* ─── Responsive: Mobile ─────────────────────────────────── */
+    @media (max-width: 640px) {
+      .contact-stage {
+        padding: calc(56px + 1.9rem) 1.15rem 2.2rem;
+        gap: 1.75rem;
+      }
+      .contact-tag {
+        margin-bottom: 1.1rem;
+      }
+      .contact-title {
+        margin-bottom: 0.75rem;
+      }
+      .contact-colophon {
+        display: none;
+      }
+      .email-card {
+        padding: 1.3rem 1.2rem;
+        border-radius: 18px;
+      }
+      .email-address {
+        font-size: clamp(0.96rem, 4.4vw, 1.12rem);
+      }
+      .email-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        margin-top: 1.05rem;
+      }
+      .btn-action {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
       }
       .social-grid {
         grid-template-columns: 1fr;
-        gap: 0.875rem;
+        gap: 0.75rem;
       }
       .social-card {
         flex-direction: row;
-        text-align: left;
-        padding: 1.1rem 1.15rem;
+        align-items: center;
+        padding: 1rem 1.1rem;
+        border-radius: 16px;
         gap: 0.9rem;
       }
-      .social-card .social-icon {
+      .social-top {
+        width: auto;
         margin-bottom: 0;
+      }
+      .social-kicker {
+        display: none;
+      }
+      .social-icon {
         width: 42px;
         height: 42px;
-        flex-shrink: 0;
       }
-      .social-card .social-info {
+      .social-info {
         flex: 1;
-        min-width: 0;
       }
-      .social-card .social-action {
+      .social-action {
+        width: auto;
         margin-top: 0;
+        padding-top: 0;
+        border-top: none;
         flex-shrink: 0;
-        font-size: 0.78rem;
-      }
-      .contact-email {
-        width: 100%;
-        justify-content: center;
-        font-size: clamp(0.92rem, 4.2vw, 1.05rem);
-        padding: 15px 18px;
-        gap: 9px;
+        font-size: 0.76rem;
       }
       .qr-modal {
-        padding: 1.75rem 1.4rem;
+        padding: 2.75rem 1.35rem 1.5rem;
       }
       .qr-close {
         width: 40px;
         height: 40px;
       }
-      .qr-image {
-        width: min(240px, 68vw);
-        height: min(240px, 68vw);
-      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .contact-tag .pulse { animation: none; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .social-card, .email-card, .btn-action, .qr-overlay, .qr-modal { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <!-- Ambient Swiss Minimal Backdrop (mirrors Homepage Slide 04) -->
+  <div class="contact-backdrop" aria-hidden="true">
+    <svg class="contact-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path d="M-80,690 C320,470 780,820 1520,310" fill="none" stroke="var(--ct-arc-primary)" stroke-width="1.2"/>
+      <path d="M-80,765 C380,545 860,860 1520,415" fill="none" stroke="var(--ct-arc-gold)" stroke-width="1.2"/>
+      <circle cx="1180" cy="210" r="240" fill="none" stroke="var(--ct-arc-circle)" stroke-width="1"/>
+    </svg>
+  </div>
 
   <!-- ============ NAVBAR ============ -->
   <nav class="navbar" id="navbar">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
+    <div class="nav-inner">
+      <a href="/" data-local-href="../index.html" class="nav-logo">Qi JunHao<span class="dot">.</span></a>
 
-    <div class="nav-gooey" id="navGooey"></div>
+      <div class="nav-gooey" id="navGooey"></div>
 
-    <div class="nav-right">
-      <div class="lang-toggle" id="langToggle">
-        <span class="lang-item" data-lang="zh" data-full="简体中文">简<span class="full"><span>简体中文</span></span></span>
-        <span class="lang-item" data-lang="hant" data-full="繁體中文">繁<span class="full"><span>繁體中文</span></span></span>
-        <span class="lang-item" data-lang="en" data-full="English">EN<span class="full"><span>English</span></span></span>
+      <div class="nav-right">
+        <div class="lang-toggle" id="langToggle">
+          <span class="lang-item" data-lang="zh" data-full="简体中文">简<span class="full"><span>简体中文</span></span></span>
+          <span class="lang-item" data-lang="hant" data-full="繁體中文">繁<span class="full"><span>繁體中文</span></span></span>
+          <span class="lang-item" data-lang="en" data-full="English">EN<span class="full"><span>English</span></span></span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      </button>
     </div>
-  </div>
-</nav>
+  </nav>
 
   <!-- Gooey SVG filter (hidden) -->
   <svg class="gooey-filter-svg" aria-hidden="true">
@@ -409,35 +905,69 @@
     </defs>
   </svg>
 
-  <!-- Contact Hero -->
-  <section class="contact-hero">
-    <div class="contact-hero-inner">
-
-      <div class="contact-eyebrow reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  <!-- ============ CONTACT STAGE ============ -->
+  <main class="contact-stage">
+    <!-- Left: Editorial Identity -->
+    <section class="contact-intro">
+      <div class="contact-tag reveal">
+        <span class="pulse" aria-hidden="true"></span>
         GET IN TOUCH
       </div>
 
-      <h1 class="contact-title reveal" style="transition-delay:0.05s" data-i18n="hero.title">
+      <h1 class="contact-title reveal" style="transition-delay:0.06s" data-i18n="hero.title">
         保持<span>联系</span>
       </h1>
-      <p class="contact-sub reveal" style="transition-delay:0.1s" data-i18n="hero.sub">
-        期待与你的交流
+
+      <p class="contact-sub reveal" style="transition-delay:0.12s" data-i18n="hero.sub">
+        无论是金融研究、音乐合作、运动同好，还是打个招呼，都欢迎随时联系。
       </p>
 
-      <!-- Email -->
-      <a href="mailto:AndyQJH@foxmail.com" class="contact-email reveal" style="transition-delay:0.15s">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
-        AndyQJH@foxmail.com
-      </a>
+      <div class="contact-colophon reveal" style="transition-delay:0.18s">
+        <span>AUTUMNPANTS</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span>QI JUNHAO</span>
+      </div>
+    </section>
 
-      <!-- Social Grid -->
+    <!-- Right: Bento Contact Hub -->
+    <section class="contact-hub" aria-label="联系方式">
+      <!-- Primary Email Card -->
+      <div class="email-card reveal" style="transition-delay:0.12s">
+        <div class="email-card-head">
+          <span class="email-kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+            EMAIL · DIRECT
+          </span>
+          <span class="email-label" data-i18n="email.label">电子邮箱</span>
+        </div>
+
+        <div class="email-address-row">
+          <div class="email-address" id="emailAddress">AndyQJH@foxmail.com</div>
+        </div>
+
+        <div class="email-actions">
+          <button type="button" class="btn-action btn-copy" id="copyEmailBtn" data-copy="AndyQJH@foxmail.com" aria-label="复制邮箱地址">
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:none"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="copyEmailText" data-i18n="email.copy">复制邮箱</span>
+          </button>
+
+          <a href="mailto:AndyQJH@foxmail.com" class="btn-action btn-mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span data-i18n="email.send">发送邮件</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Social Channel Bento Grid -->
       <div class="social-grid reveal" style="transition-delay:0.2s">
-
         <!-- WeChat -->
-        <div class="social-card wechat" id="wechatBtn" role="button" tabindex="0" aria-label="显示微信二维码">
-          <div class="social-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.045.247.247 0 0 0 .241-.246c0-.06-.024-.12-.04-.177l-.325-1.233a.492.492 0 0 1 .178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122zm-1.858.852c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983z"/></svg>
+        <button type="button" class="social-card wechat" id="wechatBtn" aria-label="查看微信二维码与微信号" aria-haspopup="dialog" aria-controls="qrOverlay">
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.045.247.247 0 0 0 .241-.246c0-.06-.024-.12-.04-.177l-.325-1.233a.492.492 0 0 1 .178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122zm-1.858.852c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983z"/></svg>
+            </div>
+            <span class="social-kicker">WECHAT</span>
           </div>
           <div class="social-info">
             <div class="social-name" data-i18n="wechat.name">微信</div>
@@ -445,29 +975,35 @@
           </div>
           <div class="social-action">
             <span data-i18n="wechat.action">查看二维码</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
           </div>
-        </div>
+        </button>
 
         <!-- Instagram -->
         <a href="https://instagram.com/mr.autumnpants" target="_blank" rel="noopener" class="social-card instagram">
-          <div class="social-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </div>
+            <span class="social-kicker">INSTAGRAM</span>
           </div>
           <div class="social-info">
             <div class="social-name">Instagram</div>
-            <div class="social-handle">mr.autumnpants</div>
+            <div class="social-handle">@mr.autumnpants</div>
           </div>
           <div class="social-action">
             <span data-i18n="instagram.action">打开主页</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
           </div>
         </a>
 
         <!-- GitHub -->
         <a href="https://github.com/777cola" target="_blank" rel="noopener" class="social-card github">
-          <div class="social-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <span class="social-kicker">GITHUB</span>
           </div>
           <div class="social-info">
             <div class="social-name">GitHub</div>
@@ -475,32 +1011,46 @@
           </div>
           <div class="social-action">
             <span data-i18n="github.action">打开主页</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
           </div>
         </a>
-
-      </div><!-- /social-grid -->
-
-    </div>
-  </section>
-
-  <!-- QR Overlay -->
-  <div class="qr-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-label="微信二维码">
-    <div class="qr-modal">
-      <button class="qr-close" id="qrClose" aria-label="关闭">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <img src="IMG_9895.webp" alt="微信二维码" class="qr-image" loading="lazy">
-      <h3 data-i18n="qr.title">扫码添加好友</h3>
-      <p data-i18n="qr.desc">扫一扫二维码，加我为微信好友</p>
-      <div class="qr-wechat-id">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.045.247.247 0 0 0 .241-.246c0-.06-.024-.12-.04-.177l-.325-1.233a.492.492 0 0 1 .178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122zm-1.858.852c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983z"/></svg>
-        CocaCola__007
       </div>
+    </section>
+  </main>
+
+  <!-- Screen reader live status for clipboard copy -->
+  <div id="copyLive" class="sr-only" aria-live="polite"></div>
+
+  <!-- ============ WECHAT QR MODAL ============ -->
+  <div class="qr-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qrTitle">
+    <div class="qr-modal">
+      <button type="button" class="qr-close" id="qrClose" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="qr-frame">
+        <img src="IMG_9895.webp" alt="微信二维码" class="qr-image" loading="lazy">
+      </div>
+
+      <h3 id="qrTitle" data-i18n="qr.title">扫码添加好友</h3>
+      <p data-i18n="qr.desc">扫一扫二维码，添加时欢迎备注来意</p>
+
+      <div>
+        <button type="button" class="qr-copy-btn" id="copyWechatBtn" data-copy="CocaCola__007" aria-label="复制微信号">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.045.247.247 0 0 0 .241-.246c0-.06-.024-.12-.04-.177l-.325-1.233a.492.492 0 0 1 .178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122zm-1.858.852c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.983.97-.983z"/></svg>
+          <span>CocaCola__007</span>
+          <span class="qr-copy-badge" id="copyWechatBadge" data-i18n="qr.copy">点击复制</span>
+        </button>
+      </div>
+
+      <a href="IMG_9895.webp" download="QiJunHao-WeChat-QR.webp" class="qr-save-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="qr.save">保存二维码图片</span>
+      </a>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-logo">Qi JunHao<span class="dot">.</span></div>
@@ -512,116 +1062,287 @@
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
-
   <script>
   window.PAGE_I18N = {
     zh: {
-      'page.title':'联系 — 戚俊皓',
-      'page.desc':'联系戚俊皓 — 邮箱与社交媒体',
-      'hero.title':'保持<span>联系</span>',
-      'hero.sub':'期待与你的交流',
-      'wechat.name':'微信','wechat.action':'查看二维码',
-      'instagram.name':'Instagram','instagram.action':'打开主页',
-      'github.name':'GitHub','github.action':'打开主页',
-      'qr.title':'扫码添加好友','qr.desc':'扫一扫二维码，加我为微信好友',
-      'footer.text':'© 2026 戚俊皓',
-      'footer.about':'关于','footer.music':'音乐','footer.travel':'旅行','footer.photo':'摄影',
-      'footer.sport':'运动','footer.resume':'简历','footer.contact':'联系','footer.home':'首页'
-    },
-    en: {
-      'page.title':'Contact — Qi JunHao',
-      'page.desc':'Email and socials — reach Qi JunHao',
-      'hero.title':'Get in <span>Touch</span>',
-      'hero.sub':'Drop me a line anytime',
-      'wechat.name':'WeChat','wechat.action':'Show QR',
-      'instagram.name':'Instagram','instagram.action':'Open Profile',
-      'github.name':'GitHub','github.action':'Open Profile',
-      'qr.title':'Add me on WeChat','qr.desc':'Scan this and say hi',
-      'footer.text':'© 2026 Qi JunHao',
-      'footer.about':'About','footer.music':'Music','footer.travel':'Travel','footer.photo':'Photography',
-      'footer.sport':'Sport','footer.resume':'Resume','footer.contact':'Contact','footer.home':'Home'
+      'page.title': '联系 — 戚俊皓',
+      'page.desc': '联系戚俊皓 — 邮箱、微信、Instagram 与 GitHub',
+      'hero.title': '保持<span>联系</span>',
+      'hero.sub': '无论是金融研究、音乐合作、运动同好，还是打个招呼，都欢迎随时联系。',
+      'email.label': '电子邮箱',
+      'email.copy': '复制邮箱',
+      'email.copied': '已复制邮箱',
+      'email.send': '发送邮件',
+      'wechat.name': '微信',
+      'wechat.action': '查看二维码',
+      'instagram.action': '打开主页',
+      'github.action': '打开主页',
+      'qr.title': '扫码添加好友',
+      'qr.desc': '扫一扫二维码，添加时欢迎备注来意',
+      'qr.copy': '点击复制',
+      'qr.copied': '已复制 ✓',
+      'qr.save': '保存二维码图片',
+      'footer.text': '© 2026 戚俊皓',
+      'aria.theme': '切换主题',
+      'aria.hub': '联系方式',
+      'aria.wechat': '查看微信二维码与微信号',
+      'aria.close': '关闭',
+      'aria.copyEmail': '复制邮箱地址',
+      'aria.copyWechat': '复制微信号'
     },
     hant: {
-      'page.title':'聯絡 — 戚俊皓',
-      'page.desc':'想找我？電郵和社交平台都在這裡',
-      'hero.title':'保持<span>聯絡</span>',
-      'hero.sub':'有話想說，隨時找我',
-      'wechat.name':'微信','wechat.action':'查看二維碼',
-      'instagram.name':'Instagram','instagram.action':'查看主頁',
-      'github.name':'GitHub','github.action':'查看主頁',
-      'qr.title':'掃碼添加好友','qr.desc':'掃一掃二維碼，加我為微信好友',
-      'footer.text':'© 2026 戚俊皓',
-      'footer.about':'關於','footer.music':'音樂','footer.travel':'旅行','footer.photo':'攝影',
-      'footer.sport':'運動','footer.resume':'履歷','footer.contact':'聯絡','footer.home':'首頁'
+      'page.title': '聯絡 — 戚俊皓',
+      'page.desc': '聯絡戚俊皓 — 電郵、微信、Instagram 與 GitHub',
+      'hero.title': '保持<span>聯絡</span>',
+      'hero.sub': '無論是金融研究、音樂合作、運動同好，還是打個招呼，都歡迎隨時聯絡。',
+      'email.label': '電子郵箱',
+      'email.copy': '複製郵箱',
+      'email.copied': '已複製郵箱',
+      'email.send': '發送郵件',
+      'wechat.name': '微信',
+      'wechat.action': '查看二維碼',
+      'instagram.action': '查看主頁',
+      'github.action': '查看主頁',
+      'qr.title': '掃碼添加好友',
+      'qr.desc': '掃一掃二維碼，添加時歡迎備註來意',
+      'qr.copy': '點擊複製',
+      'qr.copied': '已複製 ✓',
+      'qr.save': '儲存二維碼圖片',
+      'footer.text': '© 2026 戚俊皓',
+      'aria.theme': '切換主題',
+      'aria.hub': '聯絡方式',
+      'aria.wechat': '查看微信二維碼與微信號',
+      'aria.close': '關閉',
+      'aria.copyEmail': '複製郵箱地址',
+      'aria.copyWechat': '複製微信號'
+    },
+    en: {
+      'page.title': 'Contact — Qi JunHao',
+      'page.desc': 'Reach Qi JunHao — Email, WeChat, Instagram, and GitHub',
+      'hero.title': 'Get in <span>Touch</span>',
+      'hero.sub': 'Finance research, music collabs, sports buddies, or just saying hi — drop me a line anytime.',
+      'email.label': 'Direct Email',
+      'email.copy': 'Copy Email',
+      'email.copied': 'Copied',
+      'email.send': 'Send Mail',
+      'wechat.name': 'WeChat',
+      'wechat.action': 'Show QR',
+      'instagram.action': 'Open Profile',
+      'github.action': 'Open Profile',
+      'qr.title': 'Add me on WeChat',
+      'qr.desc': 'Scan the QR code, or tap below to copy my ID',
+      'qr.copy': 'Tap to copy',
+      'qr.copied': 'Copied ✓',
+      'qr.save': 'Save QR image',
+      'footer.text': '© 2026 Qi JunHao',
+      'aria.theme': 'Toggle theme',
+      'aria.hub': 'Contact channels',
+      'aria.wechat': 'Show WeChat QR code and ID',
+      'aria.close': 'Close',
+      'aria.copyEmail': 'Copy email address',
+      'aria.copyWechat': 'Copy WeChat ID'
     }
   };
   </script>
   <script src="../common.js"></script>
-  
-  
   <script>
-    (function() {
+    (function () {
       'use strict';
 
-      // ─── WeChat QR Modal ────────────────────────
+      var isFile = location.protocol === 'file:';
+      if (isFile) {
+        document.querySelectorAll('a[data-local-href]').forEach(function (a) {
+          a.setAttribute('href', a.getAttribute('data-local-href'));
+        });
+      }
+
+      function currentLang() {
+        return (window.Prefs && Prefs.get('lang')) || 'zh';
+      }
+
+      function t(key) {
+        var lang = currentLang();
+        var dict = (window.PAGE_I18N && (window.PAGE_I18N[lang] || window.PAGE_I18N.zh)) || {};
+        return dict[key] || '';
+      }
+
+      function syncAriaLabels() {
+        var map = [
+          ['#themeToggle', 'aria.theme'],
+          ['.contact-hub', 'aria.hub'],
+          ['#wechatBtn', 'aria.wechat'],
+          ['#qrClose', 'aria.close'],
+          ['#copyEmailBtn', 'aria.copyEmail'],
+          ['#copyWechatBtn', 'aria.copyWechat']
+        ];
+        map.forEach(function (pair) {
+          var el = document.querySelector(pair[0]);
+          var val = t(pair[1]);
+          if (el && val) el.setAttribute('aria-label', val);
+        });
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise(function (resolve) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (e) {}
+          resolve();
+        });
+      }
+
+      var copyLive = document.getElementById('copyLive');
+
+      // ─── Copy Email Button ──────────────────────────
+      var copyEmailBtn = document.getElementById('copyEmailBtn');
+      var copyEmailText = document.getElementById('copyEmailText');
+      var emailTimer = null;
+
+      if (copyEmailBtn && copyEmailText) {
+        var iconCopy = copyEmailBtn.querySelector('.icon-copy');
+        var iconCheck = copyEmailBtn.querySelector('.icon-check');
+
+        copyEmailBtn.addEventListener('click', function () {
+          var value = copyEmailBtn.getAttribute('data-copy');
+          copyText(value).then(function () {
+            clearTimeout(emailTimer);
+            copyEmailBtn.classList.add('is-copied');
+            if (iconCopy) iconCopy.style.display = 'none';
+            if (iconCheck) iconCheck.style.display = 'block';
+            copyEmailText.textContent = t('email.copied');
+            if (copyLive) copyLive.textContent = t('email.copied') + ': ' + value;
+
+            emailTimer = setTimeout(function () {
+              copyEmailBtn.classList.remove('is-copied');
+              if (iconCopy) iconCopy.style.display = '';
+              if (iconCheck) iconCheck.style.display = 'none';
+              copyEmailText.textContent = t('email.copy');
+            }, 2000);
+          });
+        });
+      }
+
+      // ─── Copy WeChat ID Button ──────────────────────
+      var copyWechatBtn = document.getElementById('copyWechatBtn');
+      var copyWechatBadge = document.getElementById('copyWechatBadge');
+      var wechatTimer = null;
+
+      if (copyWechatBtn && copyWechatBadge) {
+        copyWechatBtn.addEventListener('click', function () {
+          var value = copyWechatBtn.getAttribute('data-copy');
+          copyText(value).then(function () {
+            clearTimeout(wechatTimer);
+            copyWechatBtn.classList.add('is-copied');
+            copyWechatBadge.textContent = t('qr.copied');
+            if (copyLive) copyLive.textContent = t('qr.copied') + ': ' + value;
+
+            wechatTimer = setTimeout(function () {
+              copyWechatBtn.classList.remove('is-copied');
+              copyWechatBadge.textContent = t('qr.copy');
+            }, 2000);
+          });
+        });
+      }
+
+      // ─── WeChat QR Modal ────────────────────────────
       var wechatBtn = document.getElementById('wechatBtn');
       var qrOverlay = document.getElementById('qrOverlay');
       var qrClose = document.getElementById('qrClose');
 
       function openQR() {
+        if (!qrOverlay) return;
         qrOverlay.classList.add('open');
+        qrOverlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        if (qrClose) setTimeout(function () { qrClose.focus(); }, 60);
       }
 
       function closeQR() {
+        if (!qrOverlay) return;
         qrOverlay.classList.remove('open');
+        qrOverlay.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (wechatBtn) wechatBtn.focus();
       }
 
       if (wechatBtn) {
         wechatBtn.addEventListener('click', openQR);
-        wechatBtn.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQR(); }
-        });
       }
-
       if (qrClose) {
         qrClose.addEventListener('click', closeQR);
       }
-
       if (qrOverlay) {
-        qrOverlay.addEventListener('click', function(e) {
+        qrOverlay.addEventListener('click', function (e) {
           if (e.target === qrOverlay) closeQR();
         });
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && qrOverlay.classList.contains('open')) closeQR();
         });
       }
+
+      // Sync aria labels & reset any mid-toast labels cleanly on lang change
+      document.addEventListener('langchange', function () {
+        syncAriaLabels();
+        if (copyEmailBtn && !copyEmailBtn.classList.contains('is-copied') && copyEmailText) {
+          copyEmailText.textContent = t('email.copy');
+        }
+        if (copyWechatBtn && !copyWechatBtn.classList.contains('is-copied') && copyWechatBadge) {
+          copyWechatBadge.textContent = t('qr.copy');
+        }
+      });
+      document.addEventListener('DOMContentLoaded', syncAriaLabels);
     })();
   </script>
   <script src="../gooey-nav.js"></script>
   <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var gooeyContainer = document.getElementById('navGooey');
-    if (gooeyContainer && typeof window.GooeyNav === 'function') {
-      var lang = Prefs.get('lang') || 'zh';
-      window.GooeyNav(gooeyContainer, {
-        items: [
-          { label: '首页', href: '/' },
-          { label: '音乐', href: '/music/' },
-          { label: '旅行', href: '/travel/' },
-          { label: '摄影', href: '/photography/' },
-          { label: '运动', href: '/sports/' },
-          { label: '游戏', href: '/gaming/' },
-          { label: '履历', href: '/resume/' },
-          { label: '联系', href: '/contact/' },
-        ],
-        animationTime: 600,
-        particleCount: 12,
-      });
-    }
-  });
+    document.addEventListener('DOMContentLoaded', function () {
+      var gooeyContainer = document.getElementById('navGooey');
+      if (gooeyContainer && typeof window.GooeyNav === 'function') {
+        var isFile = location.protocol === 'file:';
+        window.GooeyNav(gooeyContainer, {
+          initialActiveIndex: 7,
+          items: isFile ? [
+            { label: '首页', href: '../index.html' },
+            { label: '音乐', href: '../music/index.html' },
+            { label: '旅行', href: '/travel/' },
+            { label: '摄影', href: '/photography/' },
+            { label: '运动', href: '../sports/index.html' },
+            { label: '游戏', href: '/gaming/' },
+            { label: '履历', href: '../resume/index.html' },
+            { label: '联系', href: 'index.html' }
+          ] : [
+            { label: '首页', href: '/' },
+            { label: '音乐', href: '/music/' },
+            { label: '旅行', href: '/travel/' },
+            { label: '摄影', href: '/photography/' },
+            { label: '运动', href: '/sports/' },
+            { label: '游戏', href: '/gaming/' },
+            { label: '履历', href: '/resume/' },
+            { label: '联系', href: '/contact/' }
+          ],
+          animationTime: 600,
+          particleCount: 12
+        });
+      }
+    });
   </script>
 </body>
 </html>
