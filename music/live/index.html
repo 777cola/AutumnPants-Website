@@ -9,9 +9,9 @@
 
 <title>赏 · 音乐 — AutumnPants</title>
 <link rel="canonical" href="https://qijunhao.com/music/live/">
-<meta name="description" content="十年十场演唱会与音乐节现场记忆 — 陶喆、陈奕迅、五月天、邓紫棋、薛之谦与汪峰的现场影像">
+<meta name="description" content="在旋律里听见时间 · 十年十场演唱会与音乐节现场记忆 — 陶喆、陈奕迅、五月天、邓紫棋、薛之谦与汪峰的现场影像">
 <meta property="og:title" content="赏 · 音乐 — AutumnPants">
-<meta property="og:description" content="十年十场演唱会与音乐节现场记忆 — 现场影像与歌词收藏">
+<meta property="og:description" content="在旋律里听见时间 · 十年十场演唱会与音乐节现场记忆 — 现场影像与歌词收藏">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qijunhao.com/music/live/">
 <meta property="og:site_name" content="Qi JunHao">
@@ -21,8 +21,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
 <style>
 /* ═══════════════════════════════════════════════════════
    RESET & BASE — shadergradient.co 风格
@@ -249,8 +249,9 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
 /* ── 主标题 ── */
 .hero .wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:relative;align-self:flex-start;margin:0;font-weight:normal}
 .hero .wordmark .line1,.hero .wordmark .line2,.hero .wordmark .line3{
-  font-size:clamp(4rem,13vw,10rem);font-weight:900;letter-spacing:-.03em;line-height:1;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Heiti SC",sans-serif;
+  font-size:clamp(3.6rem,10vw,8.2rem);font-weight:600;letter-spacing:.02em;line-height:1.04;
+  font-family:'Cormorant Garamond','Noto Serif SC','Songti SC',Georgia,serif;
+  white-space:nowrap;
   opacity:0;animation:heroRise .8s cubic-bezier(.16,1,.3,1) forwards;
 }
 .hero .wordmark .line1{
@@ -261,17 +262,18 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
 .hero .wordmark .line2{
   background:linear-gradient(180deg,rgba(220,200,240,.7),rgba(160,130,210,.4));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  animation-delay:.18s;margin-left:16vw;
+  animation-delay:.18s;margin-left:14vw;
 }
 .hero .wordmark .line3{
   background:linear-gradient(180deg,rgba(200,180,230,.5),rgba(120,100,180,.3));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  animation-delay:.26s;margin-left:23vw;
+  animation-delay:.26s;margin-left:20vw;
 }
 @keyframes heroRise{from{opacity:0;transform:translateY(24px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 /* ── 副标题 ── */
-.hero .tagline{font-size:.82rem;color:rgba(226,222,236,.48);letter-spacing:.22em;margin-top:10px;
-  opacity:0;animation:heroRise .6s .5s forwards;text-transform:uppercase}
+.hero .tagline{font-family:'Cormorant Garamond','Noto Serif SC','Songti SC',serif;font-size:.94rem;color:rgba(226,222,236,.68);letter-spacing:.24em;margin-top:14px;
+  opacity:0;animation:heroRise .6s .5s forwards}
+html[lang="en"] .hero .tagline{font-style:italic;font-size:1.12rem;letter-spacing:.08em}
 /* ── 统计卡片 ── */
 .hero .stat-cards{display:flex;gap:20px;margin-top:18px;opacity:0;animation:heroRise .6s .7s forwards}
 .hero .stat-card{
@@ -313,7 +315,7 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
 .concert .number{font-family:"JetBrains Mono","SF Mono",monospace;font-size:.75rem;letter-spacing:.24em;color:rgba(168,148,224,.65);margin-bottom:8px;transition:all .7s;opacity:0;transform:translateY(8px)}
 .concert .number.visible{opacity:1;transform:translateY(0)}
 
-.concert .artist{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.08;transition:all .7s cubic-bezier(.16,1,.3,1) .04s;opacity:0;transform:translateY(10px)}
+.concert .artist{font-family:'Cormorant Garamond','Noto Serif SC','Songti SC',serif;font-size:clamp(2.3rem,6vw,4.6rem);font-weight:600;letter-spacing:.02em;line-height:1.1;transition:all .7s cubic-bezier(.16,1,.3,1) .04s;opacity:0;transform:translateY(10px)}
 .concert .artist.visible{opacity:1;transform:translateY(0)}
 .concert .artist span{background:linear-gradient(180deg,#eee8fa,#a992db);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
@@ -332,11 +334,19 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
 }
 .concert .lyric-block.visible{opacity:1;transform:translateY(0)}
 .concert .lyric-block .text{
-  font-size:1.15rem;font-weight:500;line-height:1.75;letter-spacing:.04em;
-  color:rgba(226,218,244,.75);
-  text-shadow:0 0 18px rgba(136,112,200,.14);
+  font-family:'Noto Serif SC','Cormorant Garamond','Songti SC',serif;
+  font-size:1.22rem;font-weight:400;line-height:1.82;letter-spacing:.06em;
+  color:rgba(226,218,244,.8);
+  text-shadow:0 0 18px rgba(136,112,200,.16);
   transition:color .6s;
 }
+.live-coda{position:relative;z-index:2;text-align:center;padding:5.5rem 2rem 6.5rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.live-coda-motto{display:inline-flex;align-items:center;gap:clamp(1.2rem,2.6vw,2.2rem);font-family:'Cormorant Garamond','Noto Serif SC','Songti SC',serif;font-size:clamp(1.15rem,2vw,1.46rem);font-weight:500;letter-spacing:.26em;color:#f0eaf8}
+.live-coda-motto span{padding-left:.26em}
+html[lang="en"] .live-coda-motto{font-style:italic;letter-spacing:.06em;gap:clamp(.9rem,2vw,1.6rem);font-size:clamp(1.32rem,2.2vw,1.68rem)}
+html[lang="en"] .live-coda-motto span{padding-left:.06em}
+.live-coda-back{font-size:.78rem;letter-spacing:.14em;color:rgba(196,176,232,.7);text-decoration:none;padding:.45rem 1.15rem;border-radius:999px;border:1px solid rgba(168,148,224,.24);transition:all .25s ease}
+.live-coda-back:hover{color:#fff;border-color:rgba(232,200,106,.55);background:rgba(136,112,200,.14)}
 .concert .lyric-block.visible .text{color:rgba(238,232,250,.9)}
 .concert .lyric-block .char{
   display:inline;opacity:0;
@@ -405,8 +415,10 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
   display:flex;align-items:center;justify-content:center;gap:24px;
   background:linear-gradient(0deg,rgba(8,8,12,.88),transparent);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.bottombar span{font-size:.72rem;color:rgba(226,222,236,.36);letter-spacing:.12em}
-.bottombar .brand{color:rgba(226,222,236,.52);font-weight:500}
+.bottombar span{font-size:.72rem;color:rgba(226,222,236,.42);letter-spacing:.12em}
+.bottombar .brand{color:rgba(226,222,236,.58);font-weight:500}
+.bottombar .bb-motto{font-family:'Cormorant Garamond','Noto Serif SC','Songti SC',serif;color:rgba(232,200,106,.78);letter-spacing:.2em;font-size:.78rem}
+html[lang="en"] .bottombar .bb-motto{font-style:italic;letter-spacing:.06em;font-size:.88rem}
 
 /* ═══════════════════════════════════════════════════════
    MOBILE CONCERT DOCK & JUMP SHEET (<= 900px)
@@ -546,7 +558,7 @@ body{background:#08080c;color:#e2deec;font-family:"Inter","PingFang SC","Noto Sa
   <span>·</span>
   <span data-i18n="bottombar.title">LIVE MEMORIES</span>
   <span>·</span>
-  <span data-i18n="bottombar.sub">用镜头记录每一场</span>
+  <span class="bb-motto" data-i18n="footer.motto">在旋律里听见时间</span>
 </div>
 
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -869,6 +881,14 @@ concerts.forEach((c,i)=>{
     ${hasVideo?`<button class="fs-btn" aria-label="观看现场视频"><span class="fs-ico">⛶</span><span class="fs-txt" data-i18n="video.watch">观看现场视频</span></button>`:`<button class="fs-btn hidden"><span class="fs-ico">⛶</span><span class="fs-txt" data-i18n="video.watch">观看现场视频</span></button>`}`;
   app.appendChild(sec);
 });
+
+// ── Poetic Closing Coda ──
+const coda = document.createElement('footer');
+coda.className = 'live-coda';
+coda.innerHTML = `
+  <p class="live-coda-motto" data-i18n="footer.motto.split"><span>在旋律里</span><span>听见时间</span></p>
+  <a href="/music/" class="live-coda-back" data-i18n="footer.back">← 返回音乐首页</a>`;
+app.appendChild(coda);
 
 /* ═══════════════════════════════════════════════════════
    歌词逐字动画 — 拆分字符 + 交错显示
@@ -1432,6 +1452,9 @@ const I18N = {
     'bgm.play':'播放',
     'sidebar.archive':'档案',
     'video.watch':'观看现场视频',
+    'footer.motto':'在旋律里　听见时间',
+    'footer.motto.split':'<span>在旋律里</span><span>听见时间</span>',
+    'footer.back':'← 返回音乐首页',
     'footer.note':'已加载完毕 · 共 ',
   },
   en: {
@@ -1443,6 +1466,9 @@ const I18N = {
     'bgm.play':'Play',
     'sidebar.archive':'Archive',
     'video.watch':'Watch Live Clip',
+    'footer.motto':'In the melody  you hear time',
+    'footer.motto.split':'<span>In the melody</span><span>you hear time</span>',
+    'footer.back':'← Back to Music Home',
     'footer.note':'All loaded · ',
   },
   hant: {
@@ -1454,6 +1480,9 @@ const I18N = {
     'bgm.play':'播放',
     'sidebar.archive':'檔案',
     'video.watch':'觀看現場影片',
+    'footer.motto':'在旋律裡　聽見時間',
+    'footer.motto.split':'<span>在旋律裡</span><span>聽見時間</span>',
+    'footer.back':'← 返回音樂首頁',
     'footer.note':'全部載入完 · 共 ',
   }
 };
@@ -1467,7 +1496,10 @@ function applyLang(lang){
   document.querySelectorAll('.lang-item').forEach(el => el.classList.toggle('active', el.dataset.lang === lang));
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
-    if(I18N[lang] && (key in I18N[lang])) el.textContent = I18N[lang][key];
+    if(I18N[lang] && (key in I18N[lang])) {
+      if (key === 'footer.motto.split') el.innerHTML = I18N[lang][key];
+      else el.textContent = I18N[lang][key];
+    }
   });
   // Rebuild dynamic content
   updateHeroText(lang);

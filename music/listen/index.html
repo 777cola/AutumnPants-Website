@@ -9,9 +9,9 @@
 
 <title>听 · 音乐 — AutumnPants</title>
 <link rel="canonical" href="https://qijunhao.com/music/listen/">
-<meta name="description" content="3904 首歌的听歌记录 — 艺人星系、五星珍藏、年度回望">
+<meta name="description" content="在旋律里听见时间 · 3904 首歌的听歌记录 — 艺人星系、五星珍藏、年度回望">
 <meta property="og:title" content="听 · 音乐 — AutumnPants">
-<meta property="og:description" content="3904 首歌的听歌记录 — 艺人星系、五星珍藏、年度回望">
+<meta property="og:description" content="在旋律里听见时间 · 3904 首歌的听歌记录 — 艺人星系、五星珍藏、年度回望">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qijunhao.com/music/listen/">
 <meta property="og:site_name" content="Qi JunHao">
@@ -21,13 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
 <style>
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--bg-soft:#F5F8FC;--surface:#fff;--surface-hover:#f0f4fa;--text:#1a1a2e;--text-secondary:#5a6a7a;--text-muted:#8a9aaa;--accent:#1A4B8C;--accent-light:#3a6bb5;--accent-subtle:#e8f0fa;--accent-border:#c8d8f0;--border:#e2e8f0;--radius:12px;--radius-sm:8px;--radius-xl:16px;--shadow-sm:0 1px 3px rgba(26,75,140,.08);--shadow:0 2px 8px rgba(26,75,140,.1);--shadow-lg:0 8px 32px rgba(26,75,140,.12);--transition:.3s cubic-bezier(.4,0,.2,1);--font-display:'Instrument Sans',sans-serif;--font-body:'Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',monospace}
-[data-theme=dark]{--bg:#0f172a;--bg-soft:#1e293b;--surface:#1e293b;--surface-hover:#334155;--text:#e2e8f0;--text-secondary:#94a3b8;--text-muted:#64748b;--accent:#60a5fa;--accent-light:#93c5fd;--accent-subtle:#1e3a5f;--accent-border:#334155;--border:#334155;--shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow:0 2px 8px rgba(0,0,0,.4);--shadow-lg:0 8px 32px rgba(0,0,0,.5)}
+:root{--bg:#fff;--bg-soft:#F5F8FC;--surface:#fff;--surface-hover:#f0f4fa;--text:#1a1a2e;--text-secondary:#5a6a7a;--text-muted:#8a9aaa;--accent:#1A4B8C;--accent-light:#3a6bb5;--accent-subtle:#e8f0fa;--accent-border:#c8d8f0;--gold:#D4A843;--border:#e2e8f0;--radius:12px;--radius-sm:8px;--radius-xl:16px;--shadow-sm:0 1px 3px rgba(26,75,140,.08);--shadow:0 2px 8px rgba(26,75,140,.1);--shadow-lg:0 8px 32px rgba(26,75,140,.12);--transition:.3s cubic-bezier(.4,0,.2,1);--font-display:'Instrument Sans',sans-serif;--font-serif:'Cormorant Garamond','Noto Serif SC','Songti SC',Georgia,serif;--font-serif-en:'Cormorant Garamond',Georgia,serif;--font-body:'Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',monospace}
+[data-theme=dark]{--bg:#0f172a;--bg-soft:#1e293b;--surface:#1e293b;--surface-hover:#334155;--text:#e2e8f0;--text-secondary:#94a3b8;--text-muted:#64748b;--accent:#60a5fa;--accent-light:#93c5fd;--accent-subtle:#1e3a5f;--accent-border:#334155;--gold:#E8C86A;--border:#334155;--shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow:0 2px 8px rgba(0,0,0,.4);--shadow-lg:0 8px 32px rgba(0,0,0,.5)}
 html,body{overflow-x:hidden;max-width:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:#fff}
@@ -51,16 +51,17 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .section{padding:3rem 0;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .section.visible{opacity:1;transform:translateY(0)}
 .section-header{text-align:center;margin-bottom:2.5rem}
-.section-header h2{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;color:var(--text);margin-bottom:.5rem}
+.section-header h2{font-family:var(--font-serif);font-size:clamp(1.6rem,3.1vw,2.3rem);font-weight:600;letter-spacing:.04em;color:var(--text);margin-bottom:.5rem}
 .section-header p{font-size:.9rem;color:var(--text-secondary);max-width:500px;margin:0 auto}
 .hero{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:6rem 2rem 3rem;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-50%;right:-30%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(26,75,140,.06),transparent 70%);pointer-events:none}
 .hero-content{position:relative;z-index:1;text-align:center;width:100%;max-width:1100px}
 .hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem .35rem .7rem;border-radius:50px;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--accent-subtle);border:1px solid var(--accent-border);font-family:var(--font-mono);margin-bottom:1.5rem;letter-spacing:.04em}
 .hero-badge svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4rem);font-weight:700;letter-spacing:-.03em;color:var(--text);margin-bottom:.75rem;line-height:1.15}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,6vw,4.2rem);font-weight:500;letter-spacing:.06em;color:var(--text);margin-bottom:.85rem;line-height:1.15}
 .hero h1 .highlight{color:var(--accent)}
-.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--text-secondary);margin-bottom:0;font-weight:400}
+.hero-sub{font-family:var(--font-serif);font-size:clamp(1rem,1.9vw,1.22rem);color:var(--text-secondary);margin-bottom:0;font-weight:400;letter-spacing:.1em}
+html[lang="en"] .hero-sub{font-family:var(--font-serif-en);font-style:italic;letter-spacing:.03em;font-size:clamp(1.12rem,2.1vw,1.35rem)}
 .hero-date-range{font-size:.72rem;color:var(--text-muted);margin-top:.35rem;margin-bottom:2.5rem;font-family:var(--font-mono)}
 .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;max-width:900px;margin:0 auto}
 .hero-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1rem;text-align:center;transition:all var(--transition);cursor:default}
@@ -139,6 +140,11 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .random-source{display:none;font-size:.68rem;color:var(--text-muted);text-align:right;margin-top:1rem;padding-top:.5rem;font-family:var(--font-mono);border-top:1px solid var(--border)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.82rem;margin-top:2rem}
+.footer-epigraph{display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.4rem}
+.footer-epigraph .ep-text{display:inline-flex;align-items:center;gap:clamp(1.2rem,2.6vw,2.2rem);font-family:var(--font-serif);font-size:clamp(1.05rem,1.5vw,1.28rem);font-weight:500;letter-spacing:.26em;color:var(--text)}
+.footer-epigraph .ep-text span{padding-left:.26em}
+html[lang="en"] .footer-epigraph .ep-text{font-family:var(--font-serif-en);font-style:italic;letter-spacing:.06em;gap:clamp(.9rem,2vw,1.6rem);font-size:clamp(1.2rem,1.8vw,1.46rem)}
+html[lang="en"] .footer-epigraph .ep-text span{padding-left:.06em}
 .footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap}
 .footer-links a{color:var(--accent);text-decoration:none;font-weight:500;transition:color var(--transition);font-size:.85rem}
 .footer-links a:hover{color:var(--accent-light);text-decoration:underline}
@@ -306,7 +312,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
         <p data-i18n="shuffle.desc">从 3904 首歌里随机抽出 3 首</p>
       </div>
       <div class="random-section">
-        <button class="random-btn" id="randomBtn">🎲 <span data-i18n="shuffle.btn">摇一摇</span></button>
+        <button class="random-btn" id="randomBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="shuffle.btn">摇一摇</span></button>
         <div class="random-results" id="randomResults"></div>
         <div class="random-source">评分 · 播放量 · 添加时间来源均为 AutumnPants</div>
       </div>
@@ -317,8 +323,11 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 
 <!-- ═══ Footer ═══ -->
 <footer class="footer">
+  <div class="footer-epigraph">
+    <span class="ep-text" data-i18n="footer.motto"><span>在旋律里</span><span>听见时间</span></span>
+  </div>
   <div class="footer-links">
-    <a href="/music/" data-i18n="footer.home">🏠 返回音乐首页</a>
+    <a href="/music/" style="display:inline-flex;align-items:center;gap:.4rem"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span data-i18n="footer.home">返回音乐首页</span></a>
   </div>
   <p class="footer-note" data-i18n="footer.note">数据来源于 Apple Music 智能播放列表 · 共 3904 首歌曲 · 最后更新 2026/12/07</p>
   <div class="footer-friend">
@@ -428,8 +437,9 @@ const I18N = {
     "treasures.title":"五星珍藏","treasures.desc":"获评 ★★★★★ 且反复聆听的经典之作",
     
     "recent.title":"本月最爱","recent.desc":"这个月听得最多的歌","recent.playsUnit":" 次 · ",
-    "shuffle.title":"🎲 随机一碟","shuffle.desc":"从 3904 首歌里随机抽出 3 首","shuffle.btn":"摇一摇","random.plays":" 次播放","random.source":"评分、播放次数、加入日期，全部是我自己的",
-    "footer.home":"🏠 返回音乐首页",
+    "shuffle.title":"随机一碟","shuffle.desc":"从 3904 首歌里随机抽出 3 首","shuffle.btn":"摇一摇","random.plays":" 次播放","random.source":"评分、播放次数、加入日期，全部是我自己的",
+    "footer.motto":"<span>在旋律里</span><span>听见时间</span>",
+    "footer.home":"返回音乐首页",
     "footer.note":"数据来源于 Apple Music 智能播放列表 · 共 3904 首歌曲 · 最后更新 2026/12/07",
     "treasure.rating":"五星","treasure.plays":"次播放","treasure.liked":"喜爱",
     "artist.songs":"首",
@@ -450,8 +460,9 @@ const I18N = {
     "treasures.title":"Five-Star Treasures","treasures.desc":"Five stars, played on repeat",
     
     "recent.title":"Recent Favorites","recent.desc":"Top played this month",
-    "shuffle.title":"🎲 Shuffle","shuffle.desc":"Three at random, out of 3904","shuffle.btn":"Shuffle",
-    "footer.home":"🏠 Back to Music Home",
+    "shuffle.title":"Shuffle","shuffle.desc":"Three at random, out of 3904","shuffle.btn":"Shuffle",
+    "footer.motto":"<span>In the melody</span><span>you hear time</span>",
+    "footer.home":"Back to Music Home",
     "footer.note":"Data from Apple Music smart playlists · 3904 songs · Last updated 2026/12/07",
     "treasure.rating":"5★","treasure.plays":"plays","treasure.liked":"Liked",
     "artist.songs":"songs",
@@ -474,8 +485,9 @@ const I18N = {
     "treasures.title":"五星珍藏","treasures.desc":"獲評 ★★★★★ 且反覆聆聽的經典之作",
     
     "recent.title":"本月最愛","recent.desc":"本月聽得最多的歌",
-    "shuffle.title":"🎲 隨機一碟","shuffle.desc":"在 3904 首裡隨機抽 3 首","shuffle.btn":"搖一搖",
-    "footer.home":"🏠 返回音樂首頁",
+    "shuffle.title":"隨機一碟","shuffle.desc":"在 3904 首裡隨機抽 3 首","shuffle.btn":"搖一搖",
+    "footer.motto":"<span>在旋律裡</span><span>聽見時間</span>",
+    "footer.home":"返回音樂首頁",
     "footer.note":"資料來自 Apple Music 智能播放列表 · 共 3904 首 · 最後更新 2026/12/07",
     "treasure.rating":"五星","treasure.plays":"次播放","treasure.liked":"喜愛",
     "artist.songs":"首",

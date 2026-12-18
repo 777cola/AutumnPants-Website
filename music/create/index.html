@@ -9,9 +9,9 @@
 
 <title>创 · 音乐 — AutumnPants</title>
 <link rel="canonical" href="https://qijunhao.com/music/create/">
-<meta name="description" content="创作进度：0%" data-i18n-meta="desc">
+<meta name="description" content="在旋律里听见时间 · 创作进度：0%" data-i18n-meta="desc">
 <meta property="og:title" content="创 · 音乐 — AutumnPants">
-<meta property="og:description" content="音乐创作角落 — 创作进度与隐藏曲目">
+<meta property="og:description" content="在旋律里听见时间 · 音乐创作角落 — 创作进度与隐藏曲目">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qijunhao.com/music/create/">
 <meta property="og:site_name" content="Qi JunHao">
@@ -21,8 +21,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../style.css">
 <style>
 :root {
   --bg: #ffffff;
@@ -41,6 +41,9 @@
   --font-mono: 'JetBrains Mono', monospace;
   --font-cn: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
   --font-body: 'Noto Sans SC', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+  --gold: #D4A843;
 }
 
 [data-theme="dark"] {
@@ -53,6 +56,7 @@
   --accent-border: rgba(59,130,246,0.15);
   --border: #334155;
   --border-light: #1e293b;
+  --gold: #E8C86A;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -153,12 +157,12 @@ html, body {
 }
 
 .vinyl-label .zero {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-family: var(--font-serif-en);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
   color: var(--accent);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .vinyl-label .unit {
   font-family: var(--font-cn);
@@ -228,19 +232,25 @@ html, body {
   50% { opacity: 0.8; }
 }
 .title-main {
-  font-family: var(--font-cn);
-  font-weight: 700;
-  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
   color: var(--text);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 .title-main .accent { color: var(--accent); }
 .title-sub {
-  font-family: var(--font-cn);
-  font-weight: 200;
-  font-size: clamp(0.6rem, 0.75vw, 0.7rem);
-  color: var(--text-muted);
-  margin-top: 0.15rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(0.74rem, 0.92vw, 0.86rem);
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  letter-spacing: 0.1em;
+}
+html[lang="en"] .title-sub {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: clamp(0.88rem, 1.1vw, 1rem);
   letter-spacing: 0.04em;
 }
 
@@ -344,11 +354,12 @@ html, body {
   padding: 0.8rem 0;
 }
 .message-block p {
-  font-family: var(--font-cn);
-  font-weight: 300;
-  font-size: clamp(0.78rem, 0.9vw, 0.88rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
   color: var(--text-secondary);
-  line-height: 1.9;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
 }
 .message-block .hl { color: var(--accent); font-weight: 500; }
 
@@ -400,20 +411,42 @@ html, body {
 /* ─── Footer ─── */
 .footer {
   position: absolute;
-  bottom: 1.2rem;
+  bottom: 1.05rem;
   left: 0; right: 0;
   z-index: 1;
   text-align: center;
   /* 重置全站 .footer 的板式样式（否则会多出一条 3rem 内边距的色块和底边白条） */
-  padding: 0;
+  padding: 0 1.5rem;
   background: transparent;
   border-top: 0;
 }
-.footer p {
+.footer .footer-motto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vw, 1.8rem);
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.12vw, 1.04rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--text);
+  opacity: 0.85;
+  margin-bottom: 0.22rem;
+}
+.footer .footer-motto span { padding-left: 0.24em; }
+html[lang="en"] .footer .footer-motto {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  gap: clamp(0.8rem, 1.8vw, 1.4rem);
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+}
+html[lang="en"] .footer .footer-motto span { padding-left: 0.06em; }
+.footer p.footer-credit {
   font-family: var(--font-cn);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
-  opacity: 0.5;
+  opacity: 0.55;
   letter-spacing: 0.04em;
 }
 
@@ -580,7 +613,8 @@ html, body {
   </div>
 
   <div class="footer">
-    <p>© AutumnPants · <span data-lang-text="footer.status">创作中</span> · Qi JunHao</p>
+    <p class="footer-motto" data-lang-text="footer.motto"><span>在旋律里</span><span>听见时间</span></p>
+    <p class="footer-credit">© AutumnPants · <span data-lang-text="footer.status">创作中</span> · Qi JunHao</p>
   </div>
 </div>
 <!-- common.js 必须在本页内联脚本之前加载：内联脚本一开头就用了 Prefs -->
@@ -686,6 +720,9 @@ const LANG_DATA = {
     'hidden.disclaimer': '隐藏曲目，点到即止。',
     'cta.idea': '有想法？带上我',
     'cta.leave': '晚点再说',
+    'footer.motto': '<span>在旋律里</span><span>听见时间</span>',
+    'footer.status': '创作中',
+    'desc': '在旋律里听见时间 · 创作进度：0%',
     'vinyl.unitRevealed': '首（隐藏曲目）',
     'vinyl.annotation': '（严格来说）',
     '听': '听', '赏': '赏', '演': '演', '创': '创',
@@ -703,8 +740,9 @@ const LANG_DATA = {
     'hidden.disclaimer': 'Hidden track. Enough said.',
     'cta.idea': 'Got an idea? Count me in',
     'cta.leave': 'Not now',
+    'footer.motto': '<span>In the melody</span><span>you hear time</span>',
     'footer.status': 'In Progress',
-    'desc': 'Creation progress: 0%',
+    'desc': 'In the melody you hear time · Creation progress: 0%',
     'vinyl.unitRevealed': 'works (hidden track)',
     'vinyl.annotation': '(technically)',
     '听': 'Listen', '赏': 'Live', '演': 'Stage', '创': 'Create',
@@ -722,8 +760,9 @@ const LANG_DATA = {
     'hidden.disclaimer': '隱藏曲目，點到即止。',
     'cta.idea': '有想法？帶上我',
     'cta.leave': '晚點再說',
+    'footer.motto': '<span>在旋律裡</span><span>聽見時間</span>',
     'footer.status': '進行中',
-    'desc': '創作進度：0%',
+    'desc': '在旋律裡聽見時間 · 創作進度：0%',
     'vinyl.unitRevealed': '首（隱藏曲目）',
     'vinyl.annotation': '（嚴格來說）',
     '听': '聽', '赏': '賞', '演': '演', '创': '創',

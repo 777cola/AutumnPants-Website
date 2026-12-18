@@ -394,20 +394,54 @@ html[lang="en"] .slide-cta {
   transform: translateY(-2px) scale(1.03);
 }
 
-/* Music slide subtle 5-line musical staff overlay */
+/* Music slide subtle 5-line musical staff overlay & signature motto */
 .music-staff-overlay {
   position: absolute;
   left: 0; right: 0;
-  top: 46%;
+  top: 44%;
   height: 44px;
   z-index: 3;
   pointer-events: none;
-  opacity: 0.16;
+  opacity: 0.18;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
   background: repeating-linear-gradient(
     to bottom,
     rgba(255,255,255,0.8) 0 1px,
     transparent 1px 10px
   );
+}
+.cinema-slide[data-idx="1"] .slide-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.music-slide-motto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  align-self: flex-start;
+  margin-top: auto;
+  margin-bottom: 1rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(8, 13, 26, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-serif);
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(248, 250, 252, 0.94);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+html[lang="en"] .music-slide-motto {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  gap: 0.65rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
 }
 
 /* ============================================================
@@ -1120,6 +1154,7 @@ html[lang="en"] .slide-cta {
           </div>
           <div class="slide-bottom">
             <div class="slide-copy">
+              <div class="music-slide-motto" data-i18n="mu.motto"><span>在旋律里</span><span>听见时间</span></div>
               <div class="slide-kicker" id="musicKicker">LISTEN · ARCHIVE</div>
               <h2 class="slide-title" id="musicTitle" data-i18n="mu0.title">听 · 音乐档案</h2>
               <p class="slide-desc" id="musicDesc" data-i18n="mu0.desc">从陈奕迅到 Taylor Swift，每一首歌都是一段记忆。</p>
@@ -1271,7 +1306,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'sp0.tag':'01 · SPORTS · 赛车','sp0.kicker':'MOTORSPORT','sp0.title':'赛车','sp0.desc':'弯心、刹车点与抓地力边界，在分秒之间追求最干脆的走线。','sp0.stat':'速度 · 弯道 · 冰雪',
       'sp1.tag':'01 · SPORTS · 滑雪','sp1.kicker':'SKIING','sp1.title':'滑雪','sp1.desc':'从蓝调夜场到雾凇日落，单板与双板交替滑过三个雪季。','sp1.stat':'纯白 · 雪线 · 滑行',
       's1.cta':'进入运动 →',
-      'mu.tab0':'听','mu.tab1':'赏','mu.tab2':'演',
+      'mu.tab0':'听','mu.tab1':'赏','mu.tab2':'演','mu.motto':'<span>在旋律里</span><span>听见时间</span>',
       'mu0.tag':'02 · MUSIC · 听','mu0.kicker':'LISTEN · ARCHIVE','mu0.title':'听 · 音乐档案','mu0.desc':'从陈奕迅到 Taylor Swift，每一首歌都是一段记忆。','mu0.stat':'3,904 首 · 1,470 位歌手',
       'mu1.tag':'02 · MUSIC · 赏','mu1.kicker':'LIVE · CONCERT','mu1.title':'赏 · 演唱会现场','mu1.desc':'从万人场馆到 Livehouse，每一次都是和音乐的共振。','mu1.stat':'10 场演唱会',
       'mu2.tag':'02 · MUSIC · 演','mu2.kicker':'STAGE · BAND','mu2.title':'演 · 舞台时光','mu2.desc':'聚光灯下，话筒前——每一场演出都在靠近自己。','mu2.stat':'6 场演出 · 吉他社 / 校园歌手 / 路演',
@@ -1296,7 +1331,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'sp0.tag':'01 · SPORTS · 賽車','sp0.kicker':'MOTORSPORT','sp0.title':'賽車','sp0.desc':'彎心、煞車點與抓地力邊界，在分秒之間追求最乾脆的走線。','sp0.stat':'速度 · 彎道 · 冰雪',
       'sp1.tag':'01 · SPORTS · 滑雪','sp1.kicker':'SKIING','sp1.title':'滑雪','sp1.desc':'從藍調夜場到霧凇日落，單板與雙板交替滑過三個雪季。','sp1.stat':'純白 · 雪線 · 滑行',
       's1.cta':'進入運動 →',
-      'mu.tab0':'聽','mu.tab1':'賞','mu.tab2':'演',
+      'mu.tab0':'聽','mu.tab1':'賞','mu.tab2':'演','mu.motto':'<span>在旋律裡</span><span>聽見時間</span>',
       'mu0.tag':'02 · MUSIC · 聽','mu0.kicker':'LISTEN · ARCHIVE','mu0.title':'聽 · 音樂檔案','mu0.desc':'從陳奕迅到 Taylor Swift，每一首歌都是一段記憶。','mu0.stat':'3,904 首 · 1,470 位歌手',
       'mu1.tag':'02 · MUSIC · 賞','mu1.kicker':'LIVE · CONCERT','mu1.title':'賞 · 演唱會現場','mu1.desc':'從萬人場館到 Livehouse，每一次都是和音樂的共振。','mu1.stat':'10 場演唱會',
       'mu2.tag':'02 · MUSIC · 演','mu2.kicker':'STAGE · BAND','mu2.title':'演 · 舞台時光','mu2.desc':'聚光燈下，話筒前——每一場演出都在靠近自己。','mu2.stat':'6 場演出 · 吉他社 / 校園歌手 / 路演',
@@ -1321,7 +1356,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'sp0.tag':'01 · SPORTS · RACING','sp0.kicker':'MOTORSPORT','sp0.title':'Racing','sp0.desc':'Apexes, braking points, and grip limits — chasing the cleanest line.','sp0.stat':'Speed · Corners · Ice',
       'sp1.tag':'01 · SPORTS · SKIING','sp1.kicker':'SKIING','sp1.title':'Skiing','sp1.desc':'From blue-hour night slopes to frosted sunsets across three winter seasons.','sp1.stat':'Powder · Lines · Freedom',
       's1.cta':'Explore Sports →',
-      'mu.tab0':'Listen','mu.tab1':'Live','mu.tab2':'Stage',
+      'mu.tab0':'Listen','mu.tab1':'Live','mu.tab2':'Stage','mu.motto':'<span>In the melody</span><span>you hear time</span>',
       'mu0.tag':'02 · MUSIC · LISTEN','mu0.kicker':'LISTEN · ARCHIVE','mu0.title':'Listen · Music Archive','mu0.desc':'From Eason Chan to Taylor Swift — every song holds a memory.','mu0.stat':'3,904 Tracks · 1,470 Artists',
       'mu1.tag':'02 · MUSIC · LIVE','mu1.kicker':'LIVE · CONCERT','mu1.title':'Live · Concerts','mu1.desc':'From stadium crowds to livehouses — resonating with every note.','mu1.stat':'10 Live Concerts',
       'mu2.tag':'02 · MUSIC · STAGE','mu2.kicker':'STAGE · BAND','mu2.title':'Stage · Band Nights','mu2.desc':'Under the spotlight, behind the mic — getting closer to myself every gig.','mu2.stat':'6 Stage Performances',

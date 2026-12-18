@@ -9,9 +9,9 @@
 
 <title>音乐 — AutumnPants</title>
 <link rel="canonical" href="https://qijunhao.com/music/">
-<meta name="description" content="听、赏、演、创 — 我的音乐世界">
+<meta name="description" content="在旋律里听见时间 · 听、赏、演、创 — 我的音乐世界">
 <meta property="og:title" content="音乐 — AutumnPants · 戚俊皓">
-<meta property="og:description" content="听、赏、演、创 — 3904 首歌的听歌记录、现场演唱会、舞台时光与音乐创作。">
+<meta property="og:description" content="在旋律里听见时间 · 3904 首歌的听歌记录、现场演唱会、舞台时光与音乐创作。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qijunhao.com/music/">
 <meta property="og:site_name" content="Qi JunHao">
@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qijunhao.com/og-cover.png">
-<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
 <style>
 /* ════════════════════════════════════════════
@@ -46,174 +46,190 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
    顶部
    ============================================ */
 .top-section {
-  flex: 0 0 30%;
+  flex: 0 0 31%;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
   position: relative;
-  padding: 2.5rem 2rem 0;
+  padding: 4.6rem 2rem 0.25rem;
+  overflow: hidden;
 }
 
 .top-section::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 12%;
-  right: 12%;
+  left: 10%;
+  right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  background: linear-gradient(90deg, transparent, var(--border) 30%, var(--accent-border) 50%, var(--border) 70%, transparent);
+  z-index: 4;
 }
 
-/* ─── Title — refined Chinese typography ─── */
+/* Soft radial mist behind title so the engraved grand staff melts gracefully behind typography */
+.top-title-halo {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: clamp(245px, 32vw, 420px);
+  height: clamp(134px, 20vh, 188px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, var(--bg) 0%, color-mix(in srgb, var(--bg) 90%, transparent) 48%, transparent 78%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.top-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Title — Prominent Architectural Gallery Masthead ─── */
 .top-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25em;
+  gap: 0.46em;
   line-height: 1;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.48rem;
 }
 
 .top-title .char {
-  font-family: 'Noto Sans SC', sans-serif;
-  font-weight: 250;
-  font-size: clamp(3.2rem, 7.5vw, 5.5rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.35rem, 5.9vw, 4.85rem);
   line-height: 1;
   letter-spacing: 0;
+  color: var(--text);
   position: relative;
+  font-optical-sizing: auto;
+}
+.top-title .char:empty {
+  display: none;
 }
 
-.top-title .char-accent {
-  color: var(--accent);
-  font-weight: 300;
-}
-
+.top-title .char-accent,
 .top-title .char-light {
   color: var(--text);
-  font-weight: 200;
+  font-weight: 400;
 }
 
-/* Decorative element under title */
+html[lang="en"] .top-title {
+  gap: 0;
+}
+html[lang="en"] .top-title .char-accent {
+  font-family: var(--font-serif-en);
+  font-weight: 400;
+  font-size: clamp(3.1rem, 5.4vw, 4.55rem);
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: var(--text);
+}
+
+/* Clean hairline under title (no ornamental dots) */
 .title-ornament {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.38rem;
 }
 .title-ornament .line {
-  width: 1.5rem;
+  width: 2.8rem;
   height: 1px;
-  background: var(--accent);
-  opacity: 0.15;
-}
-.title-ornament .diamond {
-  width: 4px;
-  height: 4px;
-  background: var(--accent);
-  transform: rotate(45deg);
-  opacity: 0.2;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
 }
 
-/* ─── Subtitle ─── */
+/* ─── Subtitle — Punctuation-Free Two-Half Cadence ─── */
 .top-sub {
-  font-family: 'Noto Sans SC', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.65rem, 1.2vw, 1.05rem);
+  font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(0.72rem, 1vw, 0.85rem);
-  color: var(--text-muted);
-  letter-spacing: 0.12em;
-  max-width: 320px;
+  font-size: clamp(0.76rem, 0.94vw, 0.88rem);
+  color: var(--text-secondary);
+  letter-spacing: 0.22em;
+  max-width: 480px;
+}
+.top-sub .sub-half {
+  padding-left: 0.22em;
+}
+html[lang="en"] .top-sub {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+  letter-spacing: 0.06em;
+  gap: clamp(0.5rem, 1vw, 0.85rem);
+}
+html[lang="en"] .top-sub .sub-half {
+  padding-left: 0.06em;
 }
 
-/* ─── Flowing music staff background ─── */
+/* ─── Minimalist Staff Piano Harmonics Toggle (default muted) ─── */
+.staff-audio-btn {
+  position: absolute;
+  bottom: 0.32rem;
+  right: clamp(10px, 1.2vw, 18px);
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.44;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.staff-audio-btn:hover {
+  opacity: 0.9;
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+.staff-audio-btn.is-on {
+  opacity: 0.92;
+  color: var(--accent);
+}
+.staff-audio-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.staff-audio-btn .ico-on { display: none; }
+.staff-audio-btn.is-on .ico-off { display: none; }
+.staff-audio-btn.is-on .ico-on { display: block; }
+.staff-audio-btn.is-ringing {
+  transform: scale(1.08);
+}
+
+/* ─── Living Engraved Musical Staff Canvas ─── */
 .top-staff {
   position: absolute;
-  top: calc(50% + 0.2rem);
-  left: 0;
-  right: 0;
-  height: 68px;
-  transform: translateY(-50%);
+  inset: 0;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.9;
 }
-
-/* 5 staff lines — clean, uniform */
-.staff-lines {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 3px 0;
-}
-.staff-line {
-  height: 1px;
-  background: rgba(26,75,140,0.4);
+.top-staff canvas {
+  display: block;
   width: 100%;
-}
-
-/* Treble clef */
-.staff-clef {
-  position: absolute;
-  left: clamp(20px, 6%, 60px);
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: 'Times New Roman', 'Baskerville', serif;
-  font-size: clamp(2.8rem, 5vw, 4rem);
-  color: rgba(26,75,140,0.3);
-  line-height: 1;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* ─── Flowing notes — linear speed, pop at far left ─── */
-.note {
-  position: absolute;
-  font-family: 'Times New Roman', 'Georgia', serif;
-  font-weight: 700;
-  color: rgba(26,75,140,0.35);
-  pointer-events: none;
-  animation: noteScroll linear infinite;
-  z-index: 2;
-  transform-origin: center center;
-}
-
-/* Notes spread across staff lines/spaces — negative delays spread them on load */
-.note-1  { top: 0px;  font-size: 1.8rem; animation-duration: 14s; animation-delay: 0s; }
-.note-2  { top: 16px; font-size: 1.5rem; animation-duration: 14s; animation-delay: -1.8s; }
-.note-3  { top: 32px; font-size: 1.7rem; animation-duration: 14s; animation-delay: -3.6s; }
-.note-4  { top: 48px; font-size: 1.4rem; animation-duration: 14s; animation-delay: -5.4s; }
-.note-5  { top: 6px;  font-size: 1.7rem; animation-duration: 14s; animation-delay: -7.2s; }
-.note-6  { top: 24px; font-size: 1.5rem; animation-duration: 14s; animation-delay: -9s; }
-.note-7  { top: 40px; font-size: 1.6rem; animation-duration: 14s; animation-delay: -10.8s; }
-.note-8  { top: 56px; font-size: 1.4rem; animation-duration: 14s; animation-delay: -12.6s; }
-.note-9  { top: 12px; font-size: 1.8rem; animation-duration: 14s; animation-delay: -1s; }
-
-
-/* Full travel: 900px → -900px = 1800px total.
-   Every keyframe's translateX is EXACTLY linear:
-   position = 900 - 1800 * progress% = 18px per 1%.
-   No scale pop — just smooth flow. */
-@keyframes noteScroll {
-  0% {
-    transform: translateX(900px) scale(0.7);
-    opacity: 0;
-  }
-  4% {
-    opacity: 0.75;
-  }
-  92% {                             /* 900 - 1800*0.92 = -756px */
-    transform: translateX(-756px) scale(0.7);
-    opacity: 0.75;
-  }
-  100% {                            /* 900 - 1800*1.00 = -900px */
-    transform: translateX(-900px) scale(0.4);
-    opacity: 0;
-  }
+  height: 100%;
 }
 
 /* ============================================
@@ -221,6 +237,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
    ============================================ */
 .mid-section {
   flex: 1;
+  min-height: 0;
   display: flex;
   position: relative;
   overflow: hidden;
@@ -235,7 +252,7 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   color: #fff;
   cursor: pointer;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   transition: flex 0.6s cubic-bezier(0.19, 1, 0.22, 1);
   overflow: visible;
@@ -344,76 +361,95 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 /* ─── Divider ─── */
 .col:last-child::after { display: none; }
 
-/* ─── Inner ─── */
+/* ─── Inner — identical top anchor so 听/赏/演/创 sit on the exact same horizontal line ─── */
 .col-inner {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
-  padding: 1.5rem 1rem;
+  padding: clamp(4.2rem, 14.5dvh, 7.6rem) 1rem 1.5rem;
   min-width: 0;
   width: 100%;
+  height: 100%;
 }
 
 /* Per-column text alignment — shift left */
 .col-1 .col-inner { transform: translateX(-1.5rem); }
 .col-2 .col-inner { transform: translateX(-4rem); }
 .col-3 .col-inner { transform: translateX(-4rem); }
-.col-4 .col-inner { transform: translateX(-0.8rem); overflow: hidden; height: 100%; }
+.col-4 .col-inner { transform: translateX(-0.6rem); overflow: hidden; }
 
 .col-char {
-  font-family: 'Noto Sans SC', sans-serif;
-  font-weight: 200;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: #fff;
-  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-  margin-bottom: 0.75rem;
-  text-shadow: 0 1px 12px rgba(0,0,0,0.06);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.45vw, 2.95rem);
+  line-height: 1.05;
+  height: 1.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.92);
+  transition: all 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+  margin-bottom: 0.8rem;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.2);
   white-space: nowrap;
+}
+html[lang="en"] .col-char {
+  font-family: var(--font-serif-en);
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.85vw, 1.68rem);
+  letter-spacing: 0.14em;
+}
+html[lang="en"] .col-4 .col-inner {
+  transform: translateX(0);
 }
 
 .col-rule {
   width: 20px;
-  height: 1.5px;
-  background: rgba(255,255,255,0.15);
+  height: 1px;
+  background: rgba(255,255,255,0.28);
   border-radius: 1px;
-  margin: 0 auto 0.6rem;
+  margin: 0 auto 0.65rem;
   transition: all 0.35s ease;
   flex-shrink: 0;
 }
 
 .col-title {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(0.72rem, 0.9vw, 0.9rem);
-  color: rgba(255,255,255,0.8);
-  letter-spacing: 0.04em;
+  font-size: clamp(0.78rem, 0.96vw, 0.96rem);
+  color: rgba(255,255,255,0.92);
+  letter-spacing: 0.1em;
   white-space: nowrap;
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.18rem;
   flex-shrink: 0;
+}
+html[lang="en"] .col-title {
+  font-family: var(--font-serif-en);
+  font-size: clamp(0.92rem, 1.15vw, 1.12rem);
+  letter-spacing: 0.06em;
 }
 
 .col-sub {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-cn);
   font-weight: 300;
-  font-size: clamp(0.55rem, 0.65vw, 0.68rem);
-  color: rgba(255,255,255,0.3);
-  letter-spacing: 0.05em;
-  margin-bottom: 0.35rem;
+  font-size: clamp(0.6rem, 0.7vw, 0.73rem);
+  color: rgba(255,255,255,0.62);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.38rem;
 }
 
 .col-desc {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-cn);
   font-weight: 300;
-  font-size: clamp(0.58rem, 0.65vw, 0.72rem);
-  color: rgba(255,255,255,0.35);
-  line-height: 1.6;
-  max-width: 160px;
+  font-size: clamp(0.62rem, 0.7vw, 0.76rem);
+  color: rgba(255,255,255,0.8);
+  line-height: 1.65;
+  max-width: 175px;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
@@ -421,28 +457,29 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 }
 
 .col-stat {
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 300;
-  font-size: clamp(0.48rem, 0.5vw, 0.58rem);
-  color: rgba(255,255,255,0.2);
-  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(0.54rem, 0.56vw, 0.64rem);
+  color: rgba(255,255,255,0.72);
+  margin-top: 0.45rem;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.25s ease 0.15s, transform 0.25s ease 0.15s;
   white-space: nowrap;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: 2px;
+  padding: 0.18rem 0.62rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
 }
 
 /* ─── Hover inner ─── */
 .col:hover .col-char {
-  font-weight: 250;
-  margin-bottom: 1rem;
+  font-weight: 400;
+  color: #fff;
 }
 .col:hover .col-rule {
-  width: 28px;
-  background: rgba(255,255,255,0.3);
+  width: 30px;
+  background: rgba(255,255,255,0.62);
 }
 .col:hover .col-desc { opacity: 1; transform: translateY(0); font-weight: 400; }
 .col:hover .col-stat { opacity: 1; transform: translateY(0); font-weight: 500; }
@@ -473,6 +510,87 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 
 
 /* ============================================
+   底部 · 诗意金句签名带
+   ============================================ */
+.music-page .music-footer {
+  position: relative;
+  flex-shrink: 0;
+  border-top: none;
+  padding: 1.05rem 2rem 1.1rem;
+  background: var(--bg);
+}
+.music-page .music-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 30%, var(--accent-border) 50%, var(--border) 70%, transparent);
+}
+.music-footer .footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  text-align: center;
+}
+.footer-motto {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.35vw, 1.15rem);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(0.9rem, 1.12vw, 1.04rem);
+  letter-spacing: 0.2em;
+  line-height: 1.35;
+  color: var(--text);
+}
+.footer-motto .motto-half {
+  padding-left: 0.2em;
+}
+[data-theme="dark"] .footer-motto {
+  color: #eef3fb;
+}
+html[lang="en"] .footer-motto {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.02rem, 1.28vw, 1.18rem);
+  letter-spacing: 0.06em;
+  gap: clamp(0.6rem, 1.1vw, 0.95rem);
+}
+html[lang="en"] .footer-motto .motto-half {
+  padding-left: 0.06em;
+}
+.footer-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-meta-row .footer-friend {
+  margin-top: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.footer-meta-row .footer-friend .fl-label,
+.footer-meta-row .footer-friend a {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+.footer-meta-row .footer-friend a {
+  border-bottom-color: color-mix(in srgb, var(--text-muted) 35%, transparent);
+}
+.footer-meta-row .footer-friend a:hover {
+  color: var(--accent);
+  opacity: 1;
+  border-bottom-color: var(--accent);
+}
+
+
+/* ============================================
    Responsive
    ============================================ */
 @media (max-width: 900px) {
@@ -487,19 +605,22 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   }
   .top-section {
     flex: none;
-    padding: calc(56px + 2.25rem) 1.5rem 1.75rem;
+    justify-content: flex-end;
+    padding: calc(56px + 3rem) 1.5rem 0.55rem;
   }
-  .top-staff {
+  .top-title-halo {
     top: calc(50% + 1.1rem);
-    opacity: 0.72;
+    width: 240px;
+    height: 120px;
   }
   .top-title .char {
-    font-size: clamp(2.85rem, 11vw, 3.8rem);
+    font-size: clamp(2.9rem, 11vw, 3.8rem);
   }
   .top-sub {
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    max-width: 300px;
+    font-size: 0.88rem;
+    letter-spacing: 0.16em;
+    padding-left: 0.16em;
+    max-width: 320px;
   }
   .mid-section {
     flex: 1 0 auto;
@@ -555,6 +676,8 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   .col-char {
     font-size: clamp(1.9rem, 7.5vw, 2.4rem);
     font-weight: 300;
+    height: auto;
+    justify-content: flex-start;
     margin-bottom: 0.35rem;
   }
   .col-rule {
@@ -617,8 +740,10 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   .mid-section:has(.col-2:hover) .col,
   .mid-section:has(.col-3:hover) .col,
   .mid-section:has(.col-4:hover) .col { flex: none !important; }
-  .music-page .footer { padding: 1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px)) !important; }
-  .music-page .footer .footer-text { font-size: 0.8rem !important; }
+  .music-page .music-footer { padding: 1.4rem 1.25rem calc(1.9rem + env(safe-area-inset-bottom, 0px)) !important; }
+  .footer-motto { font-size: 0.98rem !important; letter-spacing: 0.18em !important; gap: 0.85rem !important; }
+  .footer-motto .motto-half { padding-left: 0.18em !important; }
+  html[lang="en"] .footer-motto { font-size: 1.08rem !important; letter-spacing: 0.05em !important; gap: 0.65rem !important; }
 }
 [data-theme="dark"] .col-1::before,
 [data-theme="dark"] .col-2::before,
@@ -663,36 +788,33 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 <div class="music-page">
 
   <!-- ═══ 顶部 ═══ -->
-  <section class="top-section">
-    <div class="top-staff">
-      <div class="staff-lines">
-        <div class="staff-line"></div>
-        <div class="staff-line"></div>
-        <div class="staff-line"></div>
-        <div class="staff-line"></div>
-        <div class="staff-line"></div>
+  <section class="top-section" id="musicHeroSection">
+    <div class="top-staff" aria-hidden="true">
+      <canvas id="musicStaffCanvas"></canvas>
+    </div>
+    <div class="top-title-halo" aria-hidden="true"></div>
+    <div class="top-content">
+      <h1 class="top-title">
+        <span class="char char-accent" data-i18n="title.char1">音</span>
+        <span class="char char-light" data-i18n="title.char2">乐</span>
+      </h1>
+      <div class="title-ornament">
+        <span class="line"></span>
       </div>
-      <div class="staff-clef">𝄞</div>
-      <span class="note note-1">♪</span>
-      <span class="note note-2">♫</span>
-      <span class="note note-3">♪</span>
-      <span class="note note-4">♬</span>
-      <span class="note note-5">♫</span>
-      <span class="note note-6">♪</span>
-      <span class="note note-7">♩</span>
-      <span class="note note-8">♫</span>
-      <span class="note note-9">♪</span>
+      <p class="top-sub" data-i18n="subtitle"><span class="sub-half">用音乐</span><span class="sub-half">与世界对话</span></p>
     </div>
-     <h1 class="top-title">
-      <span class="char char-accent" data-i18n="title.char1">音</span>
-      <span class="char char-light" data-i18n="title.char2">乐</span>
-    </h1>
-    <div class="title-ornament">
-      <span class="line"></span>
-      <span class="diamond"></span>
-      <span class="line"></span>
-    </div>
-    <p class="top-sub" data-i18n="subtitle">用音乐，与世界对话</p>
+    <button type="button" class="staff-audio-btn" id="staffAudioBtn" aria-pressed="false" aria-label="开启五线谱钢琴泛音" title="开启五线谱钢琴泛音">
+      <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="22" y1="9" x2="16" y2="15"/>
+        <line x1="16" y1="9" x2="22" y2="15"/>
+      </svg>
+      <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </button>
   </section>
 
   <!-- ═══ 中部 · 非对称 4 斜列 ═══ -->
@@ -780,13 +902,14 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
   </section>
 
   <!-- ═══ 底部 ═══ -->
-  <footer class="footer" style="border-top:none;padding:1.5rem 2rem;background:var(--bg);">
-    <div class="footer-inner" style="text-align:center;">
-      <div class="footer-text" data-i18n="footer.tagline" style="margin-bottom:0.15rem;font-family:var(--font-body);font-weight:400;font-size:0.72rem;color:var(--text-muted);">在旋律里，听见时间。</div>
-      <div class="footer-text">Qi JunHao<span style="color:var(--accent)">.</span></div>
-      <div class="footer-friend">
-        <span class="fl-label" data-i18n="foot.friend">想看我做的项目？</span>
-        <a href="https://qijunhao.xyz" target="_blank" rel="noopener">qijunhao.xyz<span class="arr">↗</span></a>
+  <footer class="footer music-footer">
+    <div class="footer-inner">
+      <p class="footer-motto" data-i18n="footer.tagline"><span class="motto-half motto-l">在旋律里</span><span class="motto-half motto-r">听见时间</span></p>
+      <div class="footer-meta-row">
+        <div class="footer-friend">
+          <span class="fl-label" data-i18n="foot.friend">想看我做的项目？</span>
+          <a href="https://qijunhao.xyz" target="_blank" rel="noopener">qijunhao.xyz<span class="arr">↗</span></a>
+        </div>
       </div>
     </div>
   </footer>
@@ -799,7 +922,8 @@ html, body { height: 100dvh; overflow: hidden; margin: 0; }
 const I18N = {
   zh: {
     'nav.personal':'返回个人网站首页','nav.listen':'听','nav.concert':'赏','nav.perform':'演','nav.create':'创',
-    'subtitle':'用音乐，与世界对话',
+    'subtitle':'<span class="sub-half">用音乐</span><span class="sub-half">与世界对话</span>',
+    'audio.off':'开启五线谱钢琴泛音','audio.on':'关闭五线谱钢琴泛音',
     'col1.title':'音乐档案','col1.sub':'已收录 3904 首歌',
     'col1.desc1':'从陈奕迅到 Taylor Swift，','col1.desc2':'每一首歌都是一段记忆。',
     'col1.stat':'3904 首 · 1470 位歌手',
@@ -811,13 +935,14 @@ const I18N = {
     'col3.stat':'6 场演出',
     'col4.title':'我的创作','col4.sub':'作词 · 编曲',
     'col4.desc1':'自己写词、自己编曲——','col4.desc2':'每个音符都是内心的表达。',
-    'footer.tagline':'在旋律里，听见时间。',
+    'footer.tagline':'<span class="motto-half motto-l">在旋律里</span><span class="motto-half motto-r">听见时间</span>',
     'title.char1':'音','title.char2':'乐',
     'col1.char':'听','col2.char':'赏','col3.char':'演','col4.char':'创',
   },
   en: {
     'nav.personal':'Main site','nav.listen':'Listen','nav.concert':'Live','nav.perform':'Stage','nav.create':'Create',
-    'subtitle':'A conversation with the world, in music',
+    'subtitle':'<span class="sub-half">A conversation with the world</span><span class="sub-half">in music</span>',
+    'audio.off':'Enable piano harmonics','audio.on':'Mute piano harmonics',
     'col1.title':'Music Archive','col1.sub':'3904 songs and counting',
     'col1.desc1':'From Eason Chan to Taylor Swift,','col1.desc2':'each one holds a memory.',
     'col1.stat':'3904 songs · 1470 artists',
@@ -829,13 +954,14 @@ const I18N = {
     'col3.stat':'6 performances',
     'col4.title':'My Creations','col4.sub':'Lyrics & arrangement',
     'col4.desc1':'Writing lyrics, composing tunes —','col4.desc2':"every note says something I can't.",
-    'footer.tagline':'In the melody, you hear time.',
+    'footer.tagline':'<span class="motto-half motto-l">In the melody</span><span class="motto-half motto-r">you hear time</span>',
     'title.char1':'MUSIC','title.char2':'',
     'col1.char':'LISTEN','col2.char':'LIVE','col3.char':'STAGE','col4.char':'CREATE',
   },
   hant: {
     'nav.personal':'返回個人網站首頁','nav.listen':'聽','nav.concert':'賞','nav.perform':'演','nav.create':'創',
-    'subtitle':'用音樂，與世界對話',
+    'subtitle':'<span class="sub-half">用音樂</span><span class="sub-half">與世界對話</span>',
+    'audio.off':'開啟五線譜鋼琴泛音','audio.on':'關閉五線譜鋼琴泛音',
     'col1.title':'音樂檔案','col1.sub':'已收錄 3904 首歌',
     'col1.desc1':'從陳奕迅到 Taylor Swift，','col1.desc2':'每一首歌都是一段記憶。',
     'col1.stat':'3904 首 · 1470 位歌手',
@@ -847,7 +973,7 @@ const I18N = {
     'col3.stat':'6 場演出',
     'col4.title':'我的創作','col4.sub':'作詞 · 編曲',
     'col4.desc1':'自己寫詞、自己編曲——','col4.desc2':'每個音符都是內心的表達。',
-    'footer.tagline':'在旋律裡，聽見時間。',
+    'footer.tagline':'<span class="motto-half motto-l">在旋律裡</span><span class="motto-half motto-r">聽見時間</span>',
     'title.char1':'音','title.char2':'樂',
     'col1.char':'聽','col2.char':'賞','col3.char':'演','col4.char':'創',
   }
@@ -896,6 +1022,900 @@ loadLang();
       });
     }
   });
+  </script>
+  <script>
+  (function () {
+    const canvas = document.getElementById('musicStaffCanvas');
+    const hero = document.getElementById('musicHeroSection');
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Urtext music engraving vector geometry (1 unit = 1 staff space; brace normalized to height 1)
+    const P = {
+      gClef: new Path2D("M-0.16 -1.2Q-0.22 -1.42 -0.26 -1.62Q-0.29 -1.83 -0.29 -2.05Q-0.29 -2.24 -0.27 -2.4Q-0.24 -2.57 -0.19 -2.71Q-0.14 -2.87 -0.06 -3.01Q0.03 -3.15 0.12 -3.24Q0.22 -3.34 0.29 -3.34Q0.38 -3.34 0.55 -3Q0.64 -2.82 0.68 -2.62Q0.72 -2.42 0.72 -2.2Q0.72 -1.91 0.64 -1.63Q0.56 -1.35 0.42 -1.1Q0.27 -0.85 0.07 -0.66L0.21 0.01Q0.27 0 0.31 -0Q0.35 -0.01 0.37 -0.01Q0.61 -0.01 0.8 0.13Q1 0.27 1.11 0.49Q1.22 0.72 1.22 0.98Q1.22 1.29 1.07 1.54Q0.91 1.78 0.59 1.9Q0.61 1.97 0.71 2.47Q0.73 2.59 0.74 2.66Q0.76 2.73 0.76 2.78Q0.76 2.83 0.76 2.9Q0.76 3.1 0.67 3.26Q0.57 3.42 0.4 3.5Q0.24 3.59 0.03 3.59Q-0.18 3.59 -0.34 3.51Q-0.5 3.44 -0.59 3.3Q-0.68 3.16 -0.68 2.98Q-0.68 2.79 -0.57 2.66Q-0.47 2.53 -0.27 2.53Q-0.1 2.53 0 2.65Q0.11 2.78 0.11 2.94Q0.11 3.09 0.01 3.2Q-0.09 3.3 -0.25 3.3H-0.29Q-0.19 3.46 0.04 3.46Q0.31 3.46 0.47 3.28Q0.62 3.1 0.62 2.82Q0.62 2.75 0.61 2.64Q0.59 2.52 0.55 2.36Q0.51 2.2 0.49 2.1Q0.47 2 0.46 1.95Q0.32 1.99 0.14 1.99Q-0.2 1.99 -0.53 1.79Q-0.85 1.59 -1.04 1.26Q-1.22 0.94 -1.22 0.56Q-1.22 0.2 -1.06 -0.12Q-0.89 -0.44 -0.65 -0.7Q-0.41 -0.96 -0.16 -1.2ZM-0.06 -1.3Q0.04 -1.35 0.14 -1.48Q0.24 -1.61 0.34 -1.78Q0.44 -1.95 0.5 -2.12Q0.56 -2.29 0.56 -2.42Q0.56 -2.57 0.51 -2.65Q0.47 -2.74 0.36 -2.74Q0.26 -2.74 0.17 -2.65Q0.08 -2.56 0.01 -2.41Q-0.06 -2.27 -0.1 -2.09Q-0.14 -1.91 -0.14 -1.72Q-0.14 -1.59 -0.11 -1.49Q-0.08 -1.38 -0.06 -1.3ZM0.56 1.78Q0.95 1.61 0.95 1.09Q0.95 0.92 0.86 0.78Q0.78 0.64 0.63 0.55Q0.48 0.47 0.3 0.47ZM0.17 0.48Q0.06 0.51 -0.03 0.59Q-0.13 0.66 -0.19 0.77Q-0.24 0.88 -0.24 1.01Q-0.24 1.11 -0.19 1.21Q-0.14 1.32 -0.06 1.38Q-0.01 1.43 0.04 1.46Q0.1 1.48 0.1 1.51Q0.1 1.52 0.06 1.53Q-0.09 1.5 -0.21 1.4Q-0.34 1.3 -0.41 1.15Q-0.48 1.01 -0.48 0.85Q-0.48 0.68 -0.41 0.52Q-0.34 0.36 -0.21 0.23Q-0.08 0.1 0.08 0.04L-0.04 -0.56Q-0.5 -0.19 -0.72 0.17Q-0.94 0.54 -0.94 0.89Q-0.94 1.15 -0.8 1.38Q-0.67 1.6 -0.43 1.74Q-0.2 1.88 0.1 1.88Q0.18 1.88 0.26 1.86Q0.34 1.84 0.44 1.82Z"),
+      fClef: new Path2D("M-1.16 1.51Q-0.5 1.08 -0.21 0.8Q-0.02 0.61 0.13 0.37Q0.28 0.12 0.37 -0.14Q0.45 -0.41 0.45 -0.68Q0.45 -0.91 0.38 -1.09Q0.31 -1.28 0.17 -1.38Q0.04 -1.48 -0.15 -1.48Q-0.22 -1.48 -0.3 -1.47Q-0.38 -1.45 -0.46 -1.42Q-0.64 -1.36 -0.73 -1.25Q-0.82 -1.15 -0.82 -1.06Q-0.82 -1.02 -0.79 -1.01Q-0.76 -0.99 -0.73 -0.99Q-0.69 -0.99 -0.63 -1.01Q-0.6 -1.02 -0.57 -1.02Q-0.55 -1.02 -0.52 -1.02Q-0.37 -1.02 -0.27 -0.93Q-0.18 -0.84 -0.18 -0.7Q-0.18 -0.55 -0.3 -0.45Q-0.42 -0.34 -0.58 -0.34Q-0.78 -0.34 -0.92 -0.47Q-1.06 -0.59 -1.06 -0.79Q-1.06 -1.02 -0.92 -1.21Q-0.79 -1.39 -0.57 -1.5Q-0.34 -1.6 -0.06 -1.6Q0.24 -1.6 0.48 -1.47Q0.72 -1.34 0.86 -1.11Q1 -0.88 1 -0.58Q1 -0.2 0.79 0.14Q0.68 0.32 0.55 0.48Q0.41 0.64 0.2 0.81Q-0.02 0.98 -0.34 1.17Q-0.66 1.36 -1.13 1.6ZM1.39 -1.24Q1.48 -1.24 1.54 -1.17Q1.61 -1.11 1.61 -1.02Q1.61 -0.92 1.54 -0.86Q1.48 -0.8 1.39 -0.8Q1.3 -0.8 1.23 -0.86Q1.17 -0.92 1.17 -1.02Q1.17 -1.11 1.23 -1.17Q1.3 -1.24 1.39 -1.24ZM1.39 -0.36Q1.48 -0.36 1.54 -0.29Q1.61 -0.23 1.61 -0.14Q1.61 -0.04 1.54 0.02Q1.48 0.08 1.39 0.08Q1.3 0.08 1.23 0.02Q1.17 -0.04 1.17 -0.14Q1.17 -0.23 1.23 -0.29Q1.3 -0.36 1.39 -0.36Z"),
+      brace: new Path2D("M-0.158 0.491Q-0.127 0.489 -0.104 0.467Q-0.081 0.445 -0.081 0.405Q-0.081 0.385 -0.086 0.366Q-0.091 0.347 -0.103 0.329Q-0.126 0.294 -0.143 0.257Q-0.161 0.22 -0.161 0.165Q-0.161 0.121 -0.139 0.087Q-0.118 0.053 -0.082 0.03Q-0.046 0.008 -0.004 0L0 0.024Q-0.044 0.046 -0.072 0.083Q-0.1 0.12 -0.1 0.167Q-0.1 0.193 -0.091 0.221Q-0.083 0.25 -0.067 0.282Q-0.035 0.346 -0.035 0.398Q-0.035 0.423 -0.043 0.442Q-0.048 0.455 -0.059 0.468Q-0.07 0.482 -0.08 0.491Q-0.09 0.5 -0.094 0.5Q-0.073 0.51 -0.054 0.538Q-0.035 0.567 -0.035 0.602Q-0.035 0.655 -0.067 0.717Q-0.1 0.78 -0.1 0.833Q-0.1 0.88 -0.072 0.916Q-0.044 0.953 0 0.976L-0.004 1Q-0.046 0.992 -0.082 0.97Q-0.118 0.947 -0.139 0.912Q-0.161 0.878 -0.161 0.835Q-0.161 0.79 -0.15 0.76Q-0.14 0.729 -0.121 0.702Q-0.106 0.68 -0.093 0.653Q-0.081 0.626 -0.081 0.595Q-0.081 0.555 -0.103 0.534Q-0.126 0.513 -0.158 0.509Z"),
+      solid: new Path2D("M-0.16 0.54Q-0.35 0.54 -0.47 0.45Q-0.59 0.36 -0.59 0.18Q-0.59 -0.03 -0.48 -0.19Q-0.37 -0.35 -0.18 -0.45Q0 -0.54 0.21 -0.54Q0.39 -0.54 0.49 -0.45Q0.59 -0.35 0.59 -0.18Q0.59 0.02 0.49 0.18Q0.39 0.34 0.22 0.44Q0.05 0.54 -0.16 0.54Z"),
+      hollow: new Path2D("M-0.16 0.54Q-0.35 0.54 -0.47 0.45Q-0.59 0.36 -0.59 0.18Q-0.59 -0.03 -0.48 -0.19Q-0.37 -0.35 -0.18 -0.45Q0 -0.54 0.21 -0.54Q0.39 -0.54 0.49 -0.45Q0.59 -0.35 0.59 -0.18Q0.59 0.02 0.49 0.18Q0.39 0.34 0.22 0.44Q0.05 0.54 -0.16 0.54ZM-0.49 0.27Q-0.49 0.31 -0.46 0.34Q-0.43 0.38 -0.37 0.38Q-0.23 0.38 -0.03 0.26Q0.11 0.18 0.23 0.08Q0.34 -0.02 0.41 -0.11Q0.48 -0.21 0.48 -0.28Q0.48 -0.32 0.46 -0.35Q0.43 -0.38 0.38 -0.38Q0.3 -0.38 0.19 -0.34Q0.09 -0.29 -0.03 -0.21Q-0.15 -0.14 -0.25 -0.05Q-0.36 0.04 -0.42 0.13Q-0.49 0.21 -0.49 0.27Z"),
+      sharp: new Path2D("M-0.26 0.34V-0.23L-0.45 -0.18V-0.58L-0.26 -0.64V-1.42H-0.14V-0.67L0.13 -0.73V-1.51H0.25V-0.76L0.45 -0.81V-0.41L0.25 -0.36V0.22L0.45 0.17V0.58L0.25 0.63V1.38H0.13V0.66L-0.14 0.73V1.51H-0.26V0.76L-0.45 0.81V0.4ZM0.13 0.24V-0.33L-0.14 -0.26V0.31Z"),
+      flat: new Path2D("M-0.34 -1.92H-0.22V-0.36Q-0.07 -0.51 0.12 -0.51Q0.25 -0.51 0.35 -0.43Q0.46 -0.34 0.46 -0.18Q0.46 -0.05 0.38 0.06Q0.3 0.17 0.18 0.28L-0.1 0.51Q-0.18 0.58 -0.24 0.64Q-0.3 0.7 -0.34 0.76ZM-0.22 0.49Q-0.11 0.38 -0.04 0.28Q0.03 0.19 0.07 0.12Q0.12 0.04 0.14 -0.02Q0.16 -0.09 0.16 -0.14Q0.16 -0.26 0.11 -0.31Q0.06 -0.36 -0 -0.36Q-0.07 -0.36 -0.13 -0.31Q-0.19 -0.26 -0.22 -0.18Z"),
+      natural: new Path2D("M0.38 -0.73V1.42H0.26V0.57L-0.32 0.72V-1.41H-0.19V-0.58ZM0.27 0.2V-0.31L-0.2 -0.2V0.31Z"),
+      restQ: new Path2D("M-0.13 -1.51 0.51 -0.73Q0.31 -0.5 0.2 -0.32Q0.1 -0.15 0.1 0.02Q0.1 0.17 0.19 0.33Q0.29 0.5 0.5 0.74L0.43 0.83Q0.26 0.72 0.1 0.72Q-0.01 0.72 -0.06 0.79Q-0.12 0.87 -0.12 0.97Q-0.12 1.1 -0.07 1.21Q-0.01 1.33 0.08 1.43L0.03 1.51Q-0.25 1.31 -0.38 1.14Q-0.51 0.98 -0.51 0.79Q-0.51 0.62 -0.4 0.54Q-0.3 0.46 -0.14 0.46Q-0.02 0.46 0.17 0.55V0.54L-0.45 -0.28Q-0.04 -0.64 -0.04 -0.94Q-0.04 -1.19 -0.3 -1.51Z"),
+    };
+
+    // 8-measure Nocturne in E minor / G major — genuine polyphonic piano grand staff
+    // Slot coordinates: 0 = middle line, negative = higher pitch, positive = lower pitch (1 slot = 0.5 staff space)
+    const MEASURES = [
+      {
+        num: '01',
+        rh: [
+          { kind: 'chord', u: 0.12, slots: [2, 0, -3], hollow: true, lead: true },
+          { kind: 'beam',  u0: 0.48, u1: 0.88, slots: [-2, -1, 0, -2], beams: 2, slur: true, lead: true },
+        ],
+        lh: [
+          { kind: 'beam',  u0: 0.12, u1: 0.86, slots: [4, 0, -3, -1], beams: 1, stemUp: false },
+        ],
+        dyn: [{ u: 0.10, text: 'p' }, { u0: 0.34, u1: 0.88, hairpin: 'cresc' }],
+      },
+      {
+        num: '02',
+        rh: [
+          { kind: 'chord', u: 0.13, slots: [3, 1, -2], acc: { slot: 3, kind: 'sharp' }, dot: true, lead: true },
+          { kind: 'beam',  u0: 0.44, u1: 0.88, slots: [-3, -4, -5, -4], beams: 2, slur: true, lead: true },
+        ],
+        lh: [
+          { kind: 'beam',  u0: 0.13, u1: 0.45, slots: [3, -1, -3], beams: 1 },
+          { kind: 'beam',  u0: 0.58, u1: 0.88, slots: [-4, -3, -1], beams: 1 },
+        ],
+        dyn: [{ u: 0.24, text: 'espressivo' }],
+      },
+      {
+        num: '03',
+        rh: [
+          { kind: 'beam',  u0: 0.11, u1: 0.50, slots: [-5, -4, -3, -2], beams: 2, slur: true, lead: true },
+          { kind: 'chord', u: 0.68, slots: [1, -1, -3], hollow: true, acc: { slot: -1, kind: 'sharp' }, lead: true },
+        ],
+        lh: [
+          { kind: 'chord', u: 0.11, slots: [5, -2], hollow: true },
+          { kind: 'beam',  u0: 0.58, u1: 0.84, slots: [-1, 0, -2], beams: 1 },
+        ],
+        dyn: [{ u0: 0.18, u1: 0.84, hairpin: 'dim' }],
+      },
+      {
+        num: '04',
+        rh: [
+          { kind: 'chord', u: 0.14, slots: [2, 0, -2], hollow: true, lead: true },
+          { kind: 'beam',  u0: 0.52, u1: 0.72, slots: [-1, 0], beams: 1, slur: true },
+          { kind: 'rest',  u: 0.88 },
+        ],
+        lh: [
+          { kind: 'chord', u: 0.14, slots: [4, -3], hollow: true },
+          { kind: 'beam',  u0: 0.52, u1: 0.86, slots: [-1, -2, -3], beams: 1 },
+        ],
+        dyn: [{ u: 0.14, text: 'pp' }],
+      },
+      {
+        num: '05',
+        rh: [
+          { kind: 'beam',  u0: 0.11, u1: 0.52, slots: [2, 0, -2, -4], beams: 2, slur: true, lead: true },
+          { kind: 'chord', u: 0.70, slots: [0, -2, -5], hollow: true, lead: true },
+        ],
+        lh: [
+          { kind: 'beam',  u0: 0.11, u1: 0.86, slots: [4, 0, -2, -4], beams: 1 },
+        ],
+        dyn: [{ u0: 0.14, u1: 0.82, hairpin: 'cresc' }],
+      },
+      {
+        num: '06',
+        rh: [
+          { kind: 'chord', u: 0.14, slots: [3, 1, -1, -3], acc: { slot: -1, kind: 'natural' }, lead: true },
+          { kind: 'beam',  u0: 0.44, u1: 0.88, slots: [-2, -3, -4, -3], beams: 2, slur: true, lead: true },
+        ],
+        lh: [
+          { kind: 'chord', u: 0.14, slots: [3, -4] },
+          { kind: 'beam',  u0: 0.44, u1: 0.86, slots: [-1, 0, -2, -1], beams: 1 },
+        ],
+        dyn: [{ u: 0.14, text: 'mf' }],
+      },
+      {
+        num: '07',
+        rh: [
+          { kind: 'beam',  u0: 0.11, u1: 0.52, slots: [-3, -5, -6, -5], beams: 2, slur: true, lead: true },
+          { kind: 'chord', u: 0.70, slots: [-1, -3, -5], hollow: true, lead: true },
+        ],
+        lh: [
+          { kind: 'beam',  u0: 0.11, u1: 0.86, slots: [1, -1, -3, -4], beams: 1 },
+        ],
+        dyn: [{ u0: 0.22, u1: 0.86, hairpin: 'dim' }],
+      },
+      {
+        num: '08',
+        rh: [
+          { kind: 'chord', u: 0.18, slots: [2, 0, -3], hollow: true, dot: true, lead: true },
+          { kind: 'chord', u: 0.68, slots: [0, -2], hollow: true },
+        ],
+        lh: [
+          { kind: 'chord', u: 0.18, slots: [4, -3], hollow: true, dot: true },
+          { kind: 'chord', u: 0.68, slots: [4, -3], hollow: true },
+        ],
+        dyn: [{ u: 0.22, text: 'morendo' }],
+      },
+    ];
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = 1, step = 6.2, cy = 120;
+    let autoProg = 0.26; // Start mid-phrase so initial load already shows graceful illuminated trail
+    let playX = 0, prevPlayX = 0;
+    let ptrTargetX = 0, ptrActive = false, hoverMix = 0;
+    let lastTs = 0, rafId = null;
+
+    // ─── Web Audio Felt-Piano Harmonic Synthesizer (opt-in, zero external audio) ───
+    const audioBtn = document.getElementById('staffAudioBtn');
+    let audioOn = false;
+    let audioCtx = null, masterGain = null, dryBus = null, wetBus = null;
+    const noteCooldown = new Map();
+    let ringTimer = null;
+
+    // G-major / E-minor diatonic slot-to-MIDI maps (Treble 0 = B4, Bass 0 = D3)
+    const TREBLE_MIDI = { '-6':81, '-5':79, '-4':78, '-3':76, '-2':74, '-1':72, '0':71, '1':69, '2':67, '3':66, '4':64, '5':62, '6':60 };
+    const BASS_MIDI   = { '-4':57, '-3':55, '-2':54, '-1':52, '0':50, '1':48, '2':47, '3':45, '4':43, '5':42 };
+
+    function slotToMidi(slot, isBass, acc) {
+      const map = isBass ? BASS_MIDI : TREBLE_MIDI;
+      let m = map[String(slot)];
+      if (m === undefined) m = (isBass ? 50 : 71) - Math.round(slot * 1.7);
+      if (acc && acc.slot === slot) {
+        if (acc.kind === 'sharp' && (m % 12 === 0 || m % 12 === 5 || m % 12 === 7 || m % 12 === 2)) m += 1;
+        else if (acc.kind === 'natural' && m % 12 === 6) m -= 1;
+        else if (acc.kind === 'flat') m -= 1;
+      }
+      return m;
+    }
+
+    function initAudio() {
+      if (audioCtx) return true;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      audioCtx = new AC();
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.24;
+
+      dryBus = audioCtx.createGain();
+      dryBus.gain.value = 0.68;
+
+      // Procedural 2.2s warm studio-hall stereo impulse response
+      const sr = audioCtx.sampleRate;
+      const irLen = Math.floor(sr * 2.2);
+      const irBuf = audioCtx.createBuffer(2, irLen, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = irBuf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < irLen; i++) {
+          const env = Math.pow(1 - i / irLen, 2.8);
+          const n = (Math.random() * 2 - 1) * env;
+          lp = lp * 0.72 + n * 0.28; // warm felt damping
+          d[i] = lp * 0.55;
+        }
+      }
+      const convolver = audioCtx.createConvolver();
+      convolver.buffer = irBuf;
+
+      wetBus = audioCtx.createGain();
+      wetBus.gain.value = 0.48;
+
+      dryBus.connect(comp);
+      wetBus.connect(convolver);
+      convolver.connect(comp);
+      comp.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      return true;
+    }
+
+    function playFeltNote(midi, velocity, isBass, delaySec) {
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      const t0 = audioCtx.currentTime + (delaySec || 0);
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const dur = isBass ? 2.55 : 1.85;
+      const v = Math.max(0.04, Math.min(0.42, velocity));
+
+      // Warm velocity-sensitive lowpass filter (felt piano hammer softness)
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(isBass ? 760 : 1380, t0);
+      filter.frequency.exponentialRampToValueAtTime(isBass ? 260 : 420, t0 + dur * 0.65);
+      filter.Q.value = 0.7;
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(v, t0 + 0.018);
+      env.gain.exponentialRampToValueAtTime(v * 0.34, t0 + 0.28);
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      // Fundamental triangle + gentle 2nd & 3rd sine harmonics
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, t0);
+      osc1.detune.value = (Math.random() - 0.5) * 3;
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, t0);
+      const g2 = audioCtx.createGain();
+      g2.gain.value = isBass ? 0.18 : 0.14;
+
+      const osc3 = audioCtx.createOscillator();
+      osc3.type = 'sine';
+      osc3.frequency.setValueAtTime(freq * 3, t0);
+      const g3 = audioCtx.createGain();
+      g3.gain.value = 0.032;
+
+      osc1.connect(filter);
+      osc2.connect(g2); g2.connect(filter);
+      osc3.connect(g3); g3.connect(filter);
+      filter.connect(env);
+      env.connect(dryBus);
+      env.connect(wetBus);
+
+      osc1.start(t0); osc2.start(t0); osc3.start(t0);
+      osc1.stop(t0 + dur + 0.05);
+      osc2.stop(t0 + dur + 0.05);
+      osc3.stop(t0 + dur + 0.05);
+    }
+
+    function pulseAudioIcon() {
+      if (!audioBtn) return;
+      audioBtn.classList.add('is-ringing');
+      clearTimeout(ringTimer);
+      ringTimer = setTimeout(() => audioBtn.classList.remove('is-ringing'), 220);
+    }
+
+    function triggerAudioPoint(id, x, slots, isBass, acc, isLead) {
+      if (!audioOn || !audioCtx || audioCtx.state !== 'running') return;
+      if (prevPlayX === 0 || Math.abs(playX - prevPlayX) > 220) return;
+      const crossedFwd = prevPlayX < x && playX >= x;
+      const crossedBwd = ptrActive && prevPlayX > x && playX <= x;
+      if (!crossedFwd && !crossedBwd) return;
+
+      const nowMs = performance.now();
+      const prev = noteCooldown.get(id) || 0;
+      if (nowMs - prev < 180) return;
+      noteCooldown.set(id, nowMs);
+
+      const ordered = [...slots].sort((a, b) => b - a); // bottom-to-top gentle arpeggio roll
+      ordered.forEach((s, i) => {
+        const midi = slotToMidi(s, isBass, acc);
+        const vel = isBass ? 0.16 : (isLead && i === ordered.length - 1 ? 0.22 : 0.14);
+        playFeltNote(midi, vel, isBass, i * 0.028);
+      });
+      pulseAudioIcon();
+    }
+
+    function syncAudioBtnLabel() {
+      if (!audioBtn) return;
+      const lang = (window.Prefs && Prefs.get('lang')) || 'zh';
+      const dict = (typeof I18N !== 'undefined' && (I18N[lang] || I18N.zh)) || {};
+      const txt = audioOn ? (dict['audio.on'] || '关闭五线谱钢琴泛音') : (dict['audio.off'] || '开启五线谱钢琴泛音');
+      audioBtn.setAttribute('aria-label', txt);
+      audioBtn.setAttribute('title', txt);
+      audioBtn.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
+    }
+
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        if (!audioOn) {
+          if (!initAudio()) return;
+          audioCtx.resume().then(() => {
+            audioOn = true;
+            audioBtn.classList.add('is-on');
+            syncAudioBtnLabel();
+            // Gentle welcoming Em9 felt-piano chord roll
+            [55, 62, 66, 71, 76].forEach((m, i) => playFeltNote(m, i === 0 ? 0.16 : 0.18, i === 0, i * 0.055));
+            pulseAudioIcon();
+          });
+        } else {
+          audioOn = false;
+          audioBtn.classList.remove('is-on', 'is-ringing');
+          syncAudioBtnLabel();
+        }
+      });
+      document.addEventListener('langchange', syncAudioBtnLabel);
+      syncAudioBtnLabel();
+    }
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      const isCompact = W < 700;
+      step = isCompact
+        ? Math.max(4.8, Math.min(5.6, H * 0.024))
+        : Math.max(5.8, Math.min(6.7, H * 0.0265));
+      // Lock grand staff vertical center dead-on the optical center of 「音乐」 title
+      const titleEl = hero.querySelector('.top-title');
+      if (titleEl) {
+        const tr = titleEl.getBoundingClientRect();
+        cy = (tr.top + tr.height * 0.5) - rect.top;
+      } else {
+        cy = isCompact ? H * 0.62 : H * 0.59;
+      }
+      const haloEl = hero.querySelector('.top-title-halo');
+      if (haloEl) haloEl.style.top = `${cy.toFixed(1)}px`;
+    }
+
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function smoothstep(a, b, x) {
+      const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return u * u * (3 - 2 * u);
+    }
+
+    function rgba(rgb, a) {
+      return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+    }
+
+    function mixColor(c1, c2, ratio, alpha) {
+      const r = Math.round(c1[0] + (c2[0] - c1[0]) * ratio);
+      const g = Math.round(c1[1] + (c2[1] - c1[1]) * ratio);
+      const b = Math.round(c1[2] + (c2[2] - c1[2]) * ratio);
+      return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
+    }
+
+    function drawGlyph(path, x, y, scX, scY, fillStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scX, scY);
+      ctx.fillStyle = fillStyle;
+      ctx.fill(path);
+      ctx.restore();
+    }
+
+    function drawLedgerLines(x, slot, staffCy, color) {
+      if (slot > -6 && slot < 6) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 0.72;
+      const hw = step * 0.92;
+      if (slot >= 6) {
+        for (let s = 6; s <= slot; s += 2) {
+          const ly = staffCy + s * 0.5 * step;
+          ctx.beginPath(); ctx.moveTo(x - hw, ly); ctx.lineTo(x + hw, ly); ctx.stroke();
+        }
+      } else {
+        for (let s = -6; s >= slot; s -= 2) {
+          const ly = staffCy + s * 0.5 * step;
+          ctx.beginPath(); ctx.moveTo(x - hw, ly); ctx.lineTo(x + hw, ly); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawSlur(x1, y1, x2, y2, above, color) {
+      const dir = above ? -1 : 1;
+      const span = Math.abs(x2 - x1);
+      const arch = Math.max(4.5, Math.min(9.5, span * 0.16));
+      const th = 1.15;
+      const mx = (x1 + x2) * 0.5;
+      const my = (y1 + y2) * 0.5;
+      const sy1 = y1 + dir * step * 0.88;
+      const sy2 = y2 + dir * step * 0.88;
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x1, sy1);
+      ctx.quadraticCurveTo(mx, my + dir * (step * 0.88 + arch + th), x2, sy2);
+      ctx.quadraticCurveTo(mx, my + dir * (step * 0.88 + arch - th * 0.15), x1, sy1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFrame(now) {
+      if (!lastTs) lastTs = now;
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      const isCompact = W < 700;
+      const numBars = isCompact ? 4 : (W < 1080 ? 6 : 8);
+      const halfGap = step * 4.55;
+      const cyTop = cy - halfGap;
+      const cyBot = cy + halfGap;
+      const yTop = cyTop - 2 * step;
+      const yBot = cyBot + 2 * step;
+      const grandH = yBot - yTop;
+
+      const marginX = isCompact ? 6 : Math.max(8, Math.min(16, W * 0.01));
+      const sysStartX = marginX + step * 1.45;
+      const sysEndX = W - marginX;
+      const clefX = sysStartX + step * 1.85;
+      const keyX = clefX + step * 2.05;
+      const scoreStartX = isCompact ? clefX + step * 2.85 : keyX + step * 2.35;
+      const scoreEndX = sysEndX - step * 1.15;
+      const scoreW = Math.max(120, scoreEndX - scoreStartX);
+      const barW = scoreW / numBars;
+
+      // Playhead advance (meditative ~25s full sweep) + velvety pointer scrub override
+      if (!reduceMotion) {
+        autoProg = (autoProg + dt / 25) % 1;
+      }
+      hoverMix += ((ptrActive ? 1 : 0) - hoverMix) * Math.min(1, dt * 6.5);
+      const autoX = (scoreStartX - 36) + autoProg * (scoreW + 140);
+      const clampedPtrX = Math.max(scoreStartX - 10, Math.min(scoreEndX + 10, ptrTargetX));
+      const desiredPlayX = autoX * (1 - hoverMix) + clampedPtrX * hoverMix;
+      prevPlayX = playX;
+      playX = playX === 0 ? desiredPlayX : playX + (desiredPlayX - playX) * Math.min(1, dt * 14);
+
+      const dark = isDark();
+      const inkRgb    = dark ? [136, 178, 240] : [26, 75, 140];
+      const activeRgb = dark ? [168, 208, 255] : [18, 58, 114];
+      const goldRgb   = dark ? [232, 200, 106] : [172, 126, 34];
+
+      const centerX = W * 0.5;
+      const titleClear = isCompact ? Math.min(108, W * 0.27) : Math.min(165, W * 0.145);
+
+      function centerDuck(x) {
+        const d = Math.abs(x - centerX);
+        return 0.15 + 0.85 * smoothstep(titleClear * 0.52, titleClear * 1.32, d);
+      }
+
+      // Piano attack + exponential sustain-decay envelope behind the luminous playhead
+      const tailLen = Math.max(130, barW * 1.18);
+      function energyAt(x) {
+        if (reduceMotion) return 0;
+        const d = playX - x;
+        if (d < -12) return 0;
+        if (d < 0) {
+          const u = (d + 12) / 12;
+          return u * u * 0.45;
+        }
+        if (d < 16) return 0.72 + 0.28 * (1 - d / 16);
+        const tail = Math.exp(-(d - 16) / tailLen);
+        return tail < 0.015 ? 0 : 0.72 * tail;
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Razor-straight architectural 10-line Grand Staff with soft center clearing
+      const lineGrad = ctx.createLinearGradient(sysStartX, 0, sysEndX, 0);
+      const lBase = dark ? 0.19 : 0.17;
+      const lMid  = dark ? 0.045 : 0.04;
+      const cL = Math.max(0.08, Math.min(0.45, (centerX - titleClear * 1.38 - sysStartX) / (sysEndX - sysStartX)));
+      const cR = Math.max(0.55, Math.min(0.92, (centerX + titleClear * 1.38 - sysStartX) / (sysEndX - sysStartX)));
+      lineGrad.addColorStop(0,   rgba(inkRgb, lBase * 0.95));
+      lineGrad.addColorStop(cL,  rgba(inkRgb, lBase));
+      lineGrad.addColorStop(0.5, rgba(inkRgb, lMid));
+      lineGrad.addColorStop(cR,  rgba(inkRgb, lBase));
+      lineGrad.addColorStop(1,   rgba(inkRgb, lBase * 0.95));
+
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 0.68;
+      for (const scy of [cyTop, cyBot]) {
+        for (let li = -2; li <= 2; li++) {
+          const y = Math.round(scy + li * step) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(sysStartX, y);
+          ctx.lineTo(sysEndX, y);
+          ctx.stroke();
+        }
+      }
+
+      // 2. Left system margin: curly piano brace, continuous barline, Treble & Bass clefs, F# key signature, Tempo mark
+      const sysInk = rgba(inkRgb, dark ? 0.36 : 0.31);
+      const sysKeyGold = rgba(goldRgb, dark ? 0.44 : 0.38);
+
+      // Piano curly brace spanning exact grandH
+      drawGlyph(P.brace, sysStartX - step * 0.42, yTop, grandH * 0.78, grandH, sysInk);
+
+      // System opening barline
+      ctx.strokeStyle = sysInk;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(Math.round(sysStartX) + 0.5, yTop);
+      ctx.lineTo(Math.round(sysStartX) + 0.5, yBot);
+      ctx.stroke();
+
+      // Treble & Bass clefs
+      drawGlyph(P.gClef, clefX, cyTop, step * 1.02, step * 1.02, sysInk);
+      drawGlyph(P.fClef, clefX, cyBot, step * 0.98, step * 0.98, sysInk);
+
+      // Key signature (1 sharp — F# in Treble slot -4, F# in Bass slot -2)
+      if (!isCompact) {
+        drawGlyph(P.sharp, keyX, cyTop - 2 * step, step * 0.8, step * 0.8, sysKeyGold);
+        drawGlyph(P.sharp, keyX, cyBot - 1 * step, step * 0.8, step * 0.8, sysKeyGold);
+
+        // Whisper-small tempo marking perched cleanly above Measure 01
+        ctx.save();
+        ctx.font = `italic 500 ${Math.max(9.5, step * 1.68).toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillStyle = rgba(inkRgb, dark ? 0.38 : 0.34);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('Andante espressivo', scoreStartX + 2, yTop - step * 1.75);
+        ctx.restore();
+      }
+
+      // Helper: subtle localized straight-line luminance shimmer at struck pitch
+      function shimmerStaffLine(x, slot, staffCy, energy, duck) {
+        if (energy < 0.58) return;
+        const d = playX - x;
+        if (d < -6 || d > 28) return;
+        const str = (energy - 0.58) / 0.42 * duck;
+        const y = staffCy + slot * 0.5 * step;
+        const hw = step * 5.2;
+        const g = ctx.createLinearGradient(x - hw, y, x + hw, y);
+        g.addColorStop(0, rgba(goldRgb, 0));
+        g.addColorStop(0.5, rgba(goldRgb, str * (dark ? 0.46 : 0.36)));
+        g.addColorStop(1, rgba(goldRgb, 0));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(x - hw, y);
+        ctx.lineTo(x + hw, y);
+        ctx.stroke();
+      }
+
+      function renderVoiceEvent(ev, staffCy, barX0, evKey, isBass) {
+        const restAlpha = dark ? 0.24 : 0.21;
+        const peakAlpha = dark ? 0.88 : 0.82;
+
+        if (ev.kind === 'rest') {
+          const x = barX0 + ev.u * barW;
+          const duck = centerDuck(x);
+          const e = energyAt(x);
+          const col = mixColor(inkRgb, activeRgb, e, (restAlpha + e * 0.42) * duck);
+          drawGlyph(P.restQ, x, staffCy, step * 0.9, step * 0.9, col);
+          return;
+        }
+
+        if (ev.kind === 'chord') {
+          const x = barX0 + ev.u * barW;
+          triggerAudioPoint(evKey, x, ev.slots, isBass, ev.acc, !!ev.lead);
+          const duck = centerDuck(x);
+          const e = energyAt(x);
+          const goldTint = ev.lead ? Math.max(0, (e - 0.32) / 0.68) * 0.78 : Math.max(0, (e - 0.55) / 0.45) * 0.35;
+          const baseCol = mixColor(inkRgb, activeRgb, e, (restAlpha + e * (peakAlpha - restAlpha)) * duck);
+          const leadCol = mixColor(activeRgb, goldRgb, goldTint, (restAlpha + e * (peakAlpha - restAlpha)) * duck);
+
+          const sorted = [...ev.slots].sort((a, b) => a - b); // highest pitch (most negative) first
+          const avgSlot = sorted.reduce((a, b) => a + b, 0) / sorted.length;
+          const stemUp = ev.stemUp !== undefined ? ev.stemUp : (avgSlot >= 0);
+          const stemOffX = stemUp ? step * 0.52 : -step * 0.52;
+
+          // Subtle micro-glow only on the top voice at exact attack instant
+          if (ev.lead && e > 0.62) {
+            const topY = staffCy + sorted[0] * 0.5 * step;
+            const gr = step * 1.9;
+            const g = ctx.createRadialGradient(x, topY, 0, x, topY, gr);
+            g.addColorStop(0, rgba(goldRgb, ((e - 0.62) / 0.38) * 0.26 * duck));
+            g.addColorStop(1, rgba(goldRgb, 0));
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(x, topY, gr, 0, Math.PI * 2); ctx.fill();
+            shimmerStaffLine(x, sorted[0], staffCy, e, duck);
+          }
+
+          // Noteheads (with authentic seconds horizontal offset if adjacent slots differ by 1)
+          for (let i = 0; i < sorted.length; i++) {
+            const s = sorted[i];
+            let dx = 0;
+            if (i > 0 && Math.abs(s - sorted[i - 1]) === 1) {
+              dx = stemUp ? step * 1.06 : -step * 1.06;
+            }
+            const ny = staffCy + s * 0.5 * step;
+            const col = (i === 0 && ev.lead && e > 0.32) ? leadCol : baseCol;
+            drawLedgerLines(x + dx, s, staffCy, col);
+            drawGlyph(ev.hollow ? P.hollow : P.solid, x + dx, ny, step * 0.96, step * 0.96, col);
+
+            if (ev.dot) {
+              const dotY = (s % 2 === 0) ? ny - step * 0.24 : ny;
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.arc(x + dx + step * 0.92, dotY, Math.max(1.1, step * 0.16), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Accidental cleanly offset left of chord
+          if (ev.acc && P[ev.acc.kind]) {
+            const ay = staffCy + ev.acc.slot * 0.5 * step;
+            drawGlyph(P[ev.acc.kind], x - step * 1.38, ay, step * 0.78, step * 0.78, baseCol);
+          }
+
+          // Unified chord stem
+          const topSlot = sorted[0], botSlot = sorted[sorted.length - 1];
+          const stemStartY = staffCy + (stemUp ? botSlot : topSlot) * 0.5 * step;
+          const stemEndY = staffCy + (stemUp ? topSlot : botSlot) * 0.5 * step + (stemUp ? -step * 3.1 : step * 3.1);
+          ctx.strokeStyle = baseCol;
+          ctx.lineWidth = Math.max(0.75, step * 0.115);
+          ctx.beginPath();
+          ctx.moveTo(x + stemOffX, stemStartY);
+          ctx.lineTo(x + stemOffX, stemEndY);
+          ctx.stroke();
+          return;
+        }
+
+        if (ev.kind === 'beam') {
+          const count = ev.slots.length;
+          const x0 = barX0 + ev.u0 * barW;
+          const x1 = barX0 + ev.u1 * barW;
+          const pts = [];
+          let sumSlot = 0, maxE = 0, duckSum = 0;
+          for (let k = 0; k < count; k++) {
+            const frac = count === 1 ? 0 : k / (count - 1);
+            const nx = x0 + frac * (x1 - x0);
+            const s = ev.slots[k];
+            triggerAudioPoint(`${evKey}_${k}`, nx, [s], isBass, null, !!ev.lead);
+            const ny = staffCy + s * 0.5 * step;
+            const e = energyAt(nx);
+            const dck = centerDuck(nx);
+            pts.push({ x: nx, y: ny, slot: s, e, dck });
+            sumSlot += s;
+            duckSum += dck;
+            if (e > maxE) maxE = e;
+          }
+          const avgDuck = duckSum / count;
+          const stemUp = ev.stemUp !== undefined ? ev.stemUp : ((sumSlot / count) >= 0);
+          const stemDir = stemUp ? -1 : 1;
+          const stemLen = step * (ev.beams === 2 ? 3.35 : 3.05);
+          const stemOffX = stemUp ? step * 0.51 : -step * 0.51;
+
+          const first = pts[0], last = pts[count - 1];
+          const rawSlope = (last.y - first.y) / Math.max(1, last.x - first.x);
+          const slope = Math.max(-0.22, Math.min(0.22, rawSlope * 0.68));
+          const midX = (first.x + last.x) * 0.5;
+          let anchorY = (first.y + last.y) * 0.5 + stemDir * stemLen;
+          for (const p of pts) {
+            const bY = anchorY + (p.x - midX) * slope;
+            if (stemUp && bY > p.y - step * 2.35) anchorY -= (bY - (p.y - step * 2.35));
+            else if (!stemUp && bY < p.y + step * 2.35) anchorY += ((p.y + step * 2.35) - bY);
+          }
+
+          const beamAlpha = (restAlpha + maxE * (peakAlpha - restAlpha)) * avgDuck;
+          const beamGold = ev.lead ? Math.max(0, (maxE - 0.36) / 0.64) * 0.62 : 0;
+          const beamCol = mixColor(inkRgb, beamGold > 0 ? goldRgb : activeRgb, beamGold > 0 ? beamGold : maxE, beamAlpha);
+
+          // Draw individual notes with per-note playhead illumination
+          for (let k = 0; k < count; k++) {
+            const p = pts[k];
+            const gTint = ev.lead ? Math.max(0, (p.e - 0.34) / 0.66) * 0.78 : Math.max(0, (p.e - 0.58) / 0.42) * 0.3;
+            const nAlpha = (restAlpha + p.e * (peakAlpha - restAlpha)) * p.dck;
+            const nCol = mixColor(inkRgb, gTint > 0.05 ? goldRgb : activeRgb, gTint > 0.05 ? gTint : p.e, nAlpha);
+
+            if (ev.lead && p.e > 0.64) {
+              const gr = step * 1.75;
+              const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, gr);
+              g.addColorStop(0, rgba(goldRgb, ((p.e - 0.64) / 0.36) * 0.24 * p.dck));
+              g.addColorStop(1, rgba(goldRgb, 0));
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(p.x, p.y, gr, 0, Math.PI * 2); ctx.fill();
+              shimmerStaffLine(p.x, p.slot, staffCy, p.e, p.dck);
+            }
+
+            drawLedgerLines(p.x, p.slot, staffCy, nCol);
+            drawGlyph(P.solid, p.x, p.y, step * 0.94, step * 0.94, nCol);
+
+            const sx = p.x + stemOffX;
+            const tipY = anchorY + (p.x - midX) * slope;
+            ctx.strokeStyle = nCol;
+            ctx.lineWidth = Math.max(0.75, step * 0.11);
+            ctx.beginPath();
+            ctx.moveTo(sx, p.y + (stemUp ? -step * 0.06 : step * 0.06));
+            ctx.lineTo(sx, tipY);
+            ctx.stroke();
+          }
+
+          // Primary beam (and secondary 16th-note beam when beams === 2!)
+          const bx1 = first.x + stemOffX - 0.35;
+          const by1 = anchorY + (first.x - midX) * slope;
+          const bx2 = last.x + stemOffX + 0.35;
+          const by2 = anchorY + (last.x - midX) * slope;
+          const beamTh = Math.max(1.75, step * 0.3) * (stemUp ? 1 : -1);
+          const beamCount = ev.beams || 1;
+          ctx.fillStyle = beamCol;
+          for (let b = 0; b < beamCount; b++) {
+            const off = b * (step * 0.52) * (stemUp ? 1 : -1);
+            ctx.beginPath();
+            ctx.moveTo(bx1, by1 + off);
+            ctx.lineTo(bx2, by2 + off);
+            ctx.lineTo(bx2, by2 + off + beamTh);
+            ctx.lineTo(bx1, by1 + off + beamTh);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          if (ev.slur) {
+            const sCol = mixColor(inkRgb, activeRgb, maxE, beamAlpha * 0.65);
+            drawSlur(first.x, first.y, last.x, last.y, !stemUp, sCol);
+          }
+        }
+      }
+
+      // 3. Render all measures across the Grand Staff
+      for (let m = 0; m < numBars; m++) {
+        const data = MEASURES[m];
+        const bx0 = scoreStartX + m * barW;
+        const bx1 = bx0 + barW;
+
+        // Subtle architectural measure index (01, 02, ...) above barline
+        if (!isCompact && m > 0) {
+          const bDuck = centerDuck(bx0);
+          const bE = energyAt(bx0);
+          ctx.strokeStyle = rgba(inkRgb, (dark ? 0.19 : 0.17) * bDuck + bE * 0.16 * bDuck);
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(Math.round(bx0) + 0.5, yTop);
+          ctx.lineTo(Math.round(bx0) + 0.5, yBot);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.font = `400 ${Math.max(7.5, step * 1.25).toFixed(1)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = rgba(inkRgb, ((dark ? 0.28 : 0.24) + bE * 0.3) * bDuck);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(data.num, bx0, yTop - step * 0.85);
+          ctx.restore();
+        } else if (isCompact && m > 0) {
+          const bDuck = centerDuck(bx0);
+          ctx.strokeStyle = rgba(inkRgb, (dark ? 0.17 : 0.15) * bDuck);
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(Math.round(bx0) + 0.5, yTop);
+          ctx.lineTo(Math.round(bx0) + 0.5, yBot);
+          ctx.stroke();
+        }
+
+        // Right-hand (Treble) & Left-hand (Bass) voices
+        data.rh.forEach((ev, i) => renderVoiceEvent(ev, cyTop, bx0, `m${m}_r${i}`, false));
+        data.lh.forEach((ev, i) => renderVoiceEvent(ev, cyBot, bx0, `m${m}_l${i}`, true));
+
+        // Center corridor editorial dynamics (p, espressivo, hairpin < / >)
+        if (!isCompact && data.dyn) {
+          for (const d of data.dyn) {
+            if (d.text) {
+              const dx = bx0 + d.u * barW;
+              const dck = centerDuck(dx);
+              const e = energyAt(dx);
+              ctx.save();
+              ctx.font = `italic 500 ${Math.max(8.5, step * 1.52).toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+              ctx.fillStyle = mixColor(inkRgb, goldRgb, e * 0.55, ((dark ? 0.30 : 0.26) + e * 0.42) * dck);
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(d.text, dx, cy);
+              ctx.restore();
+            } else if (d.hairpin) {
+              const hx0 = bx0 + d.u0 * barW;
+              const hx1 = bx0 + d.u1 * barW;
+              const mid = (hx0 + hx1) * 0.5;
+              const dck = centerDuck(mid);
+              const e = energyAt(mid);
+              const spread = step * 0.44;
+              ctx.save();
+              ctx.strokeStyle = mixColor(inkRgb, goldRgb, e * 0.45, ((dark ? 0.24 : 0.20) + e * 0.35) * dck);
+              ctx.lineWidth = 0.72;
+              ctx.beginPath();
+              if (d.hairpin === 'cresc') {
+                ctx.moveTo(hx1, cy - spread);
+                ctx.lineTo(hx0, cy);
+                ctx.lineTo(hx1, cy + spread);
+              } else {
+                ctx.moveTo(hx0, cy - spread);
+                ctx.lineTo(hx1, cy);
+                ctx.lineTo(hx0, cy + spread);
+              }
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        }
+      }
+
+      // Final thin-thick double barline at right end of system
+      const endInk = rgba(inkRgb, dark ? 0.34 : 0.28);
+      ctx.strokeStyle = endInk;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(Math.round(sysEndX - step * 0.72) + 0.5, yTop);
+      ctx.lineTo(Math.round(sysEndX - step * 0.72) + 0.5, yBot);
+      ctx.stroke();
+      ctx.fillStyle = endInk;
+      ctx.fillRect(sysEndX - step * 0.28, yTop, Math.max(1.8, step * 0.28), grandH);
+
+      // 4. Razor-thin luminous Studio Playhead hairline (quietly ducks behind center title)
+      if (!reduceMotion && playX >= scoreStartX - 24 && playX <= scoreEndX + 24) {
+        const edgeVis = smoothstep(scoreStartX - 24, scoreStartX + 28, playX)
+                      * (1 - smoothstep(scoreEndX - 36, scoreEndX + 24, playX));
+        const pDuck = centerDuck(playX);
+        const pVis = edgeVis * (0.28 + 0.72 * pDuck);
+        if (pVis > 0.02) {
+          const px = Math.round(playX) + 0.5;
+          const pTop = yTop - step * 2.2;
+          const pBot = yBot + step * 2.2;
+          const pg = ctx.createLinearGradient(px, pTop, px, pBot);
+          pg.addColorStop(0,    rgba(goldRgb, 0));
+          pg.addColorStop(0.18, rgba(goldRgb, (dark ? 0.52 : 0.44) * pVis));
+          pg.addColorStop(0.5,  rgba(activeRgb, (dark ? 0.34 : 0.26) * pVis));
+          pg.addColorStop(0.82, rgba(goldRgb, (dark ? 0.52 : 0.44) * pVis));
+          pg.addColorStop(1,    rgba(goldRgb, 0));
+
+          ctx.strokeStyle = pg;
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(px, pTop);
+          ctx.lineTo(px, pBot);
+          ctx.stroke();
+
+          // Tiny 2.6px precision gold diamond marker at top of playhead
+          const dm = 2.6;
+          const dy = yTop - step * 1.15;
+          ctx.fillStyle = rgba(goldRgb, (dark ? 0.72 : 0.62) * pVis);
+          ctx.beginPath();
+          ctx.moveTo(px, dy - dm);
+          ctx.lineTo(px + dm, dy);
+          ctx.lineTo(px, dy + dm);
+          ctx.lineTo(px - dm, dy);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      if (!reduceMotion && !document.hidden) {
+        rafId = requestAnimationFrame(drawFrame);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function start() {
+      if (rafId) cancelAnimationFrame(rafId);
+      lastTs = 0;
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    hero.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      ptrTargetX = e.clientX - rect.left;
+      ptrActive = true;
+    });
+    hero.addEventListener('pointerleave', () => {
+      ptrActive = false;
+    });
+
+    window.addEventListener('resize', () => {
+      resize();
+      if (reduceMotion) drawFrame(performance.now());
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend().catch(() => {});
+      } else if (!document.hidden) {
+        if (audioOn && audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (!reduceMotion && !rafId) start();
+      }
+    });
+
+    const themeObs = new MutationObserver(() => {
+      if (reduceMotion) drawFrame(performance.now());
+    });
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    resize();
+    start();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        resize();
+        if (reduceMotion) drawFrame(performance.now());
+      });
+    }
+  })();
   </script>
 </body>
 </html>
